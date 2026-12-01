@@ -39,8 +39,8 @@
 
 %% ===================== THÔNG TIN NHÓM (sửa tại đây) =====================
 \newcommand{\NhomSo}{9}                          % Nhóm
-\newcommand{\LopHoc}{\dotuline}                  % Lớp (điền, ví dụ: CC04)
-\newcommand{\HocKy}{\dotuline}                   % Học kỳ (điền)
+\newcommand{\LopHoc}{L02}                          % Lớp
+\newcommand{\HocKy}{261}                           % Học kỳ
 \newcommand{\TVa}{Phạm Đỗ Hồng Phúc}   \newcommand{\MSa}{2510359}   \newcommand{\PTa}{-- Lab 5, Lab 6}  % lab phụ trách của TV1
 \newcommand{\TVb}{Lê Lương Vỹ}          \newcommand{\MSb}{2214056}   \newcommand{\PTb}{-- Lab 1, Lab 2}  % lab phụ trách của TV2
 \newcommand{\TVc}{Nguyễn Bảo Duy Thành} \newcommand{\MSc}{2510372}   \newcommand{\PTc}{-- Lab 3, Lab 4}  % lab phụ trách của TV3
@@ -190,7 +190,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
 \begin{tabular}{|>{\bfseries\sffamily\small}p{4.4cm}|p{9.4cm}|}
 \hline
 \hc{Thông tin} & \hc{Nội dung}\\ \hline
-Giảng viên & TS. Lê Trọng Nhân\\ \hline
+Giảng viên & Lê Trọng Nhân, Nguyễn Văn Hiếu\\ \hline
 Nhóm & \NhomSo \hspace{1.2cm} \textbf{Lớp:} \LopHoc\\ \hline
 Học kỳ & \HocKy\\ \hline
 Thành viên 1 & \TVa\ -- \MSa\\ \hline
@@ -198,7 +198,7 @@ Thành viên 2 & \TVb\ -- \MSb\\ \hline
 Thành viên 3 & \TVc\ -- \MSc\\ \hline
 \end{tabular}
 \vfill
-{\itshape TP. Hồ Chí Minh, ngày \dotuline\ tháng \dotuline\ năm \dotuline\par}
+{\itshape TP. Hồ Chí Minh, ngày 12 tháng 12 năm 2026\par}
 \end{titlepage}
 
 \pagenumbering{arabic}
@@ -388,7 +388,7 @@ Nội dung phần này được xây dựng đồng bộ hoàn toàn với tài 
   \begin{itemize}
     \item \textbf{Windows:} Tương thích hoàn hảo từ Windows 10 đến Windows 11 (64-bit).
     \item \textbf{macOS:} Hỗ trợ cả chip Apple Silicon (M1/M2/M3) và chip Intel thông qua gói cài đặt \texttt{LTspice.dmg}.
-    \item \textbf{Linux:} Hoạt động 100\% mượt mà thông qua Wine (Wine 6.0+ trên Ubuntu/Debian/Fedora) mà không suy giảm hiệu năng bộ giải.
+    \item \textbf{Linux:} Hoạt động 100\% mượt mà thông qua Wine (Wine 6.0+ trên Ubuntu, Debian, Fedora) mà không suy giảm hiệu năng bộ giải.
   \end{itemize}
   \item \textbf{Ưu điểm kỹ thuật cốt lõi:} Bộ giải thuật SPICE được tối ưu hóa đặc biệt giúp tốc độ hội tụ cực nhanh; không giới hạn số nút mạch hay số lượng linh kiện; không yêu cầu đăng ký tài khoản hay kiểm tra bản quyền mạng.
 \end{itemize}
@@ -424,7 +424,75 @@ Quy trình triển khai offline được chuẩn hóa gồm 4 bước rõ ràng 
   \item \textbf{Bước 4 (Nghiệm thu):} Khởi chạy phần mềm và thực hiện quy trình kiểm tra 3 bước.
 \end{enumerate}
 
-\hinhanh{cai-dat-offline.png}{0.92\linewidth}{Quy trình 4 giai đoạn cài đặt ngoại tuyến (Offline), cấu hình và nghiệm thu LTspice chuẩn trên laptop cá nhân}{fig:caidat}
+\begin{figure}[H]\centering
+\definecolor{stagegreen}{HTML}{2E6B3E}
+\definecolor{stagegreenbg}{HTML}{EDF7EE}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  stagebox/.style={
+    rounded corners=6pt,
+    line width=1.1pt,
+    text width=7.2cm,
+    inner sep=9pt,
+    align=left,
+    font=\footnotesize\sffamily
+  },
+  arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=1.2pt}
+]
+  % Giai đoạn 1 (trên-trái)
+  \node[stagebox, draw=navy, fill=lightnavy] (s1) {%
+    {\color{navy}\bfseries GIAI ĐOẠN 1: CHUẨN BỊ GÓI OFFLINE (Máy có mạng)}\\[5pt]
+    $\bullet$ Tải bộ cài chính thức: \texttt{LTspice64.msi} ($\approx 65\text{ MB}$) từ Analog Devices.\\[2pt]
+    $\bullet$ Khởi động LTspice, chọn \textbf{Tools $\rightarrow$ Sync Release} để tải đủ thư viện.\\[2pt]
+    $\bullet$ Nén thư mục \texttt{lib} (\texttt{sym}, \texttt{sub}, \texttt{cmp}) thành \texttt{LTspice\_lib\_offline.zip}.%
+  };
+
+  % Giai đoạn 2 (trên-phải)
+  \node[stagebox, draw=navy, fill=lightnavy, right=1.2cm of s1.north east, anchor=north west] (s2) {%
+    {\color{navy}\bfseries GIAI ĐOẠN 2: CÀI ĐẶT OFFLINE (Laptop cá nhân)}\\[5pt]
+    $\bullet$ Chép file MSI và zip thư viện từ USB sang ổ \texttt{D:\textbackslash} hoặc \texttt{Desktop}.\\[2pt]
+    $\bullet$ Chạy cài đặt \texttt{LTspice64.msi} vào thư mục mặc định (\texttt{C:\textbackslash Program Files}).\\[2pt]
+    $\bullet$ Giải nén thư viện ghi đè vào \texttt{\%LOCALAPPDATA\%\textbackslash LTspice\textbackslash lib\textbackslash}.%
+  };
+
+  % Đường tham chiếu đáy hàng 1
+  \path let \p1 = (s1.south), \p2 = (s2.south) in
+    coordinate (row1bottom) at (0, {min(\y1,\y2) - 1.2cm});
+
+  % Giai đoạn 3 (dưới-trái)
+  \node[stagebox, draw=stagegreen, fill=stagegreenbg, minimum height=4.4cm, anchor=north west] (s3) at (s1.west |- row1bottom) {%
+    {\color{stagegreen}\bfseries GIAI ĐOẠN 3: NGHIỆM THU 3 BƯỚC}\\[5pt]
+    1. Mở mạch mẫu \texttt{examples/Educational/curvetrace.asc} $\rightarrow$ \textbf{Run}.\\[2pt]
+    2. Kiểm tra \textit{Pick New Diode/Transistor} hiển thị đủ linh kiện chuẩn.\\[2pt]
+    3. Tạo mạch phân áp 10\,V, đặt lệnh \texttt{.op}, kiểm tra dán nhãn 5\,V lên dây.%
+  };
+
+  % Giai đoạn 4 (dưới-phải)
+  \node[stagebox, draw=accent, fill=lightorange, minimum height=4.4cm, anchor=north west] (s4) at (s2.west |- row1bottom) {%
+    {\color{accent!85!black}\bfseries GIAI ĐOẠN 4: CẤU HÌNH TỐI ƯU BÁO CÁO}\\[5pt]
+    $\bullet$ Nền trắng chuẩn in ấn: \textbf{Tools $\rightarrow$ Color Scheme} (RGB 255, 255, 255).\\[2pt]
+    $\bullet$ Chụp ảnh nét: \textbf{Tools $\rightarrow$ Copy bitmap to clipboard} (không viền thừa).\\[2pt]
+    $\bullet$ SPICE Engine: Normal solver, Max threads đa luồng CPU.\\[2pt]
+    $\bullet$ Quy chuẩn đơn vị: \texttt{m}/\texttt{M} là milli, \texttt{1Meg} là Megaohm ($10^6$).%
+  };
+
+  % Tiêu đề sơ đồ căn giữa toàn bộ 2 cột
+  \node[font=\small\sffamily\bfseries\color{navy}, align=center, above=0.45cm of $(s1.north)!0.5!(s2.north)$] (title)
+    {QUY TRÌNH CÀI ĐẶT NGOẠI TUYẾN (OFFLINE) \& NGHIỆM THU LTSPICE TRÊN LAPTOP};
+
+  % Mũi tên luồng quy trình: 1 -> 2 -> 3 -> 4 (không cắt qua hộp)
+  \draw[arr, navy] (s1.east) -- (s2.west);
+  \draw[arr, navy, rounded corners=5pt]
+    (s2.south) -- ++(0,-0.45) -| (s3.north);
+  \draw[arr, stagegreen] (s3.east) -- (s4.west);
+
+  % Kết luận căn giữa bên dưới hàng 2
+  \node[font=\footnotesize\itshape\color{guidegray}, align=center, anchor=north] at ($(s3.south)!0.5!(s4.south) - (0,0.35cm)$)
+    {Kết luận: Phần mềm hoạt động 100\% độc lập không cần Internet, sẵn sàng cho toàn bộ 6 bài thực hành.};
+\end{tikzpicture}%
+}
+\caption{Quy trình 4 giai đoạn cài đặt ngoại tuyến (Offline), cấu hình và nghiệm thu LTspice chuẩn trên laptop cá nhân}\label{fig:caidat}
+\end{figure}
 
 \subsection{Quy trình kiểm tra và nghiệm thu 3 bước}
 Để khẳng định việc cài đặt offline thành công 100\%, sinh viên thực hiện bài test nghiệm thu tiêu chuẩn:
@@ -486,7 +554,8 @@ Dbreak, mô hình TI & D với \texttt{.model} mặc định hoặc mô hình tr
 \begin{table}[H]\centering\small
 \caption{Thống kê số bài tập theo trạng thái}
 \renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|c|c|c|c|c|p{3.4cm}|}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|p{4.2cm}|}
 \hline
 \hc{Lab} & \hc{Giữ nguyên} & \hc{Điều chỉnh} & \hc{Thay thế} & \hc{Nâng cao} & \hc{Phụ trách}\\ \hline
 Lab 1 & -- & -- & -- & -- & \TVb\\ \hline
@@ -495,7 +564,8 @@ Lab 3 & -- & -- & -- & -- & \TVc\\ \hline
 Lab 4 & -- & -- & -- & -- & \TVc\\ \hline
 Lab 5 & 2 & 6 & 2 & 2 & \TVa\\ \hline
 Lab 6 & 3 & 5 & 2 & 2 & \TVa\\ \hline
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 %% ----------------------------- 5 -----------------------------
@@ -553,7 +623,7 @@ Mỗi lab có \textbf{đúng 10 bài chính}: chương gốc nhiều hơn thì c
 \begin{tabular}{|c|p{2.6cm}|p{3.2cm}|p{1.9cm}|p{3.2cm}|p{2.2cm}|}
 \hline
 \hc{\#} & \hc{Bài gốc} & \hc{Bài mới (LTspice)} & \hc{Trạng thái} & \hc{Lệnh mô phỏng} & \hc{Sai lệch LT -- MP}\\ \hline
-1 & Ch.~6: JFET $V_{GS}=0$ & Ex01: Đặc tuyến ra JFET ($V_{GS}=0$) & Giữ nguyên & \texttt{.dc VDS 0 10 0.05} \newline \texttt{.model JN NJF(...)} & $I_{DSS}$: $6{,}0\,\%$ (do $\lambda=0{,}01$) \\ \hline
+1 & Ch.~6: JFET $V_{GS}=0$ & Ex01: Đặc tuyến ra JFET ($V_{GS}=0$) & Giữ nguyên & \texttt{.dc VDS 0 10 0.05} \newline \texttt{.model JN NJF(...)} & $I_{DSS}$: $+2{,}0\,\%$ ($V_{DS}=2\text{ V}$); $+8{,}0\,\%$ ($V_{DS}=8\text{ V}$) \\ \hline
 2 & Ch.~6: Nested sweep & Ex02: Họ đặc tuyến JFET (Nested DC) & Giữ nguyên & \texttt{.dc VDS 0 10 0.05 VGS -2 0 0.5} & $I_D(V_{GS})$: $< 5{,}9\,\%$ \\ \hline
 3 & Ch.~6: Transfer char. & Ex03: Đặc tuyến truyền đạt \& $g_m$ & Điều chỉnh & \texttt{.dc VGS -3 0 0.01} \newline \texttt{d(Id(J1))} & $V_P$: $0{,}0\,\%$; $g_m$: $6{,}0\,\%$ \\ \hline
 4 & Ch.~6: JFET Self-bias & Ex04: Mạch tự phân cực JFET & Điều chỉnh & \texttt{.op} ($V_{DD}=15\text{V}$, $R_D=1.2\text{k}, R_S=470$) & $I_D$: $3{,}2\,\%$; $V_{DS}$: $1{,}3\,\%$ \\ \hline
@@ -1053,20 +1123,22 @@ Khi giảng viên muốn thay đổi thông số linh kiện, cập nhật bài 
 %% ----------------------------- 10 -----------------------------
 \section{Nhật ký sử dụng AI}
 
-\begin{table}[H]\centering\small
-\caption{Nhật ký sử dụng AI}\label{tab:ai_log}
+{\small
 \renewcommand{\arraystretch}{1.3}
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{|c|p{1.9cm}|p{2.5cm}|p{2.9cm}|p{2.9cm}|p{2.6cm}|}
+\begin{longtable}{|c|p{1.9cm}|p{2.5cm}|p{2.9cm}|p{2.9cm}|p{2.6cm}|}
+\caption{Nhật ký sử dụng AI}\label{tab:ai_log}\\
 \hline
-\hc{\#} & \hc{Công cụ} & \hc{Mục đích} & \hc{Tóm tắt prompt} & \hc{Kết quả nhận được} & \hc{Cách kiểm chứng}\\ \hline
+\hc{\#} & \hc{Công cụ} & \hc{Mục đích} & \hc{Tóm tắt prompt} & \hc{Kết quả nhận được} & \hc{Cách kiểm chứng}\\ \hline\endfirsthead
+\hline
+\hc{\#} & \hc{Công cụ} & \hc{Mục đích} & \hc{Tóm tắt prompt} & \hc{Kết quả nhận được} & \hc{Cách kiểm chứng}\\ \hline\endhead
 1 & Gemini / Antigravity & Tra cứu cú pháp lệnh và tham số mô phỏng SPICE & Tra cứu cú pháp lệnh \texttt{.step}, \texttt{.measure}, \texttt{.tf}, \texttt{.four} trong LTspice và cách định nghĩa mô hình \texttt{NMOS} Depletion bằng \texttt{.model}. & Bảng đối chiếu tham số cú pháp giữa PSpice và LTspice; mẫu lệnh chuẩn cho phân tích DC và Transient. & Chạy thử nghiệm trực tiếp trên LTspice XVII/24, kiểm tra dạng sóng và thông báo lỗi qua SPICE Error Log. \\ \hline
 2 & Claude 3.5 Sonnet & Rà soát lỗi cú pháp và định dạng LaTeX & Kiểm tra lỗi biên dịch XeLaTeX, bảng biểu tràn dòng (Overfull \textbackslash hbox), cấu trúc đánh số mục tự động và tối ưu hóa bảng biểu. & Các đề xuất điều chỉnh bảng \texttt{longtable}, căn chỉnh độ rộng cột và cấu hình gói \texttt{titlesec}. & Biên dịch tài liệu bằng lệnh \texttt{xelatex}, kiểm tra trực quan file PDF xuất ra. \\ \hline
 3 & LTspice MCP Tool & Tự động hóa kiểm tra layout và va chạm mạch & Quét tự động 30 tệp \texttt{.asc} Lab 5 và Lab 6, phát hiện va chạm nhãn tên linh kiện, giá trị đè lên dây dẫn hoặc diode/MOSFET symbol. & Báo cáo chi tiết tọa độ va chạm text và tọa độ đề xuất điều chỉnh cho các file schematic. & Mở file \texttt{.asc} trên giao diện đồ họa LTspice, xác nhận không còn hiện tượng đè chữ, sơ đồ mạch rõ ràng, đẹp mắt. \\ \hline
-4 & Gemini / Antigravity & Đề xuất ý tưởng bài tập nâng cao (Advanced) & Gợi ý ý tưởng bài tập mở rộng cho Lab 5 \& Lab 6 gắn liền với ứng dụng thực tế và phân tích chuyên sâu. & Đề xuất bài Adv01 (khảo sát $V_{th}$ MOSFET) \& Adv02 (khuếch đại CS có tải nguồn dòng) cho Lab 5; Adv01 (Monte Carlo) \& Adv02 (.tf Thévenin) cho Lab 6. & Nhóm tự thiết kế mạch, tính toán giải tích lý thuyết và chạy mô phỏng đo đạc thực tế trên phần mềm. \\ \hline
+4 & Gemini / Antigravity & Đề xuất ý tưởng bài tập nâng cao (Advanced) & Gợi ý ý tưởng bài tập mở rộng cho Lab 5 \& Lab 6 gắn liền với ứng dụng thực tế và phân tích chuyên sâu. & Đề xuất bài Adv01 (khảo sát $R_{DS(on)}$ theo $V_{GS}$) \& Adv02 (cổng đảo CMOS Inverter) cho Lab 5; Adv01 (Monte Carlo) \& Adv02 (.tf Thévenin) cho Lab 6. & Nhóm tự thiết kế mạch, tính toán giải tích lý thuyết và chạy mô phỏng đo đạc thực tế trên phần mềm. \\ \hline
 5 & Antigravity Code Assistant & Hỗ trợ đối chiếu bảng ánh xạ PSpice -- LTspice & Rà soát các thao tác tương đương giữa hai phần mềm (phím tắt, đặt probe, xem đồ thị FFT, trích xuất log). & Bản thảo sơ bộ bảng đối chiếu 15 nhóm tính năng thực hành từ cơ bản đến nâng cao. & Thực hành trực tiếp từng thao tác trên cả hai môi trường để đảm bảo tính chính xác 100\%. \\ \hline
-\end{tabular}
-\end{table}
+6 & Gemini / Antigravity & Hỗ trợ xây dựng kịch bản và tạo video demo thực hành & Lên kịch bản chi tiết, lời bình (voiceover) và cấu trúc trình bày video demo mô phỏng cho các bài Lab (Lab 5, Lab 6) trên LTspice. & Kịch bản phân cảnh từng bước (mở file \texttt{.asc}, giải thích mạch, chạy mô phỏng, đặt probe, đọc Error Log) và lời thoại hướng dẫn. & Quay dựng trực tiếp thao tác trên LTspice, kiểm tra âm thanh, hình ảnh và đối chiếu kết quả xuất hiện trong video (Lab 5, Lab 6). \\ \hline
+\end{longtable}}
 
 %% ----------------------------- 11 -----------------------------
 \section{Phân công công việc}

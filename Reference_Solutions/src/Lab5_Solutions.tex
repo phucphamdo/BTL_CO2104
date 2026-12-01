@@ -71,15 +71,17 @@ bảng đối chiếu sai số và giải thích vật lý linh kiện.\par}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|>{\bfseries\sffamily}p{4.5cm}|p{8.5cm}|}
 \hline
-Giảng viên hướng dẫn & TS. Lê Trọng Nhân \\ \hline
+Giảng viên hướng dẫn & Lê Trọng Nhân, Nguyễn Văn Hiếu \\ \hline
 Nhóm thực hiện & Nhóm 9 (Lab 5 \& Lab 6: Phạm Đỗ Hồng Phúc -- 2510359) \\ \hline
 Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf} (Ch. 5) \& \cmd{sim/Lab5/*.asc} \\ \hline
 \end{tabular}
 \vspace{1cm}
 \end{titlepage}
 
+\pagenumbering{roman}
 \tableofcontents
 \newpage
+\pagenumbering{arabic}
 
 %% =====================================================================
 \section{Bài tập chính (Ex01 -- Ex10)}
@@ -90,7 +92,7 @@ Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf} (Ch. 5) \& \cmd{sim/Lab5/*.
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Trong mạch \cmd{Ex01.asc}, cực Gate của JFET kênh n nối với Source ($V_{GS}=0$), quét $V_{DS}$ từ $0$ đến $10\text{V}$. Cho $I_{DSS}=10\text{mA}$, $V_P=-2\text{V}$. Vẽ phác thảo đường đặc tuyến $I_D=f(V_{DS})$, chỉ rõ vùng thuần trở (ohmic), vùng bão hoà (saturation), điện áp biên và đọc $I_{DSS}$ từ mô phỏng.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=2pt]
   \item \textbf{Điện áp biên (Pinch-off / Knee voltage):}
   $$V_{DS,\text{sat}} = V_{GS} - V_P = 0 - (-2\text{V}) = 2.00\text{V}$$
@@ -135,7 +137,7 @@ Trong mô hình SPICE Shichman--Hodges có hệ số điều biến chiều dài
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Dùng mạch \cmd{Ex02.asc} quét lồng nhau \cmd{.dc VDS 0 10 0.05 VGS -2 0 0.5} để vẽ họ đặc tuyến ra của JFET ($I_{DSS}=10\text{mA}, V_P=-2\text{V}$) ứng với $V_{GS} \in \{-2, -1.5, -1, -0.5, 0\}\text{V}$. Tính dòng bão hoà lý thuyết và đọc tại $V_{DS}=8\text{V}$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Áp dụng phương trình Shockley $I_D = I_{DSS}(1 - V_{GS}/V_P)^2 = 10(1 + V_{GS}/2)^2\,\text{mA}$:
 \begin{itemize}[itemsep=1pt]
   \item $V_{GS} = 0\text{V} \implies I_D = 10(1)^2 = 10.000\text{mA}$.
@@ -173,7 +175,7 @@ Cả 4 đường dẫn dòng tại $V_{DS}=8\text{V}$ đều lớn hơn đúng h
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Cố định $V_{DS}=8\text{V}$, quét $V_{GS}$ từ $-3\text{V}$ đến $0\text{V}$ (\cmd{Ex03.asc}). Tính $g_m = \partial I_D / \partial V_{GS}$ tại $V_{GS}=-1\text{V}$ và $-0.5\text{V}$, xác định $V_P$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Đạo hàm phương trình Shockley theo $V_{GS}$:
 $$g_m = \frac{\partial I_D}{\partial V_{GS}} = \frac{2I_{DSS}}{|V_P|}\left(1 - \frac{V_{GS}}{V_P}\right) = g_{m0}\left(1 - \frac{V_{GS}}{V_P}\right)$$
 Với $g_{m0} = \frac{2\times 10\text{mA}}{2\text{V}} = 10.00\text{mS}$ và $V_P = -2.00\text{V}$:
@@ -212,7 +214,7 @@ Do $V_{DS}$ được giữ cố định ở $8\text{V}$ và $\lambda=0.01\text{V
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch tự phân cực \cmd{Ex04.asc} với $V_{DD}=15\text{V}$, $R_D=1.2\text{k}\Omega$, $R_G=1\text{M}\Omega$, $R_S=470\,\Omega$; $I_{DSS}=10\text{mA}$, $V_P=-2\text{V}$. Tính $I_D, V_{GS}, V_D, V_{DS}$ và kiểm tra điều kiện bão hoà.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Do $I_G \approx 0 \implies V_G = 0\text{V}$, nên $V_{GS} = V_G - V_S = -I_D R_S = -0.47\,I_D$ (với $I_D$ tính theo mA).
 Thay vào phương trình bão hoà Shockley:
 $$I_D = 10\left(1 - \frac{-0.47 I_D}{-2}\right)^2 = 10(1 - 0.235 I_D)^2 = 10 - 4.7 I_D + 0.55225 I_D^2$$
@@ -254,7 +256,7 @@ Sai lệch $3.26\,\%$ ở $I_D$ xuất phát từ hệ số $\lambda=0.01\text{V
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch \cmd{Ex05.asc} với $V_{DD}=15\text{V}$, $R_1=1\text{M}\Omega$, $R_2=270\text{k}\Omega$, $R_D=2.2\text{k}\Omega$, $R_S=1.5\text{k}\Omega$; $I_{DSS}=10\text{mA}$, $V_P=-2\text{V}$. Tính $V_G, I_D, V_{GS}, V_S, V_D, V_{DS}$ và giải thích tính ổn định của mạch.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_G = V_{DD} \frac{R_2}{R_1+R_2} = 15 \cdot \frac{270}{1000+270} = \mathbf{3.189\text{V}}$ (do $I_G \approx 0$).
   \item $V_{GS} = V_G - I_D R_S = 3.189 - 1.5 I_D$ ($I_D$ tính bằng mA).
@@ -295,7 +297,7 @@ Do có điện trở $R_S = 1.5\text{k}\Omega$ tạo hồi tiếp âm mạnh và
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} MOSFET kênh có sẵn (Depletion) có $I_{DSS}=8\text{mA}$, $V_T=-3\text{V}$. Mạch tự phân cực \cmd{Ex06.asc}: $V_{DD}=12\text{V}$, $R_D=1\text{k}\Omega$, $R_G=1\text{M}\Omega$, $R_S=500\,\Omega$. Tính $I_D, V_{GS}, V_D, V_{DS}$, kiểm tra bão hoà và giải thích nguyên lý.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_G = 0\text{V} \implies V_{GS} = -I_D R_S = -0.5\,I_D$ (mA).
   \item Phương trình dòng bão hoà: $I_D = 8\left(1 - \frac{-0.5 I_D}{-3}\right)^2 = 8\left(1 - \frac{I_D}{6}\right)^2$.
@@ -330,7 +332,7 @@ $V_{DS}$ (V) & $8.118$ & $7.998$ & $-1.48\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Enhancement NMOS có $V_T=2\text{V}$, $K=1\text{mA/V}^2$ ($K_p = 2K = 2\text{mA/V}^2$). Quét \cmd{.dc VDS 0 10 0.05 VGS 3 6 1} trong \cmd{Ex07.asc}, tính $I_D$ bão hoà và điện áp biên $V_{DS,\text{sat}}$ cho từng $V_{GS} \in \{3, 4, 5, 6\}\text{V}$, đọc kết quả tại $V_{DS}=8\text{V}$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Dùng $I_D = K(V_{GS} - V_T)^2 = 1\cdot (V_{GS}-2)^2\text{mA}$ và $V_{DS,\text{sat}} = V_{GS} - V_T$:
 \begin{itemize}[itemsep=1pt]
   \item $V_{GS}=3\text{V}$: $V_{DS,\text{sat}} = 1\text{V}$, $I_D = 1(1)^2 = \mathbf{1.00\text{mA}}$.
@@ -361,7 +363,7 @@ $I_D$, $V_{GS}=6\text{V}$ (mA) & $16.000$ & $17.280$ & $+8.00\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch \cmd{Ex08.asc} với $V_{DD}=12\text{V}$, $R_1=1.5\text{M}\Omega$, $R_2=1\text{M}\Omega$, $R_D=2.2\text{k}\Omega$, $R_S=1\text{k}\Omega$; $V_T=2\text{V}$, $K=1\text{mA/V}^2$. Tính $V_G, I_D, V_{GS}, V_S, V_D, V_{DS}$ và kiểm tra bão hoà.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_G = 12 \cdot \frac{1}{1.5 + 1} = \mathbf{4.800\text{V}}$.
   \item $V_{GS} = 4.8 - I_D R_S = 4.8 - I_D$ ($I_D$ tính bằng mA).
@@ -397,7 +399,7 @@ $V_{DS}$ (V) & $7.027$ & $6.934$ & $-1.32\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch \cmd{Ex09.asc} dùng MOSFET ($V_T=2\text{V}$, $K_p=0.5\text{A/V}^2$) đóng cắt tải $R_L=47\,\Omega$ nối nguồn $V_{DD}=12\text{V}$, điều khiển bằng xung $0\text{V}/5\text{V}$ chu kỳ $20\text{ms}$ ($D=50\%$). Tính $R_{DS(on)}$, dòng tải, áp Drain khi dẫn/ngắt và công suất tiêu tán trên MOSFET khi dẫn.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Khi $V_{GS}=5\text{V}$ (dẫn trong vùng triode):
   $$R_{DS(on)} \approx \frac{1}{K_p(V_{GS} - V_T)} = \frac{1}{0.5(5 - 2)} = \mathbf{0.667\,\Omega}$$
@@ -434,7 +436,7 @@ Công thức $R_{DS(on)} \approx \frac{1}{K_p(V_{GS}-V_T)}$ bỏ qua số hạng
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Động cơ DC (\cmd{Ex10.asc}) mô hình hoá bởi $R_m=10\,\Omega$ nối tiếp $L_m=10\text{mH}$, cấp nguồn $12\text{V}$, đóng cắt bằng MOSFET với xung PWM $1\text{kHz}$ ($D=50\%$), mắc diode 1N4148 song song ngược với động cơ. Tính điện áp và dòng trung bình động cơ, độ gợn dòng, giải thích vai trò diode khi ngắt.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Điện áp trung bình (lý tưởng, bỏ qua $V_{DS(on)}$ và $V_D$):} $V_{avg} = D \cdot V_{DD} = 0.5 \times 12 = \mathbf{6.00\text{V}}$.
   \item \textbf{Dòng trung bình lý tưởng:} $I_{avg} = \frac{V_{avg}}{R_m} = \frac{6.00}{10} = \mathbf{600\text{mA}}$.
@@ -477,7 +479,7 @@ Dòng trung bình động cơ (mA) & $600.0$ & $523.8$ & $-12.70\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Đặt $V_{DS}=0.1\text{V}$ (vùng triode), quét $V_{GS}$ từ $0$ đến $10\text{V}$. Dùng $R_{DS(on)} \approx \frac{1}{K_p(V_{GS}-V_T)}$ ($K_p=0.5\text{A/V}^2, V_T=2\text{V}$) tính $R_{DS(on)}$ tại $V_{GS}=3, 5, 10\text{V}$ và đối chiếu với trace \cmd{0.1/Id(M1)}.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_{GS}=3\text{V}$: $R_{DS(on)} \approx \frac{1}{0.5(3-2)} = \mathbf{2.000\,\Omega}$. (Chính xác: $\frac{1}{0.5(1 - 0.1/2)} = 2.105\,\Omega$).
   \item $V_{GS}=5\text{V}$: $R_{DS(on)} \approx \frac{1}{0.5(5-2)} = \mathbf{0.667\,\Omega}$.
@@ -507,7 +509,7 @@ $10$ & $0.250$ & $0.252$ & $+0.63\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Cổng đảo CMOS cấp nguồn $V_{DD}=5\text{V}$ gồm NMOS ($V_{Tn}=2\text{V}, K_{pn}=2\text{mA/V}^2 \implies K_n=1\text{mA/V}^2$) và PMOS ($V_{Tp}=-2\text{V}, K_{pp}=1\text{mA/V}^2 \implies K_p=0.5\text{mA/V}^2$). Giải thích trạng thái dẫn tại $V_{in}=0\text{V}$ và $5\text{V}$, ước lượng ngưỡng chuyển mạch $V_{th}$ (nơi cả hai bão hoà và $V_{out}=V_{in}$).
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Tại $V_{in}=0\text{V}$: $V_{GSn}=0 < V_{Tn}$ (NMOS ngắt), $V_{SGp}=5\text{V} > |V_{Tp}|$ (PMOS dẫn sâu vùng triode) $\implies V_{out} = V_{DD} = \mathbf{5.00\text{V}}$.
   \item Tại $V_{in}=5\text{V}$: $V_{GSn}=5 > V_{Tn}$ (NMOS dẫn sâu), $V_{SGp}=0 < |V_{Tp}|$ (PMOS ngắt) $\implies V_{out} = \mathbf{0.00\text{V}}$.

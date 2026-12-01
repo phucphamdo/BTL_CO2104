@@ -38,7 +38,9 @@
 \renewcommand{\headrulewidth}{0.6pt}
 \renewcommand{\footrulewidth}{0.3pt}
 
-% Section formatting
+% Section formatting & Vietnamese labels
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\tablename}{Bảng}
 \titleformat{\section}{\color{navy}\Large\bfseries}{\thesection.}{0.6em}{}[\vspace{2pt}\titlerule]
 \titleformat{\subsection}{\color{darkblue}\large\bfseries}{\thesubsection.}{0.5em}{}
 \titleformat{\subsubsection}{\color{accent}\normalsize\bfseries}{\thesubsubsection.}{0.4em}{}
@@ -103,7 +105,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
 \begin{tabularx}{\linewidth}{@{}p{4.2cm}X@{}}
 \textbf{Môn học:} & Mạch điện -- Điện tử (Electric and Electronic Circuits) \\
 \textbf{Mã môn:} & CO2013 \\
-\textbf{Giảng viên phụ trách:} & TS. Lê Trọng Nhân \\
+\textbf{Giảng viên phụ trách:} & Lê Trọng Nhân, Nguyễn Văn Hiếu \\
 \textbf{Phần mềm sử dụng:} & Analog Devices LTspice (Bản 64-bit: 17.x / 24.x) \\
 \textbf{Nền tảng hỗ trợ:} & Windows 10/11 (khuyến nghị), macOS, Linux (qua Wine) \\
 \textbf{Mục tiêu:} & Chuẩn hóa quy trình cài đặt, khắc phục lỗi và cấu hình tối ưu.
@@ -303,7 +305,7 @@ LTspice tương thích 100\% và chạy rất mượt mà trên môi trường L
 
 Để quá trình làm bài thí nghiệm đạt kết quả chính xác, thuận tiện cho việc chụp ảnh báo cáo nộp bài và mô phỏng không gặp lỗi hội tụ, sinh viên \textbf{bắt buộc phải cấu hình 4 mục chuẩn sau}:
 
-\subsection{1. Cấu hình Bảng màu Sáng (White Background) để Chụp Ảnh Báo Cáo}
+\subsection{Cấu hình Bảng màu Sáng (White Background) để Chụp Ảnh Báo Cáo}
 Mặc định LTspice có màu nền xám tối hoặc đen. Khi chụp màn hình đưa vào file báo cáo hoặc in ra giấy, nền đen làm mờ linh kiện và gây lãng phí mực in. Hãy chuyển sang \textbf{nền trắng chuẩn in ấn}:
 \begin{enumerate}[itemsep=2pt]
   \item Vào menu: \textbf{Tools $\rightarrow$ Color Scheme} (hoặc biểu tượng búa/kìm \textit{Control Panel} $\rightarrow$ tab \textit{Drafting Options} $\rightarrow$ chọn \textit{Color Scheme}).
@@ -323,7 +325,7 @@ $\bullet$ Với sơ đồ mạch: Chọn \textbf{Tools $\rightarrow$ Copy bitmap
 $\bullet$ Với đồ thị sóng: Nhấp vào cửa sổ đồ thị $\rightarrow$ chọn \textbf{Tools $\rightarrow$ Copy bitmap to clipboard}.
 \end{tipbox}
 
-\subsection{2. Bảng Phím tắt Nhanh Cần Thuộc Lòng (Hotkeys)}
+\subsection{Bảng Phím tắt Nhanh Cần Thuộc Lòng (Hotkeys)}
 Việc dùng phím tắt giúp sinh viên vẽ mạch nhanh gấp 5 lần so với việc tìm kiếm biểu tượng trên menu:
 
 \begin{table}[H]\centering\small
@@ -350,7 +352,7 @@ Việc dùng phím tắt giúp sinh viên vẽ mạch nhanh gấp 5 lần so v�
 \end{tabularx}
 \end{table}
 
-\subsection{3. Cấu hình Giải thuật SPICE (SPICE Engine Tuning)}
+\subsection{Cấu hình Giải thuật SPICE (SPICE Engine Tuning)}
 Để hạn chế tối đa lỗi không hội tụ (\textit{Singular Matrix} hoặc \textit{Time step too small}):
 \begin{enumerate}[itemsep=2pt]
   \item Vào biểu tượng búa/kìm \textbf{Control Panel} $\rightarrow$ chọn tab \textbf{SPICE}.
@@ -362,7 +364,7 @@ Việc dùng phím tắt giúp sinh viên vẽ mạch nhanh gấp 5 lần so v�
   \end{itemize}
 \end{enumerate}
 
-\subsection{4. Quy chuẩn Tiền tố Đơn vị trong SPICE (Cực kỳ Quan trọng)}
+\subsection{Quy chuẩn Tiền tố Đơn vị trong SPICE (Cực kỳ Quan trọng)}
 \begin{warnbox}[Lỗi thường gặp nhất của sinh viên khi nhập giá trị linh kiện!]
 Trình mô phỏng SPICE \textbf{không phân biệt chữ hoa và chữ thường}. Do đó:
 \begin{itemize}[itemsep=1pt]
@@ -400,7 +402,7 @@ Sau khi hoàn tất cài đặt, sinh viên cần thực hiện bài test nghi�
 \begin{enumerate}[itemsep=2pt]
   \item Vẽ một mạch phân áp đơn giản gồm nguồn 10\,V và 2 điện trở $1\,\text{k}\Omega$ nối tiếp xuống đất.
   \item Nhấn phím \key{S}, gõ \code{.op} và đặt lên bản vẽ. Nhấn \textbf{Run}.
-  \item Hộp thoại \textit{Operating Point} hiện ra liệt kê điện áp nút $V(n001)=10\,\text{V}$, $V(n002)=5\,\text{V}$ và dòng điện $10\,\text{mA}$.
+  \item Hộp thoại \textit{Operating Point} hiện ra liệt kê điện áp nút $V(n001)=10\,\text{V}$, $V(n002)=5\,\text{V}$ và dòng điện $5\,\text{mA}$.
   \item Nhấp chuột vào dây dẫn giữa 2 điện trở $\rightarrow$ nhãn hiển thị điện áp $5\,\text{V}$ được dán trực tiếp lên dây.
 \end{enumerate}
 

@@ -71,15 +71,17 @@ bảng đối chiếu sai số và giải thích vật lý linh kiện.\par}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|>{\bfseries\sffamily}p{4.5cm}|p{8.5cm}|}
 \hline
-Giảng viên hướng dẫn & TS. Lê Trọng Nhân \\ \hline
+Giảng viên hướng dẫn & Lê Trọng Nhân, Nguyễn Văn Hiếu \\ \hline
 Nhóm thực hiện & Nhóm 9 (Lab 5 \& Lab 6: Phạm Đỗ Hồng Phúc -- 2510359) \\ \hline
 Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf} (Ch. 6) \& \cmd{sim/Lab6/*.asc} \\ \hline
 \end{tabular}
 \vspace{1cm}
 \end{titlepage}
 
+\pagenumbering{roman}
 \tableofcontents
 \newpage
+\pagenumbering{arabic}
 
 %% =====================================================================
 \section{Bài tập chính (Ex01 -- Ex10)}
@@ -90,7 +92,7 @@ Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf} (Ch. 6) \& \cmd{sim/Lab6/*.
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn $V_1=24\text{V}$ cấp cho điện trở $R_1=4\,\Omega$ mắc nối tiếp với cầu gồm $R_2=20\,\Omega$, $R_3=30\,\Omega$, $R_4=60\,\Omega$, $R_5=40\,\Omega$ và nhánh giữa $R_6=10\,\Omega$. Dùng biến đổi $\Delta$--Y tìm $R_{eq}$, dòng nguồn $I$ và công suất tiêu tán trên điện trở $10\,\Omega$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Biến đổi tam giác trên ($R_2=20\,\Omega, R_3=30\,\Omega, R_6=10\,\Omega$) sang hình sao Y ($R_a$ nối về nút trên, $R_b$ về nút trái, $R_c$ về nút phải):
 $$R_\Sigma = 20 + 30 + 10 = 60\,\Omega \implies R_a = \frac{20\cdot 30}{60} = 10\,\Omega, \quad R_b = \frac{20\cdot 10}{60} = \frac{10}{3}\,\Omega, \quad R_c = \frac{30\cdot 10}{60} = 5\,\Omega$$
 Tổng trở tương đương nhìn từ nguồn:
@@ -123,7 +125,7 @@ $P_{10\,\Omega}$ (mW) & $83.91$ & $83.91$ & $0.00\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Năm điện trở $R=1\text{k}\Omega$ ghép dạng cầu Wheatstone (\cmd{Ex02.asc}) cấp nguồn $10\text{V}$. Tìm $R_{AB}$, dòng và áp trên điện trở giữa và giải thích điều kiện cân bằng cầu.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Vì tỉ số hai nhánh đối xứng bằng nhau: $\frac{R_1}{R_2} = \frac{1\text{k}}{1\text{k}} = \frac{R_3}{R_4} = \frac{1\text{k}}{1\text{k}} \implies$ cầu cân bằng, điện thế hai nút giữa bằng nhau ($V_{M1} = V_{M2} = 5.00\text{V}$).
 Do đó $V_{\text{giữa}} = \mathbf{0.00\text{V}}$ và $I_{\text{giữa}} = \mathbf{0.00\text{mA}}$. Có thể tháo bỏ điện trở giữa khi tính $R_{AB}$:
 $$R_{AB} = (1\text{k} + 1\text{k}) \parallel (1\text{k} + 1\text{k}) = 2\text{k} \parallel 2\text{k} = \mathbf{1.00\text{k}\Omega}$$
@@ -149,7 +151,7 @@ Dòng qua điện trở giữa (mA) & $0.000$ & $0.000$ & $0.00\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn dòng $6\text{mA}$ đặt tại nút A hướng xuống đất (\cmd{Ex03.asc}: $I_1=6\text{mA}$ từ A đến 0). Các điện trở: $R_1=6\text{k}\Omega$ (A--B), $R_2=3\text{k}\Omega$ (B--C), $R_3=12\text{k}\Omega$ (A--C), $R_4=4\text{k}\Omega$ (B--0), $R_5=2\text{k}\Omega$ (C--0). Tính điện áp 3 nút và dòng qua từng điện trở.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 Biến đổi tam giác ($R_1=6\text{k}, R_2=3\text{k}, R_3=12\text{k}$) sang hình sao Y ($R_\Sigma = 21\text{k}\Omega$):
 $$R_A = \frac{6\cdot 12}{21} = \frac{24}{7}\text{k}\Omega, \quad R_B = \frac{6\cdot 3}{21} = \frac{6}{7}\text{k}\Omega, \quad R_C = \frac{3\cdot 12}{21} = \frac{12}{7}\text{k}\Omega$$
 Điện trở tương đương thấy từ nút A xuống đất:
@@ -186,7 +188,7 @@ $I_{R4}, I_{R5}$ (mA) & $-2.60,\,-3.40$ & $-2.60,\,-3.40$ & $0.00\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn $10\text{V}$ cấp cho nhánh trái ($R_1=2\text{k}\Omega, R_3=8\text{k}\Omega$) và nhánh phải ($R_2=4\text{k}\Omega, R_4=6\text{k}\Omega$); diode 1N4148 nối giữa hai nút giữa (Anode tại $V_1$, Cathode tại $V_2$). Dùng giả thiết $V_F=0.7\text{V}$ xác định trạng thái dẫn và các đại lượng.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Khi tháo diode: $V_{1,oc} = 10\cdot\frac{8}{10} = 8.00\text{V}$; $V_{2,oc} = 10\cdot\frac{6}{10} = 6.00\text{V}$. Vì $V_{1,oc} - V_{2,oc} = 2.00\text{V} > 0.7\text{V} \implies$ \textbf{diode dẫn thuận}.
   \item Tìm mạch tương đương Thévenin nhìn từ 2 đầu diode:
@@ -224,7 +226,7 @@ $I_{R3}, I_{R4}$ (mA) & $0.935,\; 1.130$ & $0.927,\; 1.146$ & $-0.86\,\%,\; +1.4
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn $30\text{V}$ cấp qua $R_1=1\text{k}\Omega$ tới nút $X$; từ $X$ rẽ thành nhánh $R_2=1.5\text{k}\Omega + R_3=4.7\text{k}\Omega$ xuống đất và nhánh $R_4=4.7\text{k}\Omega + D_1$ xuống đất. Xác định trạng thái diode ($V_F=0.7\text{V}$), $V_X$ và các dòng.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Tháo diode, áp hở mạch ở đầu $R_4$ bằng áp tại nút $X$: $V_{X,oc} = 30 \cdot \frac{6.2}{7.2} = 25.83\text{V} > 0.7\text{V} \implies$ \textbf{diode dẫn}.
   \item Phương trình KCL tại nút $X$:
@@ -256,7 +258,7 @@ $I_{R4} = I_D$ (mA) & $4.519$ & $4.528$ & $+0.20\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn $V_S=16\text{V}$, điện trở hạn dòng $R=220\,\Omega$, Zener $V_Z=12\text{V}$ song song tải $R_L$. Tính $V_L, I, I_L, I_Z, P_Z$ cho hai trường hợp $R_L=10\text{k}\Omega$ và $R_L=1\text{k}\Omega$; tìm $R_{L,\min}$ để mạch còn ổn áp.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Điều kiện đánh thủng: $V_{L,oc} = 16 \cdot \frac{R_L}{220 + R_L} \ge 12\text{V} \iff R_{L,\min} = 220 \cdot \frac{12}{16 - 12} = \mathbf{660\,\Omega}$.
   \item Cả $10\text{k}\Omega$ và $1\text{k}\Omega$ đều $> 660\,\Omega$ nên Zener dẫn ổn áp $V_L = 12.00\text{V}$, dòng tổng $I = \frac{16 - 12}{220} = \mathbf{18.18\text{mA}}$.
@@ -293,7 +295,7 @@ $R_{L,\min}$ ($\Omega$) & $660.0$ & -- & -- \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch \cmd{Ex07.asc}: nguồn $V_1$ kích Base qua $R_1=10\text{k}\Omega$, Collector nối nguồn $10\text{V}$ qua $R_2=470\,\Omega$, Emitter nối đất. Cho $\beta=100, V_{BE}=0.7\text{V}, V_{CE(sat)}=0.2\text{V}$. Tìm $V_1$ tại điểm bắt đầu bão hoà, $I_{C(sat)}$, và $V_C$ khi $V_1=1\text{V}, 6\text{V}$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Dòng bão hoà cực Collector: $I_{C(sat)} = \frac{10 - 0.2}{470} = \mathbf{20.85\text{mA}}$.
   \item Dòng Base biên bão hoà: $I_{B(sat)} = \frac{I_{C(sat)}}{\beta} = \frac{20.85\text{mA}}{100} = 0.2085\text{mA}$.
@@ -332,7 +334,7 @@ Tại $V_1=6\text{V}$, BJT bão hoà rất sâu ($I_B \approx 0.52\text{mA} \gg 
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Mạch \cmd{Ex08.asc}: $V_{CC}=6\text{V}$, $R_B=8.6\text{k}\Omega$, $V_Z=1.7\text{V}$ ghim tại Base, $R_L=400\,\Omega$, $R_E=100\,\Omega$, $\beta=100$, $V_{BE}=0.7\text{V}$. Tính $V_E, I_E, I_C, I_B, I_Z, V_{CE}, V_{CB}$ và kiểm tra vùng khuếch đại.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_B = V_Z = 1.70\text{V} \implies V_E = 1.70 - 0.70 = \mathbf{1.000\text{V}}$.
   \item $I_E = \frac{1.00}{100} = \mathbf{10.00\text{mA}}$; $I_C = \frac{\beta}{\beta+1} I_E = \frac{100}{101}\times 10 = \mathbf{9.901\text{mA}}$; $I_B = \frac{I_E}{101} = \mathbf{99.01\,\mu\text{A}}$.
@@ -366,7 +368,7 @@ Do dòng phân cực Zener nhỏ ($0.407\text{mA} < I_{bv}=1\text{mA}$), điện
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn sin $10\text{V}_{pk}$, $1\text{kHz}$ cấp qua $R_1=1\text{k}\Omega$ tới ngõ ra \cmd{out}. Ngõ ra mắc D1 (Anode tại \cmd{out}) tới nguồn $V_r=3\text{V}$ và D2 (Cathode tại \cmd{out}) xuống đất. Với $V_F=0.7\text{V}$, tìm $V_{out,\max}$ và $V_{out,\min}$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Bán kỳ dương ($V_{in} > 3.7\text{V}$): D1 dẫn, D2 ngắt $\implies V_{out,\max} = V_r + V_F = 3 + 0.7 = \mathbf{+3.70\text{V}}$.
   \item Bán kỳ âm ($V_{in} < -0.7\text{V}$): D2 dẫn, D1 ngắt $\implies V_{out,\min} = -V_F = \mathbf{-0.70\text{V}}$.
@@ -392,7 +394,7 @@ $V_{out,\min}$ (V) & $-0.700$ & $-0.691$ & $-1.29\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Nguồn $12\text{V}$ cấp qua $R_1=1\text{k}\Omega$ tới Zener $V_Z=5.1\text{V}$ đặt vào Base của NPN ($\beta=100, V_{BE}=0.7\text{V}$), Collector nối $12\text{V}$, Emitter nối tải $R_L$. Tính $V_{out}, I_Z, I_L, I_B$ với $R_L=100\,\Omega$ và quét $R_L \in \{50, 100, 1000\}\,\Omega$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item $V_{out} = V_Z - V_{BE} = 5.1 - 0.7 = \mathbf{4.40\text{V}}$ (gần như không đổi theo tải $R_L$).
   \item Với $R_L=100\,\Omega$: $I_L = \frac{4.40}{100} = \mathbf{44.00\text{mA}}$; $I_B = \frac{I_L}{\beta+1} = \frac{44\text{m}}{101} = \mathbf{435.6\,\mu\text{A}}$.
@@ -432,7 +434,7 @@ $I_B$ ($R_L=100\,\Omega$) ($\mu$A) & $435.6$ & $430.6$ & $-1.15\,\%$ \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Với mạch ổn áp nối tiếp ở Ex10, cho $R_1 = 1\text{k}\Omega \pm 5\%$ và $R_L = 100\,\Omega \pm 5\%$ dùng hàm \cmd{mc(val, 0.05)} lặp 20 lần. Phân tích điện trở nào ảnh hưởng mạnh hơn đến $V_{out}$ và đo độ phân tán.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item Sai số $R_1$ ($\pm 5\%$) làm $I_{R1}$ đổi $\pm 0.35\text{mA}$, qua nội trở động Zener $R_s=2\,\Omega$ chỉ làm $V_Z$ đổi $\pm 0.7\text{mV}$.
   \item Sai số $R_L$ ($\pm 5\%$) làm $I_L \approx I_C$ thay đổi $\pm 5\%$, làm $V_{BE} = V_T \ln(I_C/I_S)$ thay đổi:
@@ -462,7 +464,7 @@ Spread ($\max - \min$) & $0.0053$ ($5.32\text{mV}$) \\ \hline
 %% ---------------------------------------------------------------------
 \textbf{Đề bài:} Tháo tải $R_5=40\,\Omega$ khỏi mạch cầu Ex01 (\cmd{Ex12.asc}, nút tải ký hiệu \cmd{r}), dùng lệnh \cmd{.tf V(r) V1} tìm $V_{th}$, $R_{th}$ và suy ra dòng qua tải $40\,\Omega$.
 
-\textbf{1. Lời giải lý thuyết:}
+\textbf{Lời giải lý thuyết:}
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Tính $V_{th}$ (hở mạch tại \cmd{r}):} Đặt $V_1 = 24\text{V}$. Từ Ex01, $R_1=4\,\Omega$ nối tiếp với nhánh $(20\parallel (30+10))$? Không, tại nút \cmd{r}, $R_3=30\,\Omega$ và $R_6=10\,\Omega$ mắc nối tiếp song song với $R_2=20\,\Omega$ giữa $V_x$ và $V_y$, nối xuống đất qua $R_4=60\,\Omega$:
   $$R_{xy} = 20 \parallel (30 + 10) = 20 \parallel 40 = \frac{40}{3}\,\Omega$$
