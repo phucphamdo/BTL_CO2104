@@ -1,0 +1,444 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[AutoFakeBold=1.5]
+
+\usepackage[table]{xcolor}
+\usepackage{colortbl,array,tabularx,booktabs,longtable}
+\usepackage{enumitem,graphicx,float,caption,amsmath,amssymb}
+\graphicspath{{images/}}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{1F2F5E}
+\definecolor{accent}{HTML}{D98200}
+\definecolor{lightnavy}{HTML}{EAEFF8}
+\definecolor{lightorange}{HTML}{FFF8E8}
+\definecolor{guidegray}{HTML}{6E6E6E}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textbf{CO2013 -- Mạch điện -- Điện tử}}
+\fancyhead[R]{\small\itshape\color{guidegray} Bài giải chi tiết Lab 3: Bipolar Junction Transistor}
+\fancyfoot[L]{\small\itshape\color{guidegray} HCMUT -- Khoa KH\&KT Máy tính (Nhóm 9)}
+\fancyfoot[R]{\small\itshape\color{guidegray} Trang \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\titleformat{\section}{\sffamily\bfseries\Large\color{navy}}{\thesection.}{0.5em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\sffamily\bfseries\large\color{navy}}{\thesubsection.}{0.5em}{}
+
+\newtcolorbox{simbox}[1][Kết quả mô phỏng LTspice]{
+  colback=lightnavy!50,colframe=navy,arc=3pt,boxrule=0.8pt,
+  fonttitle=\sffamily\bfseries\small\color{white},title={#1},
+  left=7pt,right=7pt,top=4pt,bottom=4pt}
+
+\newtcolorbox{notebox}[1][Giải thích sai lệch \& Nhận xét]{
+  colback=lightorange,colframe=accent,arc=3pt,boxrule=0.8pt,
+  fonttitle=\sffamily\bfseries\small\color{white},title={#1},
+  left=7pt,right=7pt,top=4pt,bottom=4pt}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\simfig}[2]{\begin{figure}[H]\centering\includegraphics[width=0.84\linewidth]{#1}\caption{#2}\end{figure}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\sffamily\bfseries\large ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
+\vspace{1.8cm}
+{\sffamily\bfseries\Large\color{navy} MẠCH ĐIỆN -- ĐIỆN TỬ (CO2013)\par}
+{\itshape\color{navy} Electric and Electronic Circuits\par}
+\vspace{1.6cm}
+{\sffamily\bfseries\Huge\color{navy} BÀI GIẢI CHI TIẾT LAB 3\par}
+\vspace{0.4cm}
+{\sffamily\bfseries\Large\color{accent} BIPOLAR JUNCTION TRANSISTOR (BJT)\par}
+\vspace{1.2cm}
+{\normalsize Tài liệu lời giải tham khảo gồm: Lời giải giải tích lý thuyết,\\
+kết quả chạy mô phỏng thực tế trên LTspice,\\
+bảng đối chiếu sai số và giải thích vật lý linh kiện.\par}
+\vfill
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\bfseries\sffamily}p{4.5cm}|p{8.5cm}|}
+\hline
+Giảng viên hướng dẫn & Lê Trọng Nhân, Nguyễn Văn Hiếu \\ \hline
+Nhóm thực hiện & Nhóm 9 \\ \hline
+Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf} (Ch. 3) \& \cmd{Lab3/sim/*.asc} \\ \hline
+\end{tabular}
+\vspace{1cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+%% =====================================================================
+\section{Bài tập chính (Ex01 -- Ex10)}
+%% =====================================================================
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 1: BJT ở chế độ bão hoà và quét DC}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch NPN với $V_1 = 5\text{V}$, $R_2 = 100\,\Omega$, $V_2 = 10\text{V}$, transistor mặc định $\beta = 100$, $V_{BE} = 0.7\text{V}$, $V_{CE(\text{sat})} \approx 0.65\text{V}$.
+(a) Kiểm tra chế độ khuếch đại khi $R_1 = 10\text{k}\Omega$, sau đó đổi $R_1 = 1\text{k}\Omega$ để kiểm chứng chế độ bão hoà.
+(b) Với $R_1 = 1\text{k}\Omega$, quét $V_1$ từ $0$ đến $5\text{V}$ bước $0.1\text{V}$, xác định $V_1$, $I_B$ tại điểm bắt đầu bão hoà và dòng $I_{C(\text{sat})}$.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Trường hợp $R_1 = 10\text{k}\Omega$ (khuếch đại):}
+  $$I_B = \frac{V_1 - V_{BE}}{R_1} = \frac{5 - 0.7}{10\text{k}} = 0.430\text{mA}, \quad I_C = \beta I_B = 43.0\text{mA}$$
+  $$V_{CE} = V_2 - I_C R_2 = 10 - 43\text{m} \times 100 = 5.70\text{V} > V_{CE(\text{sat})} \implies \text{Active.}$$
+  \item \textbf{Trường hợp $R_1 = 1\text{k}\Omega$ (bão hoà):}
+  $$I_B = \frac{5 - 0.7}{1\text{k}} = 4.30\text{mA}, \quad I_{C,\text{active}} = 100 \times 4.30 = 430\text{mA} > I_{C(\text{sat})} = \frac{10 - 0.65}{100} = 93.5\text{mA}$$
+  Do đó Q1 đi vào \textbf{bão hoà} (nếu lấy $V_{CE(\text{sat})} \approx 0.1\text{V}$ thì $I_{C(\text{sat})} \approx 99.0\text{mA}$).
+  \item \textbf{Phần (b) Quét DC ($0 \to 5\text{V}$):} $I_{B(\text{sat})} \approx I_{C(\text{sat})}/\beta \approx 0.99\text{mA} \implies V_{1(\text{sat})} \approx 0.7 + 0.99\text{m}\times 1\text{k} = 1.69\text{V}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex01a.asc}, \cmd{Ex01b.asc})]
+\begin{itemize}[itemsep=1pt]
+  \item \cmd{R1 = 10k}: $I_B = 0.413\text{mA}$, $I_C = 41.30\text{mA}$, $V_{CE} = 5.870\text{V}$, $V_{BE} = 0.870\text{V}$.
+  \item \cmd{R1 = 1k}: $I_B = 4.105\text{mA}$, $I_C = 99.08\text{mA}$, $V_{CE} = 0.0915\text{V}$, $V_{BE} = 0.895\text{V}$.
+  \item Quét \cmd{.dc V1 0 5 0.1}: $I_C$ bão hoà ở mức $99.1\text{mA}$ khi $V_1 \approx 1.9\text{V}$ ($I_B \approx 1.0\text{mA}$).
+\end{itemize}
+\end{simbox}
+\simfig{Lab3/Ex01a_sim.png}{Kết quả Operating Point -- Exercise 1(a) với $R_1 = 1\text{k}\Omega$}
+\simfig{Lab3/Ex01b_sim.png}{Dạng sóng DC sweep \cmd{Ib(Q1)} và \cmd{Ic(Q1)} -- Exercise 1(b)}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 1 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$I_B$ khi $R_1=1\text{k}\Omega$ (mA) & $4.30$ & $4.11$ & $-4.42\,\%$ \\ \hline
+$I_C$ khi $R_1=1\text{k}\Omega$ (mA) & $93.5$ & $99.08$ & $+5.97\,\%$ \\ \hline
+$V_{CE}$ khi $R_1=1\text{k}\Omega$ (V) & $0.65$ & $0.0915$ & $-85.9\,\%$ \\ \hline
+$V_{1(\text{sat})}$ (V) & $1.69$ & $1.90$ & $+12.4\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{notebox}
+Ở dòng cao ($\sim 100\text{mA}$), điện áp $V_{BE}$ thực tế của mô hình NPN mặc định tăng lên khoảng $0.89\text{V}$ (thay vì $0.7\text{V}$), và điện áp bão hoà $V_{CE(\text{sat})}$ thực tế của BJT lý tưởng không có điện trở $R_C$ nội chỉ khoảng $92\text{mV}$ (thay vì giả định $0.65\text{V}$), nên $I_{C(\text{sat})}$ đạt tới $99.08\text{mA}$.
+\end{notebox}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 2: BJT làm khoá chuyển mạch và mạch driver tải}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} (a) $V_1=5\text{V}$, $V_2=10\text{V}$, tìm $R_1, R_2$ để $I_C = 50\text{mA}$ tại $V_{CE(\text{sat})} = 30\text{mV}$ ($\beta=100$).
+(b) Ngõ ra logic $V_2 = 5\text{V}$ có nội trở $R_1 = 100\,\Omega$ điều khiển tải $\text{LOAD} = 5\,\Omega$ nối nguồn $V_1 = 12\text{V}$, yêu cầu $300\text{mA} < I_C < 500\text{mA}$ và $I_{C(\max)} = 400\text{mA}$. Tìm dải $R_B$ và chọn giá trị thương mại $R_B = 1\text{k}\Omega$.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Phần (a):} $I_B = I_C / \beta = 50\text{mA}/100 = 0.50\text{mA} \implies R_1 = \frac{5 - 0.7}{0.5\text{m}} = 8600\,\Omega$; $R_2 = \frac{10 - 0.03}{50\text{m}} = 199.4\,\Omega$.
+  \item \textbf{Phần (b):} Với $300\text{mA} < I_C < 400\text{mA} \implies 3\text{mA} < I_B < 4\text{mA}$.
+  $$R_1 + R_B = \frac{5 - 0.7}{I_B} \implies 1075\,\Omega < 100 + R_B < 1433.3\,\Omega \implies 975\,\Omega < R_B < 1333.3\,\Omega$$
+  Chọn chuẩn $R_B = 1\text{k}\Omega \implies I_B = \frac{4.3}{1100} = 3.91\text{mA}$, $I_C = 390.9\text{mA}$, $V_{CE} = 12 - 0.391\times 5 = 10.05\text{V}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex02a.asc}, \cmd{Ex02b.asc})]
+\begin{itemize}[itemsep=1pt]
+  \item Phần (a): $I_B = 0.480\text{mA}$, $I_C = 47.97\text{mA}$, $V_{CE} = 0.434\text{V}$, $V_{BE} = 0.874\text{V}$.
+  \item Phần (b) với $R_B = 1\text{k}\Omega$: $I_B = 3.703\text{mA}$, $I_C = 370.25\text{mA}$, $V_{CE} = 10.149\text{V}$, $V_{BE} = 0.927\text{V}$.
+\end{itemize}
+\end{simbox}
+\simfig{Lab3/Ex02a_sim.png}{Kết quả mô phỏng Exercise 2(a) (\cmd{Ex02a.asc})}
+\simfig{Lab3/Ex02b_sim.png}{Kết quả mô phỏng Exercise 2(b) với $R_B = 1\text{k}\Omega$ (\cmd{Ex02b.asc})}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 2 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+Phần (a): $I_C$ (mA) & $50.00$ & $47.97$ & $-4.06\,\%$ \\ \hline
+Phần (a): $V_{CE}$ (V) & $0.030$ & $0.434$ & $+1347\,\%$ \\ \hline
+Phần (b): $I_B$ (mA) & $3.91$ & $3.70$ & $-5.37\,\%$ \\ \hline
+Phần (b): $I_C$ (mA) & $390.9$ & $370.3$ & $-5.27\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{notebox}
+Ở phần (a), do $V_{BE}$ thực tế của NPN là $0.874\text{V} > 0.7\text{V}$, dòng $I_B$ thực tế giảm còn $0.480\text{mA} \implies I_C = 47.97\text{mA}$, khiến Q1 vừa chớm ở vùng biên khuếch đại ($V_{CE} = 0.434\text{V}$) chứ chưa bão hoà sâu về $30\text{mV}$.
+\end{notebox}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 3: Phân cực cầu phân áp (Voltage-Divider Bias)}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch phân cực cầu phân áp với $V_1 = 12\text{V}$, $R_1 = 80\text{k}\Omega$, $R_2 = 40\text{k}\Omega$, $R_E = 3.3\text{k}\Omega$, $R_C = 1\text{k}\Omega$ (và thử $R_C = 10\,\Omega$). Tính $V_B, V_E, V_C, I_B, I_C, I_E$ và $V_{CE}$.
+
+\textbf{Lời giải lý thuyết (phương pháp gần đúng):}
+$$V_B \approx V_1\frac{R_2}{R_1+R_2} = 12\times\frac{40}{120} = 4.00\text{V}, \quad V_E = V_B - 0.7 = 3.30\text{V}$$
+$$I_E = \frac{V_E}{R_E} = \frac{3.30}{3.3\text{k}} = 1.000\text{mA} \approx I_C, \quad I_B = \frac{I_C}{\beta} = 10.0\,\mu\text{A}$$
+$$V_C = 12 - I_C R_C = 12 - 1.00\times 1 = 11.00\text{V}, \quad V_{CE} = V_C - V_E = 7.70\text{V}$$
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex03.asc}, $R_C = 1\text{k}\Omega$)]
+$V_B = 3.761\text{V}$, $V_E = 2.989\text{V}$, $V_C = 11.103\text{V}$, $V_{CE} = 8.114\text{V}$; $I_B = 8.969\,\mu\text{A}$, $I_C = 0.897\text{mA}$, $I_E = 0.906\text{mA}$. (Khi $R_C = 10\,\Omega$: $V_C = 11.991\text{V}$, $I_C$ giữ nguyên $0.897\text{mA}$.)
+\end{simbox}
+\simfig{Lab3/Ex03_sim.png}{Kết quả Operating Point -- Exercise 3 ($R_C = 1\text{k}\Omega$)}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 3 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$V_B$ (V) & $4.00$ & $3.761$ & $-5.98\,\%$ \\ \hline
+$V_E$ (V) & $3.30$ & $2.989$ & $-9.42\,\%$ \\ \hline
+$I_C$ (mA) & $1.000$ & $0.897$ & $-10.3\,\%$ \\ \hline
+$V_{CE}$ (V) & $7.70$ & $8.114$ & $+5.38\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{notebox}
+Vì $R_{\text{th}} = R_1\parallel R_2 = 26.67\text{k}\Omega$ không quá nhỏ so với $\beta R_E = 330\text{k}\Omega$, sụt áp do dòng $I_B$ làm $V_B$ giảm từ $4.00\text{V}$ xuống $3.761\text{V}$ (sai số gần đúng $\sim 6\text{--}10\,\%$).
+\end{notebox}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 4: Mạch PNP và mạch cặp bù NPN/PNP}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} (a) Mạch PNP: $V_1 = 12\text{V}$ (cực E), $V_2 = 8\text{V}$ qua $R_1 = 40\text{k}\Omega$ vào cực B, $R_2 = 1\text{k}\Omega$ nối cực C xuống mass.
+(b) Mạch cặp bù NPN ($Q_1$) và PNP ($Q_2$) cấp nguồn $\pm 5\text{V}$, ngõ vào $+5\text{V}$ qua $R_1 = 10\text{k}\Omega$, tải $R_2 = 1\text{k}\Omega$ từ điểm chung E xuống mass.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Phần (a):} $V_E = 12\text{V}$, $V_B = 12 - 0.7 = 11.3\text{V} \implies I_B = \frac{11.3 - 8}{40\text{k}} = 82.5\,\mu\text{A}$, $I_C = 8.25\text{mA}$, $V_C = 8.25\text{m}\times 1\text{k} = 8.25\text{V}$, $V_{EC} = 12 - 8.25 = 3.75\text{V}$ (Active).
+  \item \textbf{Phần (b):} Với $V_{\text{in}} = +5\text{V}$, $Q_1$ (NPN) dẫn thuận, $Q_2$ (PNP) bị phân cực ngược nên ngắt ($I_{C2}=0$).
+  $$I_{E1} = \frac{5 - 0.7}{R_2 + R_1/(\beta+1)} = \frac{4.3}{1000 + 99} = 3.913\text{mA}, \quad V_E = 3.913\text{V}.$$
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex04a.asc}, \cmd{Ex04b.asc})]
+\begin{itemize}[itemsep=1pt]
+  \item Phần (a): $V_B = 11.172\text{V}$, $V_C = 7.931\text{V}$, $|I_B| = 79.31\,\mu\text{A}$, $|I_C| = 7.931\text{mA}$.
+  \item Phần (b): $V_B = 4.622\text{V}$, $V_E = 3.814\text{V}$, $I_{B1} = 37.76\,\mu\text{A}$, $I_{C1} = 3.776\text{mA}$, $I_{R2} = 3.814\text{mA}$, $I_{C2} \approx 0$ (ngắt).
+\end{itemize}
+\end{simbox}
+\simfig{Lab3/Ex04a_sim.png}{Kết quả Operating Point -- Exercise 4(a) (mạch PNP)}
+\simfig{Lab3/Ex04b_sim.png}{Kết quả Operating Point -- Exercise 4(b) (cặp bù NPN/PNP)}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 4 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+Phần (a): $|I_C|$ (mA) & $8.25$ & $7.931$ & $-3.87\,\%$ \\ \hline
+Phần (a): $V_C$ (V) & $8.25$ & $7.931$ & $-3.87\,\%$ \\ \hline
+Phần (b): $V_E$ (V) & $3.913$ & $3.814$ & $-2.53\,\%$ \\ \hline
+Phần (b): $I_{C1}$ (mA) & $3.874$ & $3.776$ & $-2.53\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 5: Mạch NPN có điện trở cực Emitter}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch NPN với $V_1 = 12\text{V}$, $V_2 = 4\text{V}$, $R_1 = 40\text{k}\Omega$, $R_2 = R_3 = 1\text{k}\Omega$ ($\beta=100$).
+
+\textbf{Lời giải lý thuyết:}
+$$I_B = \frac{V_2 - V_{BE}}{R_1 + (\beta+1)R_3} = \frac{4 - 0.7}{40\text{k} + 101\text{k}} = 23.40\,\mu\text{A}, \quad I_C = 2.340\text{mA}, \quad I_E = 2.364\text{mA}$$
+$$V_E = 2.364\text{V}, \quad V_C = 12 - 2.340 = 9.660\text{V}, \quad V_{CE} = 7.296\text{V}.$$
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex05.asc})]
+$I_B = 22.73\,\mu\text{A}$, $I_C = 2.273\text{mA}$, $I_E = 2.295\text{mA}$, $V_B = 3.091\text{V}$, $V_E = 2.295\text{V}$, $V_C = 9.727\text{V}$, $V_{CE} = 7.432\text{V}$.
+\end{simbox}
+\simfig{Lab3/Ex05_sim.png}{Kết quả Operating Point -- Exercise 5 (\cmd{Ex05.asc})}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 5 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$I_B$ ($\mu$A) & $23.40$ & $22.73$ & $-2.86\,\%$ \\ \hline
+$I_C$ (mA) & $2.340$ & $2.273$ & $-2.86\,\%$ \\ \hline
+$V_{CE}$ (V) & $7.296$ & $7.432$ & $+1.86\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 6: Mạch Darlington}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch cặp Darlington gồm $Q_1, Q_2$ ($\beta=100$), $V_1=10\text{V}$, $V_2=3\text{V}$, $R_1=470\text{k}\Omega$, $R_2=4.7\text{k}\Omega$, $R_3=470\,\Omega$.
+
+\textbf{Lời giải lý thuyết:}
+$$I_{B1} = \frac{3 - 2\times 0.7}{470\text{k}} = \frac{1.6}{470\text{k}} = 3.404\,\mu\text{A}, \quad I_{C1} = 0.340\text{mA}, \quad I_{B2} = I_{E1} = 0.344\text{mA}$$
+Nếu $Q_2$ khuếch đại thì $I_{C2} = 34.38\text{mA} > I_{C2(\text{sat})} = \frac{10 - 0.14}{470} = 20.98\text{mA}$, do đó \textbf{$Q_2$ bão hoà}.
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex06.asc})]
+$I_{B1} = 2.987\,\mu\text{A}$, $I_{C1} = 0.299\text{mA}$, $I_{B2} = 0.302\text{mA}$, $I_{C2} = 20.976\text{mA}$, $V_{C2} = 0.141\text{V}$ ($Q_2$ bão hoà).
+\end{simbox}
+\simfig{Lab3/Ex06_sim.png}{Kết quả Operating Point -- Exercise 6 (\cmd{Ex06.asc})}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 6 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$I_{B1}$ ($\mu$A) & $3.404$ & $2.987$ & $-12.2\,\%$ \\ \hline
+$I_{C2}$ (mA) & $20.98$ (sat) & $20.98$ & $0.00\,\%$ \\ \hline
+$V_{C2}$ (V) & $\approx 0.1\text{--}0.2$ & $0.141$ & -- \\ \hline
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 7: Mạch Common-Base}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch cực B chung với $V_1=4\text{V}$, $V_2=10\text{V}$, $R_1=1.2\text{k}\Omega$, $R_2=2.4\text{k}\Omega$.
+
+\textbf{Lời giải lý thuyết:}
+$$I_E = \frac{4 - 0.7}{1.2\text{k}} = 2.750\text{mA}, \quad I_C = \frac{100}{101}I_E = 2.723\text{mA}, \quad I_B = 27.23\,\mu\text{A}$$
+$$V_C = 10 - 2.723\text{m}\times 2.4\text{k} = 3.465\text{V}, \quad V_{CB} = 3.465\text{V} > 0 \implies \text{Active.}$$
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex07.asc})]
+$I_E = 2.667\text{mA}$, $I_C = 2.641\text{mA}$, $I_B = 26.41\,\mu\text{A}$, $V_E = -0.799\text{V}$, $V_C = 3.662\text{V}$.
+\end{simbox}
+\simfig{Lab3/Ex07_sim.png}{Kết quả Operating Point -- Exercise 7 (\cmd{Ex07.asc})}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 7 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$I_E$ (mA) & $2.750$ & $2.667$ & $-3.02\,\%$ \\ \hline
+$I_C$ (mA) & $2.723$ & $2.641$ & $-3.01\,\%$ \\ \hline
+$V_C$ (V) & $3.465$ & $3.662$ & $+5.69\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 8: Mạch gương dòng điện (Current Mirror)}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} $V_1 = 12\text{V}$, tải $R_2 = 1\text{k}\Omega$, $Q_1, Q_2$ giống nhau ($\beta=100$). Tính với $R_1 = 2\text{k}\Omega$ và $R_1 = 100\,\Omega$.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Khi $R_1 = 2\text{k}\Omega$:} $I_{\text{CTRL}} = \frac{12 - 0.7}{2\text{k}} = 5.650\text{mA}$; $I_{C1} = I_L = \frac{\beta}{\beta+2} I_{\text{CTRL}} = \frac{100}{102}\times 5.650 = 5.539\text{mA}$. Vì $V_{C2} = 12 - 5.539 = 6.46\text{V} > 0.2\text{V}$, gương dòng hoạt động chính xác ($I_L \approx I_{\text{CTRL}}$).
+  \item \textbf{Khi $R_1 = 100\,\Omega$:} $I_{\text{CTRL}} = \frac{12 - 0.7}{100} = 113.0\text{mA} \implies I_{C1} \approx 110.8\text{mA}$. Tuy nhiên tải $R_2 = 1\text{k}\Omega$ chỉ cho phép dòng tối đa $I_{L(\text{sat})} \approx 12/1\text{k} = 12.0\text{mA}$. Do đó \textbf{$Q_2$ bị bão hoà sâu} ($V_{C2}\approx 0.1\text{V}$), không thể phản chiếu dòng $113\text{mA}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex08.asc}, \cmd{.step param R1v list 2k 100})]
+Tại $R_1 = 2\text{k}\Omega$: $I(R_1) \approx 5.6\text{mA}$, $I_L = I(R_2) \approx 5.5\text{mA}$. Tại $R_1 = 100\,\Omega$: $I(R_1)$ tăng vọt lên $>110\text{mA}$, nhưng $I(R_2)$ bị kẹp bão hoà ở mức $\approx 12\text{mA}$.
+\end{simbox}
+\simfig{Lab3/Ex08_sim.png}{Kết quả quét tham số \cmd{R1v} (2k và 100) -- Exercise 8 (\cmd{Ex08.asc})}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 8 (Lab 3)}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{Hiện tượng trên LTspice} \\ \hline
+$I_{\text{CTRL}}$, $R_1=2\text{k}\Omega$ (mA) & $5.650$ & $\approx 5.6$ \\ \hline
+$I_L$, $R_1=2\text{k}\Omega$ (mA) & $5.539$ & $\approx 5.5$ (gương dòng hoạt động) \\ \hline
+$I_{\text{CTRL}}$, $R_1=100\,\Omega$ (mA) & $113.0$ & $> 110$ \\ \hline
+$I_L$, $R_1=100\,\Omega$ (mA) & $12.0$ (bão hoà) & $\approx 12.0$ ($Q_2$ bão hoà, mất tính chất gương) \\ \hline
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 9: Cổng logic NOT dùng BJT}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} $V_2=5\text{V}$, $R_C=10\text{k}\Omega$, $R_B=10\text{k}\Omega$, xung vào $0\text{--}5\text{V}$ chu kỳ $100\text{ms}$ ($PW=50\text{ms}$). Giải thích mức logic ra và khả năng kéo LED khi mắc thêm $220\,\Omega$ song song $R_C$.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Ngõ vào $0\text{V}$:} $V_{BE}=0 < 0.7\text{V} \implies Q_1$ ngắt $\implies V_{\text{out}} = 5.00\text{V}$ (mức CAO).
+  \item \textbf{Ngõ vào $5\text{V}$:} $I_B = (5 - 0.7)/10\text{k} = 0.430\text{mA}$, $\beta I_B = 43.0\text{mA} \gg I_{C(\text{sat})} = 5/10\text{k} = 0.50\text{mA} \implies Q_1$ bão hoà $\implies V_{\text{out}} \approx 0.05\text{V}$ (mức THẤP).
+  \item \textbf{Dòng tối đa:} Mạch chỉ cấp được tối đa $5\text{V}/10\text{k}\Omega = 0.50\text{mA}$, không đủ sáng LED ($\sim 10\text{--}20\text{mA}$). Mắc thêm $220\,\Omega$ song song $R_C$ giúp dòng cấp tăng lên $(5-1.7)/220 \approx 15\text{mA}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex09.asc}, \cmd{.tran 0 200m 0 0.1m})]
+Ngõ ra \cmd{V(vout)} đảo pha chính xác với xung vào: đạt $5.00\text{V}$ khi $V_{\text{in}}=0\text{V}$ và giảm xuống $\approx 0.02\text{V}$ khi $V_{\text{in}}=5\text{V}$.
+\end{simbox}
+\simfig{Lab3/Ex09_sim.png}{Dạng sóng Transient cổng NOT BJT -- Exercise 9 (\cmd{Ex09.asc})}
+
+%% ---------------------------------------------------------------------
+\subsection{Exercise 10: Mạch Optocoupler}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Nguồn $9\text{V}$ cấp qua $10\text{k}\Omega$ cho LED ($V_F = 1.7\text{V}$, $\text{CTR}=2$), phototransistor kéo lên $5\text{V}$ qua $R_2 = 4.7\text{k}\Omega$. Tính $I_F, I_{R2}, V_{\text{out}}$ khi đóng và mở công tắc.
+
+\textbf{Lời giải lý thuyết:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Công tắc đóng ($V_1 = 9\text{V}$):} $I_F = \frac{9 - 1.7}{10\text{k}} = 0.730\text{mA}$; dòng cần thiết $I_C = \text{CTR}\cdot I_F = 1.460\text{mA} > I_{C(\text{sat})} = \frac{5 - 0.14}{4.7\text{k}} = 1.034\text{mA} \implies Q_1$ bão hoà, $V_{\text{out}} \approx 0.14\text{V}$.
+  \item \textbf{Công tắc mở ($V_1 = 0\text{V}$):} $I_F = 0$, $Q_1$ ngắt $\implies I_{R2} = 0$, $V_{\text{out}} = 5.00\text{V}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex10.asc})]
+\begin{itemize}[itemsep=1pt]
+  \item Đóng ($V_1=9\text{V}$): $I_F = 0.7314\text{mA}$, $I_{R2} = 1.0335\text{mA}$, $V_{\text{out}} = 0.1426\text{V}$.
+  \item Mở ($V_1=0\text{V}$): $I_F = 0\text{mA}$, $I_{R2} = 0.45\text{nA}$, $V_{\text{out}} = 5.000\text{V}$.
+\end{itemize}
+\end{simbox}
+\simfig{Lab3/Ex10_on_sim.png}{Kết quả Optocoupler khi đóng công tắc ($V_1 = 9\text{V}$)}
+\simfig{Lab3/Ex10_off_sim.png}{Kết quả Optocoupler khi mở công tắc ($V_1 = 0\text{V}$)}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Exercise 10 (Lab 3)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Đại lượng} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Sai lệch} \\ \hline
+$I_F$ khi đóng (mA) & $0.730$ & $0.7314$ & $+0.19\,\%$ \\ \hline
+$I_{R2}$ khi đóng (mA) & $1.034$ & $1.0335$ & $-0.05\,\%$ \\ \hline
+$V_{\text{out}}$ khi đóng (V) & $0.14$ & $0.1426$ & $+1.86\,\%$ \\ \hline
+$V_{\text{out}}$ khi mở (V) & $5.00$ & $5.000$ & $0.00\,\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+\section{Bài tập nâng cao (Adv01 -- Adv02)}
+%% =====================================================================
+
+%% ---------------------------------------------------------------------
+\subsection{Advanced Exercise 1: Độ ổn định điểm tĩnh Q theo $\beta$}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch phân áp ($V_1=12\text{V}$, $R_1=47\text{k}\Omega$, $R_2=10\text{k}\Omega$, $R_C=2.2\text{k}\Omega$, $R_E=1\text{k}\Omega$) khi $\beta \in \{50, 100, 200\}$.
+
+\textbf{Lời giải lý thuyết:}
+$V_{\text{th}} = 12\times\frac{10}{57} = 2.105\text{V}$, $R_{\text{th}} = 47\text{k}\parallel 10\text{k} = 8.246\text{k}\Omega$.
+Dùng công thức chính xác $I_C = \beta\frac{V_{\text{th}} - 0.7}{R_{\text{th}} + (\beta+1)R_E}$ và $V_{CE} = 12 - I_C(R_C + R_E)$:
+\begin{itemize}[itemsep=1pt]
+  \item $\beta = 50 \implies I_C = 1.187\text{mA}$, $V_{CE} = 8.18\text{V}$.
+  \item $\beta = 100 \implies I_C = 1.286\text{mA}$, $V_{CE} = 7.87\text{V}$.
+  \item $\beta = 200 \implies I_C = 1.343\text{mA}$, $V_{CE} = 7.70\text{V}$.
+\end{itemize}
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex11.asc}, \cmd{.meas DC Ic}, \cmd{.meas DC Vce})]
+Step 1 ($\beta=50$): $I_C = 1.220\text{mA}$, $V_{CE} = 8.073\text{V}$.
+Step 2 ($\beta=100$): $I_C = 1.321\text{mA}$, $V_{CE} = 7.760\text{V}$.
+Step 3 ($\beta=200$): $I_C = 1.378\text{mA}$, $V_{CE} = 7.583\text{V}$.
+\end{simbox}
+\simfig{Lab3/Ex11_sim.png}{Kết quả \cmd{.meas} theo 3 giá trị $\beta$ -- Advanced Exercise 1}
+
+\begin{table}[H]\centering\small
+\caption{Bảng đối chiếu Advanced Exercise 1 (Lab 3)}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\beta$ & $I_C$ lý thuyết (mA) & $I_C$ LTspice (mA) & $V_{CE}$ lý thuyết (V) & $V_{CE}$ LTspice (V) \\ \hline
+$50$ & $1.187$ & $1.220$ & $8.18$ & $8.073$ \\ \hline
+$100$ & $1.286$ & $1.321$ & $7.87$ & $7.760$ \\ \hline
+$200$ & $1.343$ & $1.378$ & $7.70$ & $7.583$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{notebox}
+Khi $\beta$ thay đổi tới $+300\,\%$ (từ $50$ lên $200$), dòng $I_C$ trên thực tế chỉ biến thiên $+13.0\,\%$ (từ $1.220\text{mA}$ lên $1.378\text{mA}$). Điều này chứng minh hiệu quả ổn định điểm làm việc của mạch phân cực cầu phân áp kết hợp hồi tiếp âm qua điện trở $R_E$.
+\end{notebox}
+
+%% ---------------------------------------------------------------------
+\subsection{Advanced Exercise 2: Đáp ứng tần số mạch khuếch đại Common-Emitter}
+%% ---------------------------------------------------------------------
+\textbf{Đề bài:} Mạch khuếch đại CE với $I_C \approx 1.32\text{mA}$, $R_C = 2.2\text{k}\Omega$, $R_L = 10\text{k}\Omega$, $C_{\text{in}}=C_{\text{out}}=10\,\mu\text{F}$, $C_E=100\,\mu\text{F}$, model \cmd{QA} có $C_{je}=10\text{pF}$, $C_{jc}=4\text{pF}$, $\tau_f=0.4\text{ns}$.
+
+\textbf{Lời giải lý thuyết:}
+$$g_m = \frac{I_C}{V_T} = \frac{1.32\text{mA}}{25.9\text{mV}} \approx 51.0\text{mS}, \quad R_C \parallel R_L = 2.2\text{k} \parallel 10\text{k} = 1.803\text{k}\Omega$$
+$$|A_v| \approx g_m (R_C \parallel R_L) \approx 51.0\text{m} \times 1.803\text{k} \approx 91.9\text{ V/V} \approx 39.3\text{ dB}.$$
+
+\begin{simbox}[Kết quả mô phỏng LTspice (\cmd{Ex12.asc}, \cmd{.ac dec 20 10 100Meg})]
+Đáp ứng biên độ \cmd{V(vout)} cho thấy mạch khuếch đại trong dải trung tần và suy giảm ở hai đầu tần số thấp (do $C_{\text{in}}, C_E, C_{\text{out}}$) và tần số cao (do $C_{je}, C_{jc}$ và hiệu ứng Miller).
+\end{simbox}
+\simfig{Lab3/Ex12_sim.png}{Đáp ứng tần số AC sweep -- Advanced Exercise 2 (\cmd{Ex12.asc})}
+
+\end{document}

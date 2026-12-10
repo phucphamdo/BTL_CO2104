@@ -1,0 +1,9 @@
+﻿* Lab 3 - Ex02 (a): BJT switch in saturation
+V1 b_src 0 5
+V2 vcc 0 10
+R1 b_src b 8600
+R2 vcc c 199.4
+Q1 c b 0 NPN
+.model NPN NPN(Bf=100)
+.op
+.end
