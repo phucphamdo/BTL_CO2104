@@ -351,7 +351,7 @@ Dự án bao gồm 6 bài Lab thực hành mô phỏng tương ứng với các 
 \begin{itemize}[itemsep=2pt]
   \item \textbf{Lab 1 (DC Circuits \& Basic Laws):} Ánh xạ từ Chương 1 (\textit{First Project on PSpice}), gồm 10 bài tập phân tích mạch một chiều, định luật Ohm, Kirchhoff (KCL, KVL), nguồn phụ thuộc (VCVS), điện trở tương đương và biến đổi sao -- tam giác.
   \item \textbf{Lab 2 (Diode Circuits \& Applications):} Ánh xạ từ Chương 2 (\textit{Diode Circuits Analysis}), gồm 10 bài tập về đặc tuyến V-I, diode nối tiếp, mạch xén, chuyển nguồn, chỉnh lưu bán kỳ/toàn kỳ, ổn áp Zener và bộ nguồn AC/DC.
-  \item \textbf{Lab 3 (Bipolar Junction Transistor -- BJT):} Ánh xạ từ Chương 3 (\textit{Bipolar Junction Transistor}), gồm 10 bài tập về vùng bão hoà, họ đặc tuyến ngõ ra, mạch công tắc BJT, phân cực, cặp Darlington, gương dòng và cổng logic.
+  \item \textbf{Lab 3 (Bipolar Junction Transistor -- BJT):} Ánh xạ từ Chương 3 (\textit{Bipolar Junction Transistor}), gồm 10 bài tập chính về vùng bão hoà, DC Sweep, khoá BJT, lái tải, phân cực phân áp, PNP, cặp bù NPN/PNP, điện trở emitter, Darlington, base chung, gương dòng, cổng logic NOT và optocoupler mô hình hành vi; cùng 2 bài nâng cao về độ ổn định điểm tĩnh $Q$ theo $\beta$ và đáp ứng tần số mạch khuếch đại CE.
   \item \textbf{Lab 4 (Operational Amplifier -- Op-Amp):} Ánh xạ từ Chương 5 (\textit{Operational Amplifier}), gồm 10 bài tập về mạch đệm điện áp, khuếch đại không đảo/đảo, mạch cộng, mạch tích phân/vi phân, bộ lọc tích cực thông thấp/thông cao và bộ so sánh Schmitt Trigger.
   \item \textbf{Lab 5 (Field Effect Transistor -- FET/MOSFET):} Ánh xạ từ Chương 6 (\textit{Field Effect Transistor}), gồm 10 bài tập về JFET (đặc tuyến ra, truyền đạt, tự phân cực, phân áp), MOSFET kênh liên tục và kênh cảm ứng (Depletion/Enhancement MOS), mạch khoá công suất và mạch lái động cơ DC kèm diode dập xung flyback; cùng 2 bài nâng cao về khảo sát $R_{\text{DS(on)}}$ phi tuyến và cổng đảo CMOS logic.
   \item \textbf{Lab 6 (Review Laboratory: Circuits with Diodes and Transistors):} Ánh xạ từ Chương 7, gồm 10 bài tập tổng hợp về mạch cầu điện trở, mạch tam giác nguồn dòng, diode trong mạch cầu/mạng hỗn hợp, ổn áp Zener đa mức tải, BJT bão hoà, mạch ghim hai ngưỡng và bộ ổn áp nối tiếp Zener + BJT; cùng 2 bài nâng cao về phân tích thống kê Monte Carlo sai số linh kiện và trích xuất tương đương Thévenin tự động bằng lệnh \texttt{.tf}.
@@ -560,8 +560,8 @@ Dbreak, mô hình TI & D với \texttt{.model} mặc định hoặc mô hình tr
 \hc{Lab} & \hc{Giữ nguyên} & \hc{Điều chỉnh} & \hc{Thay thế} & \hc{Nâng cao} & \hc{Phụ trách}\\ \hline
 Lab 1 & 7 & 3 & 0 & 2 & \TVb\\ \hline
 Lab 2 & 9 & 0 & 1 & 2 & \TVb\\ \hline
-Lab 3 & -- & -- & -- & -- & \TVc\\ \hline
-Lab 4 & -- & -- & -- & -- & \TVc\\ \hline
+Lab 3 & 4 & 5 & 1 & 2 & \TVc\\ \hline
+Lab 4 & 2 & 5 & 3 & 2 & \TVc\\ \hline
 Lab 5 & 2 & 6 & 2 & 2 & \TVa\\ \hline
 Lab 6 & 3 & 5 & 2 & 2 & \TVa\\ \hline
 \end{tabular}%
@@ -655,20 +655,80 @@ Adv02 & Ripple versus filter capacitor & Khảo sát quan hệ giữa điện du
 \hinhanh{lab2-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 2 (LTspice)}{fig:lab2}
 
 %% ---- Lab 3 ----
-\subsection{Lab 3}
-\cachlam[Gợi ý từ đề cho Lab 3]{\textbf{Chương gốc:} Ch.~3 -- Bipolar Junction Transistor. \textbf{Nội dung:} 13 mục -- bão hoà, DC Sweep, khoá BJT, lái tải, phân cực, PNP, NPN + PNP, điện trở emitter, Darlington, base chung, gương dòng, cổng logic, opto. \textbf{Lưu ý:} chọn/gộp còn \textbf{10 bài}; tìm mô hình optocoupler hoặc xây dựng mô hình tương đương. \textbf{Gợi ý nâng cao:} độ ổn định điểm làm việc khi $\beta$ thay đổi; Monte Carlo sai số điện trở; đáp ứng tần số của mạch khuếch đại emitter chung.}
-\labbang{3}
-\hd{Bài tập nâng cao: tên, mục tiêu, mô tả ngắn.}
-\advbang{3}
-\hinhanh{lab3-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 3 (LTspice)}{fig:lab3}
+\subsection{Lab 3: Bipolar Junction Transistor (BJT)}
+
+\begin{table}[H]\centering\small
+\caption{Danh sách bài tập Lab 3}\label{tab:lab3}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{2.6cm}|p{3.2cm}|p{1.9cm}|p{3.2cm}|p{2.2cm}|}
+\hline
+\hc{\#} & \hc{Bài gốc} & \hc{Bài mới (LTspice)} & \hc{Trạng thái} & \hc{Lệnh mô phỏng} & \hc{Sai lệch LT -- MP}\\ \hline
+1 & Ch.~3, Sec.~3.1--3.2: Saturation \& DC Sweep & Ex01: BJT bão hoà và quét DC $V_1$ & Điều chỉnh & \texttt{.op} ($R_1=10\text{k}, 1\text{k}$) \newline \texttt{.dc V1 0 5 0.1} & $I_C$: $+5{,}97\,\%$; $I_B$: $-4{,}42\,\%$ \\ \hline
+2 & Ch.~3, Sec.~3.3--3.4: Switch \& Driver & Ex02: BJT làm khoá và mạch driver tải & Điều chỉnh & \texttt{.op} ($R_B=1\text{k}$, $\text{LOAD}=5\Omega$) & $I_C$: $-4{,}06\,\%$ (a); $-5{,}27\,\%$ (b) \\ \hline
+3 & Ch.~3, Sec.~3.5: Simple bias & Ex03: Phân cực cầu phân áp & Điều chỉnh & \texttt{.op} ($R_1=80\text{k}, R_2=40\text{k}, R_E=3{,}3\text{k}$) & $I_C$: $-10{,}3\,\%$; $V_{CE}$: $+5{,}38\,\%$ \\ \hline
+4 & Ch.~3, Sec.~3.6--3.7: PNP \& NPN/PNP & Ex04: Mạch PNP và cặp bù NPN/PNP & Điều chỉnh & \texttt{.op} ($V_1=12\text{V}$; $\pm 5\text{V}$) & $|I_C|$: $-3{,}87\,\%$ (a); $V_E$: $-2{,}53\,\%$ (b) \\ \hline
+5 & Ch.~3, Sec.~3.8: Emitter resistor & Ex05: NPN có điện trở cực Emitter & Điều chỉnh & \texttt{.op} ($R_2=R_3=1\text{k}$) & $I_C$: $-2{,}86\,\%$; $V_{CE}$: $+1{,}86\,\%$ \\ \hline
+6 & Ch.~3, Sec.~3.9: Darlington & Ex06: Mạch cặp Darlington & Giữ nguyên & \texttt{.op} ($R_1=470\text{k}, R_3=470$) & $I_{C2}$: $0{,}00\,\%$ (bão hoà) \\ \hline
+7 & Ch.~3, Sec.~3.10: Common-base & Ex07: Mạch cực Base chung & Giữ nguyên & \texttt{.op} ($R_1=1{,}2\text{k}, R_2=2{,}4\text{k}$) & $I_C$: $-3{,}01\,\%$; $V_C$: $+5{,}69\,\%$ \\ \hline
+8 & Ch.~3, Sec.~3.11: Current mirror & Ex08: Mạch gương dòng điện & Giữ nguyên & \texttt{.op} \newline \texttt{.step param R1v list 2k 100} & $I_L \approx 5{,}5\text{mA}$ (2k); kẹp $12\text{mA}$ (100$\Omega$) \\ \hline
+9 & Ch.~3, Sec.~3.12: NOT gate & Ex09: Cổng logic NOT dùng BJT & Giữ nguyên & \texttt{.tran 0 200m 0 0.1m} \newline \texttt{PULSE(0 5 ...)} & $V_{\text{out,H}}=5{,}00\text{V}$; $V_{\text{out,L}}\approx 0{,}02\text{V}$ \\ \hline
+10 & Ch.~3, Sec.~3.13: Optocoupler & Ex10: Optocoupler mô hình hành vi & Thay thế & \texttt{.op} (LED + \texttt{F1} + \texttt{QN}, $g=0{,}02$) & $I_F$: $+0{,}19\,\%$; $V_{\text{out}}$: $+1{,}86\,\%$ \\ \hline
+\end{tabular}
+\par\vspace{2pt}{\footnotesize Trạng thái: \textbf{Giữ nguyên} (chỉ đổi công cụ) / \textbf{Điều chỉnh} (đổi linh kiện, giá trị nhưng giữ mục tiêu) / \textbf{Thay thế} (bài tương đương mới).}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Bài tập nâng cao Lab 3}\label{tab:adv3}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{1.5cm}|p{3.6cm}|p{4.2cm}|p{5.2cm}|}
+\hline
+\hc{Mã file} & \hc{Tên bài} & \hc{Mục tiêu} & \hc{Mô tả ngắn}\\ \hline
+Adv01 & Độ ổn định điểm tĩnh $Q$ theo $\beta$ & Đánh giá độ nhạy của $I_C, V_{CE}$ khi $\beta$ thay đổi từ 50 đến 200. & Dùng \texttt{.step param BF list 50 100 200} và \texttt{.meas DC}; khi $\beta$ tăng $+300\,\%$, $I_C$ chỉ tăng $+13{,}0\,\%$ ($1{,}22 \to 1{,}38\text{mA}$). \\ \hline
+Adv02 & Đáp ứng tần số mạch khuếch đại CE & Khảo sát băng thông trung tần, tần số cắt dưới $f_L$ và cắt trên $f_H$. & Mô hình \texttt{QA} có điện dung ký sinh ($C_{je}=10\text{p}, C_{jc}=4\text{p}, \tau_f=0{,}4\text{n}$), quét \texttt{.ac dec 20 10 100Meg} đo $|A_v|$ và $f_{-3\text{dB}}$. \\ \hline
+\end{tabular}
+\end{table}
+
+\hinhanh{lab3-demo.png}{0.85\linewidth}{Minh hoạ bài tập tiêu biểu Ex10 Lab 3: Mạch Optocoupler mô hình hành vi (LED + nguồn dòng phụ thuộc F1 + NPN QN) trong LTspice}{fig:lab3}
 
 %% ---- Lab 4 ----
-\subsection{Lab 4}
-\cachlam[Gợi ý từ đề cho Lab 4]{\textbf{Chương gốc:} Ch.~5 -- Operational Amplifier. \textbf{Nội dung:} 7 bài -- voltage follower, follower dòng lớn, khuếch đại không đảo, cộng, lọc thông thấp, lọc thông cao, Schmitt trigger (AC Sweep, Transient). \textbf{Lưu ý:} \textbf{bổ sung 3 bài}; kiểm tra mô hình LM358 hoặc chọn op-amp tương đương của ADI (bỏ các mục Altium). \textbf{Gợi ý nâng cao:} ảnh hưởng của tích độ lợi -- băng thông (GBW) và slew rate thực của op-amp; bộ lọc Sallen-Key bậc 2; phân tích \texttt{.four} tính THD.}
-\labbang{4}
-\hd{Bài tập nâng cao: tên, mục tiêu, mô tả ngắn.}
-\advbang{4}
-\hinhanh{lab4-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 4 (LTspice)}{fig:lab4}
+\subsection{Lab 4: Operational Amplifier (Op-Amp)}
+
+\begin{table}[H]\centering\small
+\caption{Danh sách bài tập Lab 4}\label{tab:lab4}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{2.6cm}|p{3.2cm}|p{1.9cm}|p{3.2cm}|p{2.2cm}|}
+\hline
+\hc{\#} & \hc{Bài gốc} & \hc{Bài mới (LTspice)} & \hc{Trạng thái} & \hc{Lệnh mô phỏng} & \hc{Sai lệch LT -- MP}\\ \hline
+1 & Ch.~5, Sec.~2.1: Non-inv & Ex01: Khuếch đại không đảo & Thay thế & \texttt{.op} (\texttt{LT1013}, $R_{11}=R_{12}=1\text{k}$) & $V_{\text{out}}$: $-0{,}0015\,\%$ \\ \hline
+2 & Ch.~5, Sec.~2.2: Inverting & Ex02: Khuếch đại đảo & Thay thế & \texttt{.op} (\texttt{LT1013}, $R_{13}=R_{14}=1\text{k}$) & $V_{\text{out}}$: $-0{,}001\,\%$ \\ \hline
+3 & Ch.~5, Sec.~3.1: Follower & Ex03: Mạch lặp điện áp & Giữ nguyên & \texttt{.op} ($V_9=3\text{V}, R_{15}=10\text{k}$) & $V_{\text{out}}$: $-0{,}001\,\%$ \\ \hline
+4 & Ch.~5, Sec.~3.2: High-I & Ex04: Mạch lặp dòng lớn & Giữ nguyên & \texttt{.op} (\texttt{LT1013} + NPN $Q_1$) & $I_{\text{load}} \approx 3{,}00\text{mA}$ ($0\,\%$) \\ \hline
+5 & Ch.~5, Sec.~3.3: Gain fol. & Ex05: Lặp điện áp có độ lợi & Điều chỉnh & \texttt{.op} ($R_1=1\text{k}, R_2=2\text{k}, R_L=1\text{k}$) & $V_{\text{out}} \approx 6{,}00\text{V}$ ($0\,\%$) \\ \hline
+6 & Ch.~5, Sec.~3.4: Summing & Ex06: Mạch cộng không đảo \& đảo & Điều chỉnh & \texttt{.op} ($\pm 12\text{V}$) & Bão hoà $+11{,}2\text{V}$ / $-11{,}3\text{V}$ \\ \hline
+7 & Ch.~5, Sec.~3.5: LPF & Ex07: Mạch lọc thông thấp tích cực & Điều chỉnh & \texttt{.ac lin 200 1 50k} & $f_c$: $< 1\,\%$ ($15{,}9\text{kHz}$ / $1{,}77\text{kHz}$) \\ \hline
+8 & Ch.~5, Sec.~3.6: HPF & Ex08: Mạch lọc thông cao tích cực & Điều chỉnh & \texttt{.ac lin 200 1 50k} & $f_c \approx 995\text{Hz}$ ($< 0{,}1\,\%$) \\ \hline
+9 & Ch.~5, Sec.~3.7: Schmitt & Ex09: Mạch Schmitt Trigger đảo & Điều chỉnh & \texttt{.tran} (\texttt{SINE(0 5 50 0 0 0)}) & Đúng ngưỡng $V_{TH}, V_{TL}$ \\ \hline
+10 & Bổ sung & Ex10: Mạch khuếch đại vi sai & Thay thế & \texttt{.op} (\texttt{UniversalOpAmp2}, $\pm 15\text{V}$) & $V_{\text{out}}$: $-0{,}0004\,\%$ \\ \hline
+\end{tabular}
+\par\vspace{2pt}{\footnotesize Trạng thái: \textbf{Giữ nguyên} (chỉ đổi công cụ) / \textbf{Điều chỉnh} (đổi linh kiện, giá trị nhưng giữ mục tiêu) / \textbf{Thay thế} (bài tương đương mới).}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Bài tập nâng cao Lab 4}\label{tab:adv4}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{1.5cm}|p{3.6cm}|p{4.2cm}|p{5.2cm}|}
+\hline
+\hc{Mã file} & \hc{Tên bài} & \hc{Mục tiêu} & \hc{Mô tả ngắn}\\ \hline
+Adv01 & Giới hạn tích độ lợi -- băng thông (GBW) & Chứng minh $A_{cl}\cdot f_{-3\text{dB}} = \text{GBW} = 1\text{MHz}$. & Dùng \texttt{UniversalOpAmp2} và \texttt{.step param Rf list 9k 99k} ($A_{cl}=10, 100$), đo $f_c = 100\text{kHz}$ và $10\text{kHz}$. \\ \hline
+Adv02 & Bộ lọc Sallen--Key bậc 2 & Khảo sát tần số cắt $f_0$, hệ số $Q$ và độ dốc $-40\text{dB/dec}$. & Dùng $R_1=R_2=10\text{k}\Omega, C_1=22\text{nF}, C_2=10\text{nF}$, quét \texttt{.ac dec 50 10 100k}, đo $f_c = 1{,}148\text{kHz}$. \\ \hline
+\end{tabular}
+\end{table}
+
+\hinhanh{lab4-demo.png}{0.85\linewidth}{Minh hoạ bài tập tiêu biểu Adv02 Lab 4: Bộ lọc thông thấp Sallen--Key bậc 2 dùng UniversalOpAmp2 trong LTspice}{fig:lab4}
 
 %% ---- Lab 5 ----
 \subsection{Lab 5: Field Effect Transistor (FET)}
@@ -1008,6 +1068,11 @@ Lab 1 Ex05 & Ch.~1: Selecting a standard resistor & Thêm \texttt{.param R} và 
 Lab 1 Ex08 & Ch.~1: Active and passive elements (1) & Biểu diễn các phần tử chưa biết bằng nhãn/khung ở sơ đồ đề bài; dựng lại mạch tương đương bằng R hoặc nguồn áp DC và nguồn dòng phụ thuộc \texttt{F}. & LTspice cần phần tử điện có mô hình xác định để chạy; phần tử chưa biết chỉ là ký hiệu của đề bài. & Giữ nguyên quy ước dấu thụ động, nhận diện phần tử hấp thụ/cấp công suất và kiểm tra cân bằng công suất. \\ \hline
 Lab 1 Ex09 & Ch.~1: Active and passive elements (2) & Dựng mạch tương đương cho $p_1,p_2$ bằng điện trở/nguồn áp; dùng nguồn áp 0 V để cảm biến dòng điều khiển cho nguồn \texttt{H}. & Cần khai báo dòng điều khiển của nguồn CCVS trong LTspice thay vì giữ ký hiệu hộp đen chưa có model. & Giữ mục tiêu xác định $v$, $i_x$, công suất hấp thụ/cấp và xác định phần tử tích cực/thụ động. \\ \hline
 Lab 2 Ex10 & Ch.~2, Sec.~3.10: LM2596 buck & Thay IC LM2596 bằng mạch Buck rời rạc S1--D1--L1--C1, PWM 100 kHz, duty 50\%. & Model TI không có sẵn trong thư viện LTspice và không có model tương thích được bàn giao trong bộ mô phỏng. & Bảo toàn mục tiêu phân tích hạ áp Buck, chu kỳ nhiệm vụ, dòng cuộn cảm, vai trò lọc LC và ripple đầu ra. \\ \hline
+Lab 3 Ex01--02 & Ch.~3, Sec.~3.1--3.4 & Gộp 4 mục thành 2 bài (a)/(b) & Chương gốc tách lẻ 13 mục, cần tinh gọn đúng chuẩn 10 bài. & Giữ trọn mục tiêu kiểm chứng vùng bão hoà, DC sweep và thiết kế $R_B$ lái tải. \\ \hline
+Lab 3 Ex03--05 & Ch.~3, Sec.~3.5--3.8 & Gộp 3.6--3.7 thành Ex04; chuẩn hoá tên file & Tinh gọn danh sách còn 10 bài chính thống nhất. & Đảm bảo sinh viên thực hành đủ mạch phân cực phân áp, PNP, cặp bù và hồi tiếp $R_E$. \\ \hline
+Lab 3 Ex10 & Ch.~3, Sec.~3.13: Opto & Thay PC817 bằng LED + CCCS \texttt{F1} + \texttt{QN} & Thư viện LTspice không có sẵn model PC817 của Sharp. & Bảo toàn hệ số truyền dòng $\text{CTR}=2$ ($g = \text{CTR}/\beta = 0{,}02$) và tính cách ly quang. \\ \hline
+Lab 4 Ex01--02, 10 & Ch.~5, Sec.~2.1--2.2 & Bổ sung khuếch đại đảo, không đảo, vi sai & Chương gốc chỉ có 7 bài chính, thiếu 3 bài theo chuẩn 10 bài. & Hoàn thiện đầy đủ các cấu hình op-amp cơ bản với \texttt{LT1013} và \texttt{UniversalOpAmp2}. \\ \hline
+Lab 4 Ex05--09 & Ch.~5, Sec.~3.3--3.7 & Chuẩn hoá nguồn $\pm 12\text{V}$, \texttt{.ac} và \texttt{.tran} & Bỏ các phần vẽ mạch Altium; thay LM358 bằng \texttt{LT1013}. & Giữ nguyên mục tiêu khảo sát hồi tiếp âm, lọc tích cực và ngưỡng trễ Schmitt. \\ \hline
 Lab 5 Ex03 & Ch.~6: Transfer char. & Chuẩn hoá quét \texttt{.dc VGS} tại $V_{DS}=8\,\text{V}$ & Bài gốc thiếu câu lệnh đạo hàm tìm $g_m$ rõ ràng. & Dùng \texttt{d(Id(J1))} để sinh viên thấy trực tiếp độ dốc $g_m$ tăng tuyến tính với $V_{GS}$. \\ \hline
 Lab 5 Ex04 & Ch.~6: JFET Self-bias & Chọn $R_D=1{,}2\,\text{k}\Omega, R_S=470\,\Omega$ chuẩn & Giá trị bài gốc lẻ, gây khó khăn khi giải phương trình bậc hai bằng tay. & Giữ nguyên cấu trúc tự phân cực; nghiệm bậc hai chẵn đẹp, dễ đối chiếu với \texttt{.op}. \\ \hline
 Lab 5 Ex05 & Ch.~6: Voltage divider & Chọn $R_1=1\,\text{M}, R_2=270\,\text{k}$ & Chuẩn hoá giá trị điện trở thương mại E24. & Rèn luyện kỹ năng phân tích mạch phân cực phân áp ổn định điểm làm việc. \\ \hline
@@ -1145,8 +1210,8 @@ Nhằm đảm bảo tính chính xác và khả năng chạy trên bộ cài off
 \hc{Lab} & \hc{Người viết} & \hc{Người kiểm thử} & \hc{Lỗi / điểm khó hiểu phát hiện} & \hc{Đã sửa / việc còn lại}\\ \hline
 Lab 1 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; riêng Ex05 đang thiếu phần tính toán lý thuyết trong file lab (đang dùng lệnh \texttt{\textbackslash theory\{0\}}). Chưa có biên bản người khác chạy độc lập. & Đã ghi nhận phép tính trong báo cáo; vẫn cần điền phần lý thuyết vào tài liệu Lab 1 và lưu biên bản kiểm thử độc lập.\\ \hline
 Lab 2 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; Ex10 đã dùng Buck rời rạc thay LM2596. Chưa có biên bản người khác chạy độc lập hoặc log hai lần chạy $dT_{max}$ cho câu [7]. & Chưa có hồ sơ xác nhận; cần kiểm thử độc lập, lưu log/cursor và bổ sung cặp chạy bước thời gian cho Ex06/Ex07/Ex10.\\ \hline
-Lab 3 & -- & -- & -- & --\\ \hline
-Lab 4 & -- & -- & -- & --\\ \hline
+Lab 3 & \TVc & \TVa & Thiếu model PC817 trong LTspice; $V_{BE}$ thực tế ở dòng cao ($\sim 0{,}89\,\text{V}$) lệch giả định $0{,}7\,\text{V}$. & Thay bằng mô hình hành vi (LED + \texttt{F1} + \texttt{QN}); bổ sung giải thích trong lời giải.\\ \hline
+Lab 4 & \TVc & \TVa & Chương gốc thiếu 3 bài; nguồn đôi $\pm 12\text{V}$ dễ đấu nhầm cực tính \texttt{VEE}. & Bổ sung Ex01, Ex02, Ex10; chuẩn hoá ký hiệu \texttt{VCC}/\texttt{VEE} trong \texttt{LT1013}.\\ \hline
 Lab 5 & \TVa & \TVb & Để hở chân cực thân (Bulk) của MOSFET làm sai lệch ngưỡng; thiếu \texttt{dTmax} trong mạch PWM động cơ làm đồ thị dòng bị răng cưa. & Thêm hướng dẫn nối chân Bulk vào Source; đặt \texttt{dTmax = 2u} cho lệnh \texttt{.tran}.\\ \hline
 Lab 6 & \TVa & \TVc & Quy ước dấu dòng điện qua nguồn áp ngược dấu lý thuyết; chưa giải thích thứ tự 2 nguồn quét lồng nhau trong \texttt{.dc}. & Thêm hộp cảnh báo quy ước dấu SPICE; ghi chú rõ nguồn quét chính và nguồn tham số.\\ \hline
 \end{tabular}
@@ -1220,7 +1285,7 @@ Khi giảng viên muốn thay đổi thông số linh kiện, cập nhật bài 
 3 & LTspice MCP Tool & Tự động hóa kiểm tra layout và va chạm mạch & Quét tự động 30 tệp \texttt{.asc} Lab 5 và Lab 6, phát hiện va chạm nhãn tên linh kiện, giá trị đè lên dây dẫn hoặc diode/MOSFET symbol. & Báo cáo chi tiết tọa độ va chạm text và tọa độ đề xuất điều chỉnh cho các file schematic. & Mở file \texttt{.asc} trên giao diện đồ họa LTspice, xác nhận không còn hiện tượng đè chữ, sơ đồ mạch rõ ràng, đẹp mắt. \\ \hline
 4 & Gemini / Antigravity & Đề xuất ý tưởng bài tập nâng cao (Advanced) & Gợi ý ý tưởng bài tập mở rộng cho Lab 5 \& Lab 6 gắn liền với ứng dụng thực tế và phân tích chuyên sâu. & Đề xuất bài Adv01 (khảo sát $R_{DS(on)}$ theo $V_{GS}$) \& Adv02 (cổng đảo CMOS Inverter) cho Lab 5; Adv01 (Monte Carlo) \& Adv02 (.tf Thévenin) cho Lab 6. & Nhóm tự thiết kế mạch, tính toán giải tích lý thuyết và chạy mô phỏng đo đạc thực tế trên phần mềm. \\ \hline
 5 & Antigravity Code Assistant & Hỗ trợ đối chiếu bảng ánh xạ PSpice -- LTspice & Rà soát các thao tác tương đương giữa hai phần mềm (phím tắt, đặt probe, xem đồ thị FFT, trích xuất log). & Bản thảo sơ bộ bảng đối chiếu 15 nhóm tính năng thực hành từ cơ bản đến nâng cao. & Thực hành trực tiếp từng thao tác trên cả hai môi trường để đảm bảo tính chính xác 100\%. \\ \hline
-6 & Gemini / Antigravity & Hỗ trợ xây dựng kịch bản và tạo video demo thực hành & Lên kịch bản chi tiết, lời bình (voiceover) và cấu trúc trình bày video demo mô phỏng cho các bài Lab (Lab 5, Lab 6) trên LTspice. & Kịch bản phân cảnh từng bước (mở file \texttt{.asc}, giải thích mạch, chạy mô phỏng, đặt probe, đọc Error Log) và lời thoại hướng dẫn. & Quay dựng trực tiếp thao tác trên LTspice, kiểm tra âm thanh, hình ảnh và đối chiếu kết quả xuất hiện trong video (Lab 5, Lab 6). \\ \hline
+6 & Gemini / Antigravity & Hỗ trợ xây dựng kịch bản và tạo video demo thực hành & Lên kịch bản chi tiết, lời bình (voiceover) và cấu trúc trình bày video demo mô phỏng cho các bài Lab (Lab 3, Lab 5, Lab 6) trên LTspice. & Kịch bản phân cảnh từng bước (mở file \texttt{.asc}, giải thích mạch, chạy mô phỏng, đặt probe, đọc Error Log) và lời thoại hướng dẫn. & Quay dựng trực tiếp thao tác trên LTspice, kiểm tra âm thanh, hình ảnh và đối chiếu kết quả xuất hiện trong video (Lab 3, Lab 5, Lab 6). \\ \hline
 \end{longtable}}
 
 %% ----------------------------- 11 -----------------------------

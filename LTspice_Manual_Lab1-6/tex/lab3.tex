@@ -18,14 +18,14 @@ In this laboratory you study the bipolar junction transistor (BJT): its characte
 \section{LTspice guide}
 
 \subsection{Bipolar transistors in LTspice}
-Place a transistor from the component list (\texttt{F2}): \cmd{npn} or \cmd{pnp}. Use \textit{Pick New Transistor} in the dialog to select a library device, or declare the models with directives as shown in the exercises and type the model name in the value field. The arrow on the emitter shows the type; use \texttt{Ctrl+R} and \texttt{Ctrl+E} to rotate and mirror the symbol so that the terminals match your drawing.
+Place a transistor from the component list (\texttt{F2}): \cmd{npn} or \cmd{pnp}. By default, LTspice uses the standard SPICE model (\texttt{NPN} or \texttt{PNP} with $\beta=100$). You can also use \textit{Pick New Transistor} in the dialog to select a library device, or declare custom models with SPICE directives (\texttt{S} key) such as \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} when specific parameters are required (e.g.\ in the advanced exercises). The arrow on the emitter shows the type; use \texttt{Ctrl+R} and \texttt{Ctrl+E} to rotate and mirror the symbol so that the terminals match your drawing.
 
-\labfig{lab3_guide01.png}{10cm}{Placing an NPN transistor and giving it a model}{fig:lab3_guide01}
+\labfig{lab3_guide01.png}{10cm}{Placing an NPN transistor in LTspice}{fig:lab3_guide01}
 
-\subsection{Nested DC sweep}
-To plot a family of output characteristics, sweep two sources: in \textit{Edit Simulation Cmd $\rightarrow$ DC sweep} fill in the first source (the collector voltage) and enable the second source tab (the base current), with start, stop and increment for each. The corresponding directive is \cmd{.dc V1 0 10 0.05 I1 20u 100u 20u}.
+\subsection{DC sweep and nested DC sweep}
+To study how collector current varies with base input voltage, choose \textit{Edit Simulation Cmd $\rightarrow$ DC sweep}, select the source to sweep (e.g.\ \cmd{V1}), and enter start, stop and increment values (e.g.\ \cmd{.dc V1 0 5 0.1}). To plot a family of output characteristics, enable the second source tab in the same dialog (nested DC sweep, e.g.\ \cmd{.dc V1 0 10 0.05 I1 20u 100u 20u}).
 
-\labfig{lab3_guide02.png}{12cm}{Nested DC sweep: collector voltage and base current}{fig:lab3_guide02}
+\labfig{lab3_guide02.png}{12cm}{DC sweep simulation settings}{fig:lab3_guide02}
 
 \subsection{Parameters, steps and the AC analysis}
 A parameter is defined with \cmd{.param name=value} and used in curly brackets (\cmd{\{name\}}); it can be stepped with \cmd{.step param name list v1 v2 v3}. For a frequency response choose the \textit{AC Analysis} tab (decade sweep, points per decade, start and stop frequency) and give the input source an AC amplitude of 1. In the waveform viewer, the magnitude is displayed in dB together with the phase.
@@ -34,21 +34,21 @@ A parameter is defined with \cmd{.param name=value} and used in curly brackets (
 
 \section{Exercises}
 
-\subsection{Exercise 1: Output characteristics and saturation}
-\status{Modified (combined Ch.~3, Sec.~3.1 and 3.2: output characteristics and saturation analysis).}
-Consider the NPN transistor circuits of Figure~\ref{fig:lab3_ex01} (a) and (b). In (a), V$_{CC}$ = 10\,V, R$_C$ = 1\,k$\Omega$, R$_B$ = 10\,k$\Omega$ and the base supply is 5\,V. Calculate $I_B$, $I_C$ and $V_{CE}$ and decide in which mode the transistor works. Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise. In (b), the transistor is driven by a base current source and the collector voltage is swept. Plot the output characteristics $I_C=f(V_{CE})$ for $I_B=20$, 40, 60, 80 and 100\,$\micro$A, identify the saturation region and the active region, and estimate $\beta$ from the curves.
+\subsection{Exercise 1: BJT in saturation mode and DC sweep}
+\status{Modified (combined Ch.~3, Sec.~3.1 and 3.2: BJT in saturation mode and DC sweep simulation).}
+Consider the NPN transistor circuit of Figure~\ref{fig:lab3_ex01}, with base supply V1 = 5\,V, base resistor R1, collector resistor R2 = 100\,$\Omega$, collector supply V2 = 10\,V, and default NPN transistor Q1 ($\beta=100$, $V_{BE}=0.7$\,V, $V_{CE(sat)}\approx0.65$\,V). (a) First verify the active-region bias with R1 = 10\,k$\Omega$, then change R1 to 1\,k$\Omega$ and calculate $I_B$, $I_C$ and $V_{CE}$ to confirm that Q1 enters saturation mode. (b) Using the same circuit with R1 = 1\,k$\Omega$ (Figure~\ref{fig:lab3_ex01b}), sweep V1 from 0\,V to 5\,V in 0.1\,V steps, plot $I_C$ and $I_B$ versus V1, and determine the input voltage V1 and base current $I_B$ at which Q1 becomes saturated as well as $I_{C(sat)}$.
 
-\labfig{lab3_ex01.png}{8cm}{Exercise 1 (a): transistor in saturation}{fig:lab3_ex01}
+\labfig{lab3_ex01.png}{8cm}{Exercise 1 (a): BJT in saturation mode (V1 = 5\,V, R1 = 1\,k$\Omega$, R2 = 100\,$\Omega$, V2 = 10\,V)}{fig:lab3_ex01}
 
-\labfig{lab3_ex01b.png}{8cm}{Exercise 1 (b): circuit for the output characteristics}{fig:lab3_ex01b}
+\labfig{lab3_ex01b.png}{8cm}{Exercise 1 (b): DC sweep of V1 from 0\,V to 5\,V}{fig:lab3_ex01b}
 
 \theory{8}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex01} in LTspice and save it as \file{Lab3/Ex01.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
-\item Circuit (a): run \cmd{.op} and read $V_{CE}$ and $I_C$.
-\item Circuit (b): use a nested DC sweep \cmd{.dc V1 0 10 0.05 I1 20u 100u 20u} (first source: the collector voltage; second source: the base current) and plot \cmd{Ic(Q1)}.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex01} using \cmd{npn} for Q1 (default NPN model), V1 = 5\,V, R1 = 1\,k$\Omega$, R2 = 100\,$\Omega$ and V2 = 10\,V, and save it as \file{Lab3/Ex01.asc}. (Optionally verify R1 = 10\,k$\Omega$ first.)
+\item Part (a): add \cmd{.op} (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read $I_B$, $I_C$ and $V_{CE}$.
+\item Part (b): change the simulation command to \cmd{.dc V1 0 5 0.1} (DC sweep of V1 from 0\,V to 5\,V, increment 0.1\,V) and plot \cmd{Ic(Q1)} and \cmd{Ib(Q1)}.
+\item Use the waveform cursors to locate the saturation knee and read V1, $I_B$ and $I_{C(sat)}$.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
 }
 
@@ -56,106 +56,107 @@ Consider the NPN transistor circuits of Figure~\ref{fig:lab3_ex01} (a) and (b). 
 \cmprow{(a) $I_B$ (mA)}
 \cmprow{(a) $I_C$ (mA)}
 \cmprow{(a) $V_{CE}$ (V)}
-\cmprow{(b) $\beta$ at $V_{CE}=5$\,V ($I_B=40\,\micro$A)}
+\cmprow{(b) V1 at saturation onset (V)}
+\cmprow{(b) $I_B$ at saturation onset (mA)}
+\cmprow{(b) $I_{C(sat)}$ (mA)}
 }
 
 \commentlines{2}
 
-\subsection{Exercise 2: BJT as a switch and as a device driver}
-\status{Modified (combined Ch.~3, Sec.~3.3 and 3.4: BJT as a switch and LED driver).}
-(a) For the BJT switch of Figure~\ref{fig:lab3_ex02}(a) (V$_{CC}$ = 5\,V, input 5\,V) determine R$_C$ and R$_B$ such that the collector current saturates at 50\,mA, with $V_{CE(sat)}=0.2$\,V, $V_{BE}=0.7$\,V and a forced current gain $\beta_{forced}=10$. (b) A red LED has to carry 10\,mA from a 5\,V supply, switched by a 3.3\,V logic signal (Figure~\ref{fig:lab3_ex02b}): determine the series resistor of the LED (LED voltage about 1.8\,V) and the base resistor. Use standard resistor values and simulate both circuits with them.
+\subsection{Exercise 2: BJT as a switch and device driver}
+\status{Modified (combined Ch.~3, Sec.~3.3 and 3.4: BJT as a switch in saturation and driving a load).}
+(a) For the BJT switch of Figure~\ref{fig:lab3_ex02} (V1 = 5\,V, V2 = 10\,V, Q1 = NPN with $\beta=100$, $V_{BE}=0.7$\,V), determine R1 and R2 so that $I_C$ saturates at 50\,mA with $V_{CE(sat)}=30$\,mV (the resulting values are R1 = 8.6\,k$\Omega$ and R2 = 199.4\,$\Omega$). (b) In the driver circuit of Figure~\ref{fig:lab3_ex02b}, a 5\,V logic output V2 with internal resistance R1 = 100\,$\Omega$ can source up to 10\,mA without severe voltage drop (and 20\,mA maximum); it drives a 5\,$\Omega$ load (\texttt{LOAD} = 5\,$\Omega$) supplied by V1 = 12\,V, requiring $300\,\text{mA} < I_C < 500\,\text{mA}$. Given Q1 ($\beta=100$, $I_{C(max)}=400\,\text{mA}$, $V_{BE}=0.7$\,V), find the allowable range of RB, choose a standard commercial resistor (e.g.\ RB = 1\,k$\Omega$), and simulate both circuits.
 
-\labfig{lab3_ex02.png}{8cm}{Exercise 2 (a): BJT switch in saturation}{fig:lab3_ex02}
+\labfig{lab3_ex02.png}{8cm}{Exercise 2 (a): BJT switch in saturation (R1 = 8600\,$\Omega$, R2 = 199.4\,$\Omega$)}{fig:lab3_ex02}
 
-\labfig{lab3_ex02b.png}{8cm}{Exercise 2 (b): driving an LED with a BJT}{fig:lab3_ex02b}
+\labfig{lab3_ex02b.png}{8cm}{Exercise 2 (b): driving a 5\,$\Omega$ LOAD with an NPN BJT (RB = 1\,k$\Omega$)}{fig:lab3_ex02b}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex02} in LTspice and save it as \file{Lab3/Ex02.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
-\item Declare an LED model with a directive such as \cmd{.model LEDRED D(Is=1e-18 N=1.9 Rs=5)}.
-\item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read the node voltages and branch currents.
-\item Check that $V_{CE}$ is close to the saturation value and compare $I_C$ and the LED current with the specification.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex02} with V1 = 5\,V, V2 = 10\,V, R1 = 8600, R2 = 199.4 and Q1 (\cmd{npn}), and save it as \file{Lab3/Ex02.asc} (and Figure~\ref{fig:lab3_ex02b} with V2 = 5\,V, R1 = 100, RB = 1000, LOAD = 5, V1 = 12\,V, Q1 = \cmd{npn}).
+\item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run both simulations and read the node voltages and branch currents.
+\item In (a), check that $I_C \approx 50$\,mA and $V_{CE}$ is in deep saturation. In (b), verify that $300\,\text{mA} < I(\text{LOAD}) < 400\,\text{mA}$ and $I(\text{R1}) < 10$\,mA.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
 }
 
 \comparetable{
-\cmprow{(a) $R_C$ calculated ($\Omega$)}
-\cmprow{(a) $R_B$ calculated ($\Omega$)}
-\cmprow{(a) $I_C$ with standard values (mA)}
+\cmprow{(a) R1 calculated ($\Omega$)}
+\cmprow{(a) R2 calculated ($\Omega$)}
+\cmprow{(a) $I_C$ (mA)}
 \cmprow{(a) $V_{CE}$ (V)}
-\cmprow{(b) LED current (mA)}
-\cmprow{(b) $V_{CE}$ (V)}
+\cmprow{(b) RB selected ($\Omega$)}
+\cmprow{(b) $I_B$ (mA)}
+\cmprow{(b) $I_C$ / load current (mA)}
 }
 
 \commentlines{2}
 
 \subsection{Exercise 3: Simple bias: voltage-divider configuration}
-\status{Modified (Ch.~3, Sec.~3.5: voltage-divider bias analysis).}
-In the circuit of Figure~\ref{fig:lab3_ex03} (V$_{CC}$ = 12\,V, R1 = 47\,k$\Omega$, R2 = 10\,k$\Omega$, R$_C$ = 2.2\,k$\Omega$, R$_E$ = 1\,k$\Omega$) determine the base voltage $V_B$, the emitter current $I_E$, the collector current $I_C$ and the voltages $V_C$ and $V_{CE}$, using the approximate method of the voltage divider (Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise.). Then simulate and discuss the effect of the base current on the divider.
+\status{Modified (Ch.~3, Sec.~3.5: simple NPN bias configuration with two RC values).}
+In the circuit of Figure~\ref{fig:lab3_ex03} (V1 = 12\,V, R1 = 80\,k$\Omega$, R2 = 40\,k$\Omega$, RE = 3.3\,k$\Omega$, Q1 = NPN with $\beta=100$, $V_{BE}=0.7$\,V), simulate the circuit with two values of RC: first RC = 10\,$\Omega$ and then RC = 1\,k$\Omega$. Determine $V_B$, $V_E$, $I_E$ and $V_{CE}$, state how $I_E$ behaves when RC changes from 10\,$\Omega$ to 1\,k$\Omega$, and explain the phenomenon using theoretical analysis.
 
-\labfig{lab3_ex03.png}{8cm}{Exercise 3: voltage-divider bias}{fig:lab3_ex03}
+\labfig{lab3_ex03.png}{8cm}{Exercise 3: voltage-divider bias (V1 = 12\,V, R1 = 80\,k$\Omega$, R2 = 40\,k$\Omega$, RE = 3.3\,k$\Omega$)}{fig:lab3_ex03}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex03} in LTspice and save it as \file{Lab3/Ex03.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
-\item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read the node voltages and branch currents.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex03} with V1 = 12\,V, R1 = 80k, R2 = 40k, RE = 3.3k, RC and Q1 (\cmd{npn}), and save it as \file{Lab3/Ex03.asc}.
+\item Step 1: set RC = 10, run \cmd{.op} and record $I_E$, $I_C$ and the node voltages.
+\item Step 2: change RC to 1k, run \cmd{.op} again and compare $I_E$ and $V_{CE}$ with Step 1.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
 }
 
 \comparetable{
 \cmprow{$V_B$ (V)}
 \cmprow{$V_E$ (V)}
-\cmprow{$I_C$ (mA)}
-\cmprow{$V_C$ (V)}
-\cmprow{$V_{CE}$ (V)}
+\cmprow{$I_E$, RC = 10\,$\Omega$ (mA)}
+\cmprow{$I_E$, RC = 1\,k$\Omega$ (mA)}
+\cmprow{$V_{CE}$, RC = 1\,k$\Omega$ (V)}
 }
 
 \commentlines{2}
 
-\subsection{Exercise 4: PNP circuit and complementary pair}
-\status{Modified (combined Ch.~3, Sec.~3.6 and 3.7: PNP bias and complementary emitter follower).}
-(a) In the PNP circuit of Figure~\ref{fig:lab3_ex04} (supply +10\,V, R1 = 22\,k$\Omega$, R2 = 10\,k$\Omega$, R$_E$ = 2\,k$\Omega$ to the supply, R$_C$ = 680\,$\Omega$ to ground) determine $V_B$, $V_E$, $I_C$, $V_C$ and $V_{EC}$. Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise. (b) The circuit of Figure~\ref{fig:lab3_ex04b} uses an NPN and a PNP transistor with supplies of $\pm12$\,V and a 100\,$\Omega$ load (complementary emitter follower). For a 5\,V peak, 1\,kHz sine input, find the expected output peak value and explain what happens when the input crosses zero.
+\subsection{Exercise 4: PNP circuit and complementary NPN/PNP pair}
+\status{Modified (combined Ch.~3, Sec.~3.6 and 3.7: PNP bias and complementary NPN/PNP circuit).}
+(a) In the PNP circuit of Figure~\ref{fig:lab3_ex04}, the emitter of Q1 (\cmd{pnp}, $\beta=100$) is connected to V1 = 12\,V, the base is connected to V2 = 8\,V through R1 = 40\,k$\Omega$, and the collector is connected to ground through R2 = 1\,k$\Omega$. Calculate $V_{EB}$, $I_B$, $I_C$ and $I_E$, then simulate. (b) Figure~\ref{fig:lab3_ex04b} shows a circuit with an NPN transistor Q1 (collector at V2 = $+5$\,V) and a PNP transistor Q2 (collector at V3 = $-5$\,V), with both bases driven by V1 = 5\,V through R1 = 10\,k$\Omega$ and both emitters connected to ground via R2 = 1\,k$\Omega$. Assume $\beta=100$ for both transistors; determine which transistor is active, calculate $V_B$, $V_E$, $I_B$, $I_C$ and $I_{R2}$ (current through R2), and verify by simulation.
 
-\labfig{lab3_ex04.png}{8cm}{Exercise 4 (a): PNP bias circuit}{fig:lab3_ex04}
+\labfig{lab3_ex04.png}{8cm}{Exercise 4 (a): PNP circuit (V1 = 12\,V, V2 = 8\,V, R1 = 40\,k$\Omega$, R2 = 1\,k$\Omega$)}{fig:lab3_ex04}
 
-\labfig{lab3_ex04b.png}{9cm}{Exercise 4 (b): complementary emitter follower}{fig:lab3_ex04b}
+\labfig{lab3_ex04b.png}{9cm}{Exercise 4 (b): NPN and PNP complementary circuit}{fig:lab3_ex04b}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex04} in LTspice and save it as \file{Lab3/Ex04.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
-\item Circuit (a): run \cmd{.op}. Circuit (b): run \cmd{.tran 0 5m 0 5u} with a sine source (amplitude 5\,V, 1\,kHz) and plot the input and the output.
-\item Zoom in around the zero crossings of the output and measure the dead zone.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex04} using \cmd{pnp} for Q1 (with V1 = 12\,V at the emitter, V2 = 8\,V, R1 = 40k, R2 = 1k) and save it as \file{Lab3/Ex04.asc}.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex04b} using \cmd{npn} for Q1 and \cmd{pnp} for Q2, with V1 = 5\,V, R1 = 10k, R2 = 1k, V2 = 5\,V ($+5$\,V) and V3 = 5\,V oriented as $-5$\,V at the collector of Q2.
+\item Run \cmd{.op} on both circuits and read all node voltages and transistor/resistor currents.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
 }
 
 \comparetable{
-\cmprow{(a) $V_B$ (V)}
+\cmprow{(a) $I_B$ ($\micro$A)}
 \cmprow{(a) $I_C$ (mA)}
-\cmprow{(a) $V_C$ (V)}
-\cmprow{(a) $V_{EC}$ (V)}
-\cmprow{(b) output peak (V)}
-\cmprow{(b) dead zone around zero (V)}
+\cmprow{(a) $I_E$ (mA)}
+\cmprow{(b) $V_B$ (V)}
+\cmprow{(b) $V_E$ (V)}
+\cmprow{(b) $I_B$ ($\micro$A)}
+\cmprow{(b) $I_C$ (mA)}
+\cmprow{(b) $I_{R2}$ (mA)}
 }
 
 \commentlines{2}
 
 \subsection{Exercise 5: NPN circuit with an emitter resistance}
 \status{Modified (Ch.~3, Sec.~3.8: NPN circuit with emitter resistance).}
-For the circuit of Figure~\ref{fig:lab3_ex05} (V$_{CC}$ = 12\,V, R$_B$ = 270\,k$\Omega$, R$_C$ = 1.5\,k$\Omega$, R$_E$ = 1\,k$\Omega$) write the base-emitter loop equation, determine $I_B$, $I_C$, $V_E$, $V_C$ and $V_{CE}$, and verify that the transistor is in the active region. Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise. Simulate and compare.
+For the circuit of Figure~\ref{fig:lab3_ex05} (V1 = 12\,V, V2 = 4\,V, R1 = 40\,k$\Omega$, R2 = 1\,k$\Omega$, R3 = 1\,k$\Omega$, Q1 = NPN with $\beta=100$ and $V_{BE}=0.7$\,V), write the base-emitter loop equation, determine $I_B$, $I_C$, $I_E$, $V_E$ and $V_C$, and verify that the transistor is in the active region. Simulate and compare.
 
-\labfig{lab3_ex05.png}{8cm}{Exercise 5: NPN with an emitter resistor}{fig:lab3_ex05}
+\labfig{lab3_ex05.png}{8cm}{Exercise 5: NPN with emitter resistor (V1 = 12\,V, V2 = 4\,V, R1 = 40\,k$\Omega$, R2 = R3 = 1\,k$\Omega$)}{fig:lab3_ex05}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex05} in LTspice and save it as \file{Lab3/Ex05.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex05} with V1 = 12\,V, V2 = 4\,V, R1 = 40k, R2 = 1k, R3 = 1k and Q1 (\cmd{npn}), and save it as \file{Lab3/Ex05.asc}.
 \item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read the node voltages and branch currents.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
 }
@@ -163,24 +164,23 @@ For the circuit of Figure~\ref{fig:lab3_ex05} (V$_{CC}$ = 12\,V, R$_B$ = 270\,k$
 \comparetable{
 \cmprow{$I_B$ ($\micro$A)}
 \cmprow{$I_C$ (mA)}
+\cmprow{$I_E$ (mA)}
 \cmprow{$V_E$ (V)}
 \cmprow{$V_C$ (V)}
-\cmprow{$V_{CE}$ (V)}
 }
 
 \commentlines{2}
 
 \subsection{Exercise 6: Darlington circuit}
 \status{Unchanged (Ch.~3, Sec.~3.9: Darlington pair circuit).}
-In the Darlington circuit of Figure~\ref{fig:lab3_ex06} a 3\,V source drives the base of Q1 through 470\,k$\Omega$; R2 = 4.7\,k$\Omega$ and R3 = 470\,$\Omega$ are connected to a 10\,V supply. Determine $I_{BE}$ (the current in the 470\,k$\Omega$ resistor), the current $I_{AC}$ through the 4.7\,k$\Omega$ resistor and the current $I_{AL}$ through the 470\,$\Omega$ resistor, and the overall current gain $I_{AL}/I_{BE}$. Assume both transistors have $\beta=100$ and check whether Q2 saturates.
+In the Darlington circuit of Figure~\ref{fig:lab3_ex06}, V2 = 3\,V drives the base of Q1 through R1 = 470\,k$\Omega$; R2 = 4.7\,k$\Omega$ and R3 = 470\,$\Omega$ are connected to the V1 = 10\,V supply. Determine $I_{BE}$ (the current through R1), the current $I_{AC}$ through R2 = 4.7\,k$\Omega$, the current $I_{AL}$ through R3 = 470\,$\Omega$, and the overall current gain $I_{AL}/I_{BE}$. Assume both transistors Q1 and Q2 have $\beta=100$ and check whether Q2 saturates.
 
-\labfig{lab3_ex06.png}{8cm}{Exercise 6: Darlington circuit}{fig:lab3_ex06}
+\labfig{lab3_ex06.png}{8cm}{Exercise 6: Darlington circuit (V1 = 10\,V, V2 = 3\,V, R1 = 470\,k$\Omega$, R2 = 4.7\,k$\Omega$, R3 = 470\,$\Omega$)}{fig:lab3_ex06}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex06} in LTspice and save it as \file{Lab3/Ex06.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex06} using \cmd{npn} for Q1 and Q2, with V1 = 10\,V, V2 = 3\,V, R1 = 470k, R2 = 4.7k and R3 = 470, and save it as \file{Lab3/Ex06.asc}.
 \item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read the node voltages and branch currents.
 \item Compare the simulated overall gain with $\beta^2$ and explain the difference.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
@@ -198,15 +198,14 @@ In the Darlington circuit of Figure~\ref{fig:lab3_ex06} a 3\,V source drives the
 
 \subsection{Exercise 7: Common-base circuit}
 \status{Unchanged (Ch.~3, Sec.~3.10: common-base amplifier configuration).}
-Figure~\ref{fig:lab3_ex07} shows a common-base circuit (R1 = 1.2\,k$\Omega$, V1 = 4\,V, R2 = 2.4\,k$\Omega$, V2 = 10\,V; the base is grounded and the emitter is returned to $-4$\,V). Calculate $I_E$, $I_B$, $I_C$, $V_C$ and $V_{CE}$. Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise. Then simulate the circuit. Check that the transistor is wired in the right direction (the emitter arrow points away from the base).
+Figure~\ref{fig:lab3_ex07} shows a common-base circuit (R1 = 1.2\,k$\Omega$, V1 = 4\,V connected as $-4$\,V to R1, R2 = 2.4\,k$\Omega$, V2 = 10\,V; the base of Q1 is grounded). Calculate $I_E$, $I_B$, $I_C$, $V_C$ and $V_{CE}$. Assume $\beta=100$, $V_{BE}=0.7$\,V and $|V_{CE(sat)}|\approx0.2$\,V unless stated otherwise. Then simulate the circuit. Check that the transistor is wired in the right direction (the emitter arrow points away from the base).
 
-\labfig{lab3_ex07.png}{9cm}{Exercise 7: common-base circuit}{fig:lab3_ex07}
+\labfig{lab3_ex07.png}{9cm}{Exercise 7: common-base circuit (V1 = 4\,V, V2 = 10\,V, R1 = 1.2\,k$\Omega$, R2 = 2.4\,k$\Omega$)}{fig:lab3_ex07}
 
 \theory{10}
 
 \simulation{
-\item Draw the circuit of Figure~\ref{fig:lab3_ex07} in LTspice and save it as \file{Lab3/Ex07.asc}.
-\item Declare the transistor models with SPICE directives (\texttt{S} key): \cmd{.model QN NPN(Is=1e-14 Bf=100 Br=1)} for an NPN transistor and \cmd{.model QP PNP(Is=1e-14 Bf=100 Br=1)} for a PNP transistor. Place the transistor (\cmd{npn} or \cmd{pnp}) and type the model name in its value field.
+\item Draw the circuit of Figure~\ref{fig:lab3_ex07} using \cmd{npn} for Q1 (with V1 = 4\,V oriented so its negative terminal connects to R1 = 1.2k, and V2 = 10\,V oriented so its positive terminal connects to R2 = 2.4k), and save it as \file{Lab3/Ex07.asc}.
 \item If $I_B$ is as large as $I_C$ in the simulation, the transistor is upside down: mirror it (\texttt{Ctrl+E}).
 \item Add the \cmd{.op} analysis (\textit{Simulate $\rightarrow$ Edit Simulation Cmd $\rightarrow$ DC op pnt}), run the simulation and read the node voltages and branch currents.
 \item Be careful with signs: LTspice reports the current of a voltage source as positive when it flows \emph{into} its positive terminal, and the current of a two-terminal device as positive when it flows from its first pin to its second pin.
@@ -305,7 +304,7 @@ In the circuit of Figure~\ref{fig:lab3_ex10} a 9\,V battery drives, through a 10
 
 \subsection{Advanced Exercise 1: Q-point versus transistor gain}
 \status{Advanced / Supplementary (quiescent point sensitivity to transistor current gain $\beta$ spread).}
-Use the voltage-divider bias circuit of Exercise~3 (Figure~\ref{fig:lab3_adv01}). Study how the operating point changes when the current gain $\beta$ of the transistor changes from 50 to 200 (a typical production spread).
+Consider the voltage-divider bias circuit of Figure~\ref{fig:lab3_adv01} (V1 = 12\,V, R1 = 47\,k$\Omega$, R2 = 10\,k$\Omega$, RC = 2.2\,k$\Omega$, RE = 1\,k$\Omega$). Study how the operating point changes when the current gain $\beta$ of the transistor changes from 50 to 200 (a typical production spread).
 
 \labfig{lab3_adv01.png}{8cm}{Advanced Exercise 1: voltage-divider bias with a variable $\beta$}{fig:lab3_adv01}
 
@@ -323,7 +322,7 @@ Use the voltage-divider bias circuit of Exercise~3 (Figure~\ref{fig:lab3_adv01})
 
 \subsection{Advanced Exercise 2: Frequency response of a common-emitter amplifier}
 \status{Advanced / Supplementary (frequency response and bandwidth of common-emitter amplifier with parasitics).}
-Figure~\ref{fig:lab3_adv02} shows a common-emitter amplifier built from the bias circuit of Exercise~3, with a 10\,$\micro$F input capacitor, a 100\,$\micro$F emitter bypass capacitor, a 10\,$\micro$F output capacitor and a 10\,k$\Omega$ load. Determine the mid-band voltage gain and the lower and upper cut-off frequencies.
+Figure~\ref{fig:lab3_adv02} shows a common-emitter amplifier built with V1 = 12\,V, R1 = 47\,k$\Omega$, R2 = 10\,k$\Omega$, RC = 2.2\,k$\Omega$, RE = 1\,k$\Omega$, a 10\,$\micro$F input capacitor Cin, a 100\,$\micro$F emitter bypass capacitor CE, a 10\,$\micro$F output capacitor Cout and a 10\,k$\Omega$ load RL. Determine the mid-band voltage gain and the lower and upper cut-off frequencies.
 
 \labfig{lab3_adv02.png}{11cm}{Advanced Exercise 2: common-emitter amplifier}{fig:lab3_adv02}
 

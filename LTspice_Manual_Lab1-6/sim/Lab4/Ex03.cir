@@ -1,13 +1,13 @@
-* Lab 4 - Ex03: voltage follower
-V1 in 0 3
-X1 in out out vcc vee OPAMP
-RL out 0 1k
+﻿* Lab 4 - Ex03: Voltage follower
+V9 inp 0 3
+V2 vcc 0 12
+V3 0 vee 12
+X1 inp fb out vcc vee OPAMP
+R15 out fb 10k
 .op
-* behavioural op-amp (rails = supply -/+ 1.5 V)
+* behavioural op-amp
 .subckt OPAMP inp inn out vcc vee
 Rin inp inn 10Meg
 B1 out 0 V=limit(1e6*(V(inp)-V(inn)),V(vee)+1.5,V(vcc)-1.5)
 .ends
-.model QN NPN(Is=1e-14 Bf=100 Br=1)
-V+ vcc 0 15
-V- vee 0 -15
+.end
