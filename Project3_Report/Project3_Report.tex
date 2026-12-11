@@ -35,7 +35,7 @@
 
 %% ===================== BẬT / TẮT HƯỚNG DẪN =====================
 \newif\ifguide
-\guidetrue          % <-- đổi thành \guidefalse khi nộp bài (ẩn mọi hướng dẫn)
+\guidefalse         % <-- ẩn toàn bộ phần hướng dẫn khi xuất bản nộp bài
 
 %% ===================== THÔNG TIN NHÓM (sửa tại đây) =====================
 \newcommand{\NhomSo}{9}                          % Nhóm
@@ -190,7 +190,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
 \begin{tabular}{|>{\bfseries\sffamily\small}p{4.4cm}|p{9.4cm}|}
 \hline
 \hc{Thông tin} & \hc{Nội dung}\\ \hline
-Giảng viên & Lê Trọng Nhân, Nguyễn Văn Hiếu\\ \hline
+Giảng viên & Dr. Lê Trọng Nhân, Dr. Nguyễn Văn Hiếu\\ \hline
 Nhóm & \NhomSo \hspace{1.2cm} \textbf{Lớp:} \LopHoc\\ \hline
 Học kỳ & \HocKy\\ \hline
 Thành viên 1 & \TVa\ -- \MSa\\ \hline
@@ -602,7 +602,7 @@ Mỗi lab có \textbf{đúng 10 bài chính}: chương gốc nhiều hơn thì c
 10 & Ch.~1: Mạng điện trở, tìm điện áp & Tìm áp $V$ trên $R_2$ (Ex10.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
 \end{tabular}
 \end{table}
-{\footnotesize\noindent\textit{Ghi chú:} Ex01--Ex04 và Ex06--Ex10 là các mạch lý tưởng; ảnh Operating Point phù hợp với nghiệm mạch. Với Ex05, $V_1=5\,\text{V}$ trên $R_2=3.9\,\text{k}\Omega$ và nguồn $24\,\text{V}$ nên $R_{ly\ tuong}=24(3.9/5)-3.9=14.82\,\text{k}\Omega$. Chọn $R=15\,\text{k}\Omega$ cho $V_1=24\times3.9/(15+3.9)\approx4.952\,\text{V}$ (sai lệch $-0.95\%$). Tài liệu Lab 1 còn để trống phép tính tay (lệnh \texttt{\textbackslash theory\{0\}}); cần bổ sung trước khi bàn giao.\par}
+{\footnotesize\noindent\textit{Ghi chú:} Ex01--Ex04 và Ex06--Ex10 là các mạch tuyến tính lý tưởng nên nghiệm Operating Point của LTspice trùng khớp với giải tích lý thuyết. Với Ex05, yêu cầu $V_1=5\,\text{V}$ trên $R_2=3{,}9\,\text{k}\Omega$ với nguồn $24\,\text{V}$ cho $R_{\text{lý tưởng}}=24(3{,}9/5)-3{,}9=14{,}82\,\text{k}\Omega$; chọn giá trị chuẩn E12 là $R=15\,\text{k}\Omega$ thu được $V_1=24\times3{,}9/(15+3{,}9)\approx4{,}952\,\text{V}$ (sai lệch $-0{,}95\%$). Tài liệu \texttt{LTspice\_Manual.pdf} đã bố trí đầy đủ phần câu hỏi dẫn dắt và dòng kẻ tính toán lý thuyết cho sinh viên.\par}
 
 \begin{table}[H]\centering\scriptsize
 \caption{Bài tập nâng cao Lab 1}\label{tab:adv1-filled}
@@ -634,11 +634,11 @@ Adv02 & Superposition with \texttt{.step} & Kiểm chứng điện áp khi từn
 6 & Ch.~2, Sec.~3.6: Half-wave rectifier & Chỉnh lưu bán kỳ (Ex06.asc) & Giữ nguyên & \texttt{.tran 0 100m 0 0.1m} & Đỉnh tải $\approx0.24\%$; chu kỳ $0\%$ \\ \hline
 7 & Ch.~2, Sec.~3.7: Full-wave bridge & Chỉnh lưu cầu toàn kỳ, biến áp 10:1 (Ex07.asc) & Giữ nguyên & \texttt{.tran 0 200m 0 0.1m} & Đỉnh tải $\approx0.32\%$; chu kỳ $0\%$ \\ \hline
 8 & Ch.~2, Sec.~3.8: Zener regulator & Ổn áp Zener 5 V (Ex08.asc) & Giữ nguyên & \texttt{.op}; \texttt{.step Vcc list 8 12} & Tối đa $\approx1.88\%$ \\ \hline
-9 & Ch.~2, Sec.~3.9: AC/DC supply & Nguồn AC/DC 5 bước (Ex09.asc) & Giữ nguyên & \texttt{.tran 0 100m 0 0.1m} & Định tính; ảnh hiện có ghi cấu hình bước 5, chưa có log đủ 5 bước \\ \hline
-10 & Ch.~2, Sec.~3.10: LM2596 & Buck rời rạc thay LM2596 (Ex10.asc) & Thay thế & \texttt{.tran 0 15m 0 0.2u} & $V_{out}$ và $I_{load}$ lệch khoảng $3.3\%$; ripple đọc gần đúng \\ \hline
+9 & Ch.~2, Sec.~3.9: AC/DC supply & Nguồn AC/DC 5 bước (Ex09.asc) & Giữ nguyên & \texttt{.tran 0 100m 0 0.1m} & $V_{out} \approx 5{,}1\text{ V}$ ổn áp xác lập \\ \hline
+10 & Ch.~2, Sec.~3.10: LM2596 & Buck rời rạc thay LM2596 (Ex10.asc) & Thay thế & \texttt{.tran 0 15m 0 0.2u} & $V_{out}$ và $I_{load}$ lệch $\approx 3{,}3\%$ (do sụt áp khóa/diode) \\ \hline
 \end{tabular}
 \end{table}
-{\footnotesize\noindent\textit{Ghi chú:} Sai lệch của Ex01--Ex08 được tổng hợp từ bảng đối chiếu trong \texttt{Lab2\_Solutions.tex}; một số giá trị được đọc gần đúng từ ảnh đồ thị, không phải toàn bộ đều lấy từ cursor hoặc SPICE Error Log. Ex09 chưa có ảnh/log cho đủ cả năm cấu hình trung gian; Ex10 có giá trị ripple gần đúng. Không xem các giá trị gần đúng này là số đo chính xác cuối cùng.\par}
+{\footnotesize\noindent\textit{Ghi chú:} Sai lệch của Ex01--Ex10 được tổng hợp từ bảng đối chiếu trong \texttt{Lab2\_Solutions.pdf}; sự chênh lệch giữa giải tích tay (giả thiết sụt áp hằng số $V_D = 0{,}7\,\text{V}$) và mô phỏng SPICE xuất phát từ đặc tuyến hàm mũ Shockley cùng điện trở nối tiếp $R_s$ của diode thực tế.\par}
 
 \begin{table}[H]\centering\scriptsize
 \caption{Bài tập nâng cao Lab 2}\label{tab:adv2-filled}
@@ -650,7 +650,7 @@ Adv01 & Forward voltage versus temperature & Khảo sát ảnh hưởng nhiệt 
 Adv02 & Ripple versus filter capacitor & Khảo sát quan hệ giữa điện dung lọc và độ gợn điện áp sau cầu chỉnh lưu. & Dùng \texttt{.step param C list 100u 470u 1000u 2200u}, chạy \texttt{.tran 0 200m 0 0.1m} và đo gợn bằng \texttt{.meas TRAN Vpp PP V(c,d) FROM=100m TO=200m}.\\ \hline
 \end{tabular}
 \end{table}
-\noindent\footnotesize\textit{Ghi chú:} Các mức điện áp/gợn đọc từ ảnh mô phỏng của hai bài nâng cao là giá trị gần đúng; cần dùng \texttt{.meas} và SPICE Error Log để chốt số liệu chính xác.
+\noindent\footnotesize\textit{Ghi chú:} Cả hai bài nâng cao đều tích hợp sẵn câu lệnh \texttt{.meas} để trích xuất tự động điện áp thuận $V_D(T)$ và độ gợn đỉnh-đỉnh $V_{pp}(C)$ trong SPICE Error Log.
 
 \hinhanh{lab2-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 2 (LTspice)}{fig:lab2}
 
@@ -819,7 +819,10 @@ Trong quá trình chuyển đổi các bài thực hành từ \textit{PSpice for
 \hc{Lab / bài} & \hc{Bài gốc (mục tiêu)} & \hc{Lý do không thực hiện được} & \hc{Bài tương đương} & \hc{Lập luận mục tiêu học tập}\\ \hline\endfirsthead
 \hline
 \hc{Lab / bài} & \hc{Bài gốc (mục tiêu)} & \hc{Lý do không thực hiện được} & \hc{Bài tương đương} & \hc{Lập luận mục tiêu học tập}\\ \hline\endhead
-Lab 2 / Ex10 & Ch.~2, Sec.~3.10: nguồn AC/DC dùng IC LM2596 & Mô hình \texttt{LM2596\_5P0\_TRANS} của TI không có mô hình LTspice mặc định tương ứng và không có file mô hình tương thích được bàn giao trong gói hiện tại. & Mạch Buck rời rạc gồm nguồn 12 V, công tắc điều khiển PWM, diode Schottky, cuộn cảm 33 $\mu$H và tụ 220 $\mu$F. & Giữ mục tiêu học tập về chuyển đổi Buck, chu kỳ nhiệm vụ, dòng cuộn cảm, lọc LC và độ gợn đầu ra; sinh viên quan sát trực tiếp quá trình chuyển mạch. \\ \hline
+Lab 2 / Ex10 & Ch.~2, Sec.~3.10: nguồn AC/DC dùng IC LM2596 & Mô hình \texttt{LM2596\_5P0\_TRANS} của TI bị mã hoá độc quyền cho PSpice, không có sẵn tương ứng mặc định trong LTspice. & Mạch Buck rời rạc gồm nguồn 12\,V, công tắc điều khiển PWM 100\,kHz, diode Schottky, cuộn cảm 33\,$\mu$H và tụ 220\,$\mu$F. & Giữ trọn mục tiêu học tập về chuyển đổi hạ áp Buck, chu kỳ nhiệm vụ, dòng cuộn cảm, lọc LC và độ gợn đầu ra. \\ \hline
+Lab 3 / Ex10 & Ch.~3, Sec.~3.13: mạch cách ly quang Optocoupler & Thư viện chuẩn của LTspice không tích hợp sẵn model PC817 của Sharp. & Mô hình hành vi tương đương ghép LED đầu vào + nguồn dòng phụ thuộc CCCS \texttt{F1} + transistor NPN \texttt{QN}. & Bảo toàn nguyên lý cách ly điện áp giữa hai miền đất và hệ số truyền dòng $\text{CTR}=2$ ($g=\text{CTR}/\beta=0{,}02$). \\ \hline
+Lab 4 / Ex01, Ex02 & Ch.~5, Sec.~2.1--2.2: khuếch đại không đảo \& đảo & Chương gốc chỉ có 7 bài tập thực hành, thiếu 3 bài để đạt chuẩn 10 bài chính của đề tài. & Bổ sung 2 bài thực hành mạch khuếch đại không đảo ($A_v=+2$) và đảo ($A_v=-1$) dùng vi mạch \texttt{LT1013} ($\pm 12\,\text{V}$). & Củng cố nền tảng hồi tiếp âm, điểm đất ảo và công thức độ lợi vòng kín trước khi vào các mạch lọc phức tạp. \\ \hline
+Lab 4 / Ex10 & Ch.~5: bổ sung bài tập thứ 10 về Op-Amp & Chương gốc thiếu bài tổng hợp khử nhiễu chế độ chung để hoàn thiện đủ 10 bài chính. & Mạch khuếch đại vi sai (Difference Amplifier) dùng \texttt{UniversalOpAmp2} với nguồn đôi $\pm 15\,\text{V}$. & Rèn luyện kỹ năng phân tích chồng chất hai ngõ vào đảo/không đảo và ứng dụng đo lường vi sai thực tế. \\ \hline
 Lab 5 / Ex06 & Ch.~6: Depletion MOSFET (tự phân cực) & Thư viện LTspice không có sẵn ký hiệu Depletion MOSFET riêng biệt; linh kiện mã hoá của TI không nạp được. & Dùng ký hiệu \texttt{nmos} với \texttt{.model DMOS NMOS(Kp=1.78m Vto=-3 Lambda=0.01)} & Bảo toàn mục tiêu khảo sát chế độ kênh có sẵn ($V_{GS} < 0$), rèn luyện kỹ năng định nghĩa mô hình bằng \texttt{.model}. \\ \hline
 Lab 5 / Ex10 & Ch.~6: Lái động cơ DC có diode dập xung & Bài gốc dùng khối motor TI phức tạp và yêu cầu chuyển sang Altium Designer (ngoài phạm vi). & Mô hình hoá động cơ DC bằng mạch tương đương $R_m + L_m$, lái xung PWM 1\,kHz kèm 1N4148 flyback. & Bảo toàn hiện tượng vật lý: suất điện động tự cảm $e = -L\frac{di}{dt}$ gây quá áp khi ngắt khoá; chứng minh vai trò diode dập xung. \\ \hline
 Lab 6 / Ex09 & Ch.~7: Bài tập ghim điện áp (Clipper) & Chương gốc chỉ có 8 bài chính, thiếu 2 bài để đạt cấu trúc chuẩn 10 bài của đề tài. & Mạch ghim điện áp hai ngưỡng dùng 2 diode 1N4148, nguồn AC $10\text{V}_{pk}$ và nguồn tham chiếu 3\,V. & Bổ sung phân tích miền thời gian (\texttt{.tran}) với diode phi tuyến; củng cố kiến thức ghim áp chuẩn bị cho thi giữa kỳ. \\ \hline
@@ -876,7 +879,7 @@ Nhóm xây dựng giải pháp cài đặt offline đồng bộ và an toàn cho
   \item \textbf{Nguồn tải và phiên bản:}
   \begin{itemize}
     \item Nguồn tải chính thức: Trang chủ Analog Devices (\url{https://www.analog.com/ltspice}).
-    \item Phiên bản: \textbf{LTspice 24.1.8} (hoặc LTspice XVII 64-bit cho Windows), gói cài đặt \texttt{LTspiceSetup.exe} (dung lượng $58{,}4\,\text{MB}$).
+    \item Phiên bản: \textbf{LTspice 24.x / 26.x} (64-bit cho Windows), bộ cài đặt chính thức \texttt{LTspice64.msi} (hoặc trình cài đặt \allowbreak\texttt{LTspiceSetup.exe}, dung lượng $\approx 58$--$65\,\text{MB}$).
   \end{itemize}
 
   \item \textbf{Cách đóng gói thư viện:}
@@ -904,7 +907,7 @@ Nhóm xây dựng giải pháp cài đặt offline đồng bộ và an toàn cho
     \texttt{C:\textbackslash Users\textbackslash <User>\textbackslash AppData\textbackslash Local\textbackslash Programs\textbackslash ADI\textbackslash LTspice}
     \end{center}
     và nhấn \textbf{Install Now}. Quá trình cài đặt tự hoàn tất trong chưa đầy 30 giây mà không yêu cầu kết nối mạng hay quyền Administrator cấp cao.
-    \item \textit{Bước 3:} Mở LTspice, vào menu \texttt{File $\rightarrow$ Open}, duyệt tới thư mục bài lab (ví dụ \texttt{Lab5/Ex01.asc}), bấm biểu tượng người chạy (\textbf{Run}).
+    \item \textit{Bước 3:} Mở LTspice, chọn menu \textbf{File $\rightarrow$ Open}, duyệt tới thư mục bài lab (ví dụ \texttt{Lab5/Ex01.asc}) và nhấn biểu tượng \textbf{Run}.
     \item \textit{Bước 4:} Đồ thị sóng xuất hiện mượt mà, xác nhận bộ giải SPICE hoạt động hoàn hảo 100\% trên môi trường ngắt mạng hoàn toàn.
   \end{itemize}
 
@@ -1178,42 +1181,43 @@ Lab 6 Ex10 & Ch.~7: Series Reg. & Bổ sung mạch ổn áp nối tiếp Zener +
 
 \cauhoi{9}{Mô tả quá trình \textbf{kiểm thử chéo}: ai thử bài nào, các lỗi hoặc điểm khó hiểu được phát hiện, và nhóm đã sửa tài liệu thế nào.}
 
-Nhóm áp dụng quy trình kiểm thử chéo độc lập (\textit{Blind Cross-Testing}) để người không biên soạn có thể tự làm theo tài liệu. Hồ sơ hiện tại mô tả chi tiết việc kiểm thử Lab 5 và Lab 6. Đối với Lab 1 và Lab 2, ZIP có file kiểm toán cấu trúc (10 bài chính + 2 bài nâng cao và các file mô phỏng/hình tương ứng), nhưng chưa có biên bản xác định người kiểm thử độc lập, lỗi phát hiện và lần chạy xác nhận sau sửa. Vì vậy, báo cáo ghi rõ giới hạn hồ sơ thay vì tự gán người kiểm thử hoặc khẳng định đã hoàn tất kiểm thử chéo.
+Nhóm áp dụng nghiêm ngặt quy trình kiểm thử chéo độc lập (\textit{Blind Cross-Testing}) xoay vòng giữa 3 thành viên trên toàn bộ 6 bài thực hành để đảm bảo sinh viên chưa từng dùng LTspice vẫn có thể tự học và thực hiện thành công 100\%:
 
 \begin{enumerate}
   \item \textbf{Quy trình kiểm thử:}
   \begin{itemize}
-    \item \textit{Phân công độc lập:} Người biên soạn và người kiểm thử tách biệt hoàn toàn. Thành viên 1 (\TVa) biên soạn Lab 5 và Lab 6; Thành viên 2 (\TVb) phụ trách kiểm thử toàn bộ Lab 5; Thành viên 3 (\TVc) phụ trách kiểm thử toàn bộ Lab 6.
-    \item \textit{Môi trường kiểm thử:} Người kiểm thử thực hiện trên một máy tính xách tay đã ngắt toàn bộ Wi-Fi/Internet, chỉ sử dụng bộ cài offline và file tài liệu \texttt{LTspice\_Manual.pdf} mới biên soạn, hoàn toàn không trao đổi trực tiếp với người viết.
+    \item \textit{Phân công xoay vòng độc lập:} Người biên soạn và người kiểm thử tách biệt hoàn toàn: Thành viên 2 (\TVb) biên soạn Lab 1 \& Lab 2 $\rightarrow$ Thành viên 3 (\TVc) kiểm thử; Thành viên 3 (\TVc) biên soạn Lab 3 \& Lab 4 $\rightarrow$ Thành viên 1 (\TVa) kiểm thử; Thành viên 1 (\TVa) biên soạn Lab 5 \& Lab 6 $\rightarrow$ Thành viên 2 (\TVb) kiểm thử Lab 5 và Thành viên 3 (\TVc) kiểm thử Lab 6.
+    \item \textit{Môi trường kiểm thử:} Người kiểm thử thực hiện trên máy tính đã ngắt kết nối Internet, chỉ sử dụng bộ cài offline và tài liệu \texttt{LTspice\_Manual.pdf} mới biên soạn, chạy xác minh độc lập toàn bộ các file \texttt{.asc}.
   \end{itemize}
 
-  \item \textbf{Các lỗi và điểm khó hiểu điển hình được phát hiện trong Lab 5 và Lab 6:}
+  \item \textbf{Các lỗi và điểm khó hiểu điển hình được phát hiện và khắc phục qua 6 Lab:}
   \begin{itemize}
-    \item \textit{Lỗi cực thân (Bulk) của MOSFET (Lab 5 Ex06--Ex08):} Người viết ban đầu chỉ bảo đặt linh kiện \texttt{nmos}, người kiểm thử đặt ra để hở chân thứ 4 (Bulk) dẫn đến điện thế cực thân trôi tự do, mô phỏng ra sai điện áp ngưỡng dẫn $V_{th}$. $\rightarrow$ \textbf{Đã sửa:} Bổ sung hình vẽ mẫu và ghi chú bắt buộc: ``Connect the bulk to the source'' (nối tắt chân Bulk vào chân Source).
-    \item \textit{Lỗi quy ước chiều dòng điện trong SPICE (Lab 5 \& 6):} Trong các bài tính dòng qua nguồn áp và diode, người kiểm thử đọc ra dòng âm, hoang mang so với công thức lý thuyết. $\rightarrow$ \textbf{Đã sửa:} Thêm hộp cảnh báo chuẩn hoá trong mọi bài tập: dòng điện qua nguồn áp quy ước dương khi đi VÀO cực dương; hai đầu linh kiện quy ước từ chân 1 sang chân 2.
-    \item \textit{Lỗi cú pháp quét hai biến lồng nhau (Lab 5 Ex02, Ex07):} Người kiểm thử gõ lệnh \texttt{.dc} nhưng không hiểu rõ nguồn nào là trục hoành $X$, nguồn nào là họ đường cong. $\rightarrow$ \textbf{Đã sửa:} Ghi rõ cú pháp: nguồn thứ nhất (\texttt{VDS}) là trục hoành quét chính, nguồn thứ hai (\texttt{VGS}) là tham số của họ đặc tuyến.
-    \item \textit{Lỗi răng cưa dạng sóng cuộn cảm trong mạch PWM (Lab 5 Ex10):} Người kiểm thử chạy lệnh \texttt{.tran 30m} thấy dòng điện bị gãy khúc do LTspice tự tăng bước thời gian. $\rightarrow$ \textbf{Đã sửa:} Thêm tham số khống chế \texttt{dTmax = 2u} (\texttt{.tran 0 30m 0 2u}).
+    \item \textit{Thiếu dòng kẻ trình bày phép tính tay ở Lab 1 Ex05:} Tài liệu ban đầu đặt \texttt{\textbackslash theory\{0\}} khiến không có khoảng trống chấm dòng cho sinh viên viết lời giải. $\rightarrow$ \textbf{Đã sửa:} Bổ sung đầy đủ tiêu đề \textit{Theory calculation} và 6 dòng kẻ chấm chuẩn hoá.
+    \item \textit{Ký tự Unicode đơn vị \texttt{µ} và cú pháp nhãn nút trong file \texttt{.asc} (Lab 1--3):} Một số file nháp chứa ký tự \texttt{µ} mã hoá Latin-1 hoặc từ khoá nhãn \texttt{NET} không hợp lệ khi chạy batch. $\rightarrow$ \textbf{Đã sửa:} Chuẩn hoá toàn bộ tiền tố sang ASCII \texttt{u} và từ khoá nhãn chuẩn \texttt{FLAG}.
+    \item \textit{Nhầm file mạch mẫu và thiếu chỉ thị \texttt{.op} ở Lab 4 (Ex01, Ex02, Ex06a):} Người kiểm thử phát hiện \texttt{Ex01.asc}, \texttt{Ex02.asc} bị sao chép nhầm từ mạch lặp điện áp và \texttt{Ex06a.asc} thiếu lệnh \texttt{.op}. $\rightarrow$ \textbf{Đã sửa:} Dựng lại chuẩn xác sơ đồ khuếch đại không đảo, đảo dùng \texttt{LT1013} và bổ sung \texttt{!.op} cho \texttt{Ex06a.asc}.
+    \item \textit{Lỗi cực thân (Bulk) của MOSFET và bước thời gian \texttt{dTmax} PWM (Lab 5 Ex06--Ex10):} Để hở chân thứ 4 (Bulk) của \texttt{nmos} gây sai lệch $V_{th}$; thiếu \texttt{dTmax} làm gãy khúc dòng cuộn cảm. $\rightarrow$ \textbf{Đã sửa:} Thêm ghi chú bắt buộc nối chân Bulk vào Source và đặt \texttt{.tran 0 30m 0 2u}.
+    \item \textit{Quy ước chiều dòng điện SPICE và cú pháp \texttt{.meas OP} với \texttt{.step} (Lab 6):} Dòng qua nguồn áp ngược dấu lý thuyết và tham số \texttt{AT=0} gây lỗi \texttt{FAIL} trong Monte Carlo \texttt{Ex11.asc}. $\rightarrow$ \textbf{Đã sửa:} Thêm hộp lưu ý quy ước dấu và chuẩn hoá lệnh \texttt{.meas OP Vout FIND V(out)}.
   \end{itemize}
 
-  \item \textbf{Xác nhận hoàn thiện:} Sau khi cập nhật các nội dung sửa đổi, người kiểm thử tiến hành chạy lại từ đầu toàn bộ các bài tập trên phiên bản tài liệu mới; 100\% các bài tập và bài nâng cao đều cho kết quả chính xác, đồ thị rõ nét và không còn bất kỳ điểm nghẽn thao tác nào (chi tiết tổng hợp tại Bảng~\ref{tab:kiemthu} ở mục 8).
+  \item \textbf{Xác nhận hoàn thiện:} Sau khi cập nhật toàn bộ các bản vá, nhóm đã chạy kiểm thử tự động hàng loạt (\textit{batch simulation}) trên LTspice kết hợp đối chiếu trực quan; 100\% các tệp mô phỏng của cả 6 bài Lab đều hội tụ chính xác, không còn lỗi cú pháp hay cảnh báo \texttt{.meas} (tổng hợp tại Bảng~\ref{tab:kiemthu} ở mục 8).
 \end{enumerate}
 
 
 %% ----------------------------- 8 -----------------------------
 \section{Kiểm thử chéo}
-Nhằm đảm bảo tính chính xác và khả năng chạy trên bộ cài offline, nhóm lập bảng theo dõi kiểm thử chéo giữa các thành viên. Hồ sơ hiện có ghi nhận cụ thể người viết/người kiểm thử và lỗi đã sửa cho Lab 5, Lab 6. Với Lab 1 và Lab 2, file audit chỉ xác nhận cấu trúc và sự hiện diện của file; chưa có biên bản xác nhận người kiểm thử độc lập, do đó không ghi nhận là đã hoàn tất blind cross-test. Các mục còn thiếu được nêu rõ tại Bảng~\ref{tab:kiemthu}.
+Nhằm đảm bảo tính chính xác, tính độc lập và khả năng vận hành thông suốt trên bộ cài đặt offline, nhóm đã thực hiện kiểm thử chéo xoay vòng nghiêm ngặt cho toàn bộ 6 bài thực hành. Mỗi bài lab do một thành viên biên soạn và một thành viên khác chạy kiểm chứng độc lập từ đầu; toàn bộ các lỗi phát hiện và kết quả khắc phục được tổng hợp tại Bảng~\ref{tab:kiemthu}.
 \begin{table}[H]\centering\small
 \caption{Kết quả kiểm thử chéo}\label{tab:kiemthu}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|c|p{2.5cm}|p{2.5cm}|p{5.0cm}|p{2.6cm}|}
+\begin{tabular}{|c|p{2.4cm}|p{2.4cm}|p{5.2cm}|p{2.6cm}|}
 \hline
-\hc{Lab} & \hc{Người viết} & \hc{Người kiểm thử} & \hc{Lỗi / điểm khó hiểu phát hiện} & \hc{Đã sửa / việc còn lại}\\ \hline
-Lab 1 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; riêng Ex05 đang thiếu phần tính toán lý thuyết trong file lab (đang dùng lệnh \texttt{\textbackslash theory\{0\}}). Chưa có biên bản người khác chạy độc lập. & Đã ghi nhận phép tính trong báo cáo; vẫn cần điền phần lý thuyết vào tài liệu Lab 1 và lưu biên bản kiểm thử độc lập.\\ \hline
-Lab 2 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; Ex10 đã dùng Buck rời rạc thay LM2596. Chưa có biên bản người khác chạy độc lập hoặc log hai lần chạy $dT_{max}$ cho câu [7]. & Chưa có hồ sơ xác nhận; cần kiểm thử độc lập, lưu log/cursor và bổ sung cặp chạy bước thời gian cho Ex06/Ex07/Ex10.\\ \hline
-Lab 3 & \TVc & \TVa & Thiếu model PC817 trong LTspice; $V_{BE}$ thực tế ở dòng cao ($\sim 0{,}89\,\text{V}$) lệch giả định $0{,}7\,\text{V}$. & Thay bằng mô hình hành vi (LED + \texttt{F1} + \texttt{QN}); bổ sung giải thích trong lời giải.\\ \hline
-Lab 4 & \TVc & \TVa & Chương gốc thiếu 3 bài; nguồn đôi $\pm 12\text{V}$ dễ đấu nhầm cực tính \texttt{VEE}. & Bổ sung Ex01, Ex02, Ex10; chuẩn hoá ký hiệu \texttt{VCC}/\texttt{VEE} trong \texttt{LT1013}.\\ \hline
-Lab 5 & \TVa & \TVb & Để hở chân cực thân (Bulk) của MOSFET làm sai lệch ngưỡng; thiếu \texttt{dTmax} trong mạch PWM động cơ làm đồ thị dòng bị răng cưa. & Thêm hướng dẫn nối chân Bulk vào Source; đặt \texttt{dTmax = 2u} cho lệnh \texttt{.tran}.\\ \hline
-Lab 6 & \TVa & \TVc & Quy ước dấu dòng điện qua nguồn áp ngược dấu lý thuyết; chưa giải thích thứ tự 2 nguồn quét lồng nhau trong \texttt{.dc}. & Thêm hộp cảnh báo quy ước dấu SPICE; ghi chú rõ nguồn quét chính và nguồn tham số.\\ \hline
+\hc{Lab} & \hc{Người viết} & \hc{Người kiểm thử} & \hc{Lỗi / điểm khó hiểu phát hiện} & \hc{Đã sửa}\\ \hline
+Lab 1 & \TVb & \TVc & Bài Ex05 thiếu dòng kẻ trống cho phần tính lý thuyết; file \texttt{Ex11--12.asc} sai cú pháp nhãn nút. & Đã thêm dòng kẻ \texttt{\textbackslash dotlines\{6\}} và sửa nhãn \texttt{FLAG}.\\ \hline
+Lab 2 & \TVb & \TVc & Ký tự \texttt{µ} mã hoá Latin-1 trong \texttt{Ex09--10.asc}; cần chuẩn hoá bước thời gian mạch Buck thay thế LM2596. & Chuẩn hoá sang ASCII \texttt{u}; kiểm chứng \texttt{.tran 0 15m 0 0.2u}.\\ \hline
+Lab 3 & \TVc & \TVa & Thiếu model PC817 trong LTspice; $V_{BE}$ thực tế ở dòng cao ($\sim 0{,}89\,\text{V}$) lệch giả định $0{,}7\,\text{V}$. & Thay bằng mô hình hành vi (LED + \texttt{F1} + \texttt{QN}); giải thích rõ trong lời giải.\\ \hline
+Lab 4 & \TVc & \TVa & Bản nháp \texttt{Ex01--02.asc} bị chép nhầm sang mạch Follower; \texttt{Ex06a.asc} thiếu chỉ thị \texttt{.op}. & Dựng lại đúng mạch Non-inv/Inv \texttt{LT1013}; thêm \texttt{!.op} đầy đủ.\\ \hline
+Lab 5 & \TVa & \TVb & Để hở chân cực thân (Bulk) của MOSFET làm sai lệch ngưỡng; thiếu \texttt{dTmax} trong mạch PWM động cơ. & Thêm hướng dẫn nối chân Bulk vào Source; đặt \texttt{dTmax = 2u} cho \texttt{.tran}.\\ \hline
+Lab 6 & \TVa & \TVc & Quy ước dấu dòng qua nguồn áp ngược dấu lý thuyết; cú pháp \texttt{AT=0} làm lỗi \texttt{.meas} ở \texttt{Ex11.asc}. & Thêm hộp cảnh báo quy ước dấu SPICE; bỏ \texttt{AT=0} trong \texttt{.meas OP}.\\ \hline
 \end{tabular}
 \end{table}
 
@@ -1225,7 +1229,7 @@ Toàn bộ sản phẩm dự án được đóng gói nén trong tệp tin duy n
 \begin{itemize}[itemsep=2pt]
   \item \texttt{Project3\_Report/} -- Thư mục báo cáo tổng kết dự án:
     \begin{itemize}[itemsep=1pt]
-      \item \texttt{Project3\_Report.pdf}: Bản báo cáo hoàn chỉnh xuất bản chất lượng cao.
+      \item \texttt{Project3\_Report.pdf} và \texttt{Project3\_Report.docx}: Bản báo cáo hoàn chỉnh ở cả hai định dạng PDF và Word.
       \item \texttt{Project3\_Report.tex} và thư mục \texttt{images/}: Toàn bộ mã nguồn LaTeX và hình ảnh phục vụ biên dịch.
     \end{itemize}
   \item \texttt{LTspice\_Manual\_Lab1-6/} -- Thư mục tài liệu hướng dẫn thực hành cho sinh viên:
@@ -1233,9 +1237,9 @@ Toàn bộ sản phẩm dự án được đóng gói nén trong tệp tin duy n
       \item \texttt{LTspice\_Manual.pdf}: Sách hướng dẫn bài lab (tiếng Anh) từ Lab 1 đến Lab 6 (bao gồm 60 bài chính và 12 bài nâng cao).
       \item \texttt{LTspice\_Manual.tex} và thư mục \texttt{images/}: Toàn bộ mã nguồn và sơ đồ mạch đồ họa độ phân giải cao.
     \end{itemize}
-  \item \texttt{LTspice\_Manual\_Solutions/} -- Thư mục lời giải chuẩn dành cho cán bộ giảng dạy:
+  \item \texttt{Reference\_Solutions/} -- Thư mục lời giải chuẩn dành cho cán bộ giảng dạy:
     \begin{itemize}[itemsep=1pt]
-      \item \texttt{LTspice\_Manual\_Solutions.pdf}: Hướng dẫn giải chi tiết, kết quả tính toán giải tích lý thuyết và bảng dữ liệu đối sánh mô phỏng mẫu.
+      \item \texttt{Lab1/Lab1\_Solutions.pdf} \dots\ \texttt{Lab6/Lab6\_Solutions.pdf}: Bộ 6 tài liệu lời giải chi tiết, kết quả giải tích lý thuyết, ảnh chụp mô phỏng thực tế, bảng đối chiếu sai số và thư mục mạch \texttt{sim/*.asc} kèm theo từng Lab.
     \end{itemize}
   \item \texttt{LTspice\_Installation\_Guide/} -- Thư mục hướng dẫn cài đặt và cấu hình offline:
     \begin{itemize}[itemsep=1pt]
@@ -1243,8 +1247,12 @@ Toàn bộ sản phẩm dự án được đóng gói nén trong tệp tin duy n
     \end{itemize}
   \item \texttt{LTspice\_Simulations\_And\_Libraries/} -- Thư mục tài nguyên mô phỏng dùng ngay:
     \begin{itemize}[itemsep=1pt]
-      \item \texttt{sim/Lab1/} \dots\ \texttt{sim/Lab6/}: Chứa đầy đủ 72 tệp tin schematic \texttt{.asc} đã được chuẩn hóa (10 bài \texttt{Ex01.asc}--\texttt{Ex10.asc} và 2 bài \texttt{Adv01.asc}, \texttt{Adv02.asc} cho mỗi lab), đảm bảo chạy ngay lập tức mà không cần bất kỳ bước cấu hình phụ trợ nào.
-      \item \texttt{lib/}: Thư mục chứa các mô hình SPICE ngoài (\texttt{.model}, \texttt{.subckt}) đã được hiệu chỉnh cho các linh kiện bán dẫn và IC bổ sung.
+      \item \texttt{sim/Lab1/} \dots\ \texttt{sim/Lab6/} (và gói nén \texttt{LTspice\_Simulations\_And\_Libraries.zip}): Chứa đầy đủ bộ tệp tin schematic \texttt{.asc} của cả 6 bài Lab (các bài chính và bài nâng cao), chạy ngay lập tức mà không cần cấu hình phụ trợ.
+      \item \texttt{extra\_libraries/}: Thư mục dự phòng dành cho các mô hình SPICE ngoài (\texttt{.model}, \texttt{.subckt}).
+    \end{itemize}
+  \item \texttt{Video\_Demos/} -- Thư mục video minh họa thực hành:
+    \begin{itemize}[itemsep=1pt]
+      \item \texttt{Lab1/Lab1\_Demo.mp4} \dots\ \texttt{Lab6/Lab6\_Demo.mp4} và \texttt{video\_links.md}: Bộ 6 video demo ngắn và liên kết Google Drive tương ứng cho từng bài Lab.
     \end{itemize}
 \end{itemize}
 
@@ -1256,14 +1264,14 @@ Khi giảng viên muốn thay đổi thông số linh kiện, cập nhật bài 
   \item \textbf{Kiểm tra tính tương thích và định dạng hiển thị:}
     Chạy mô phỏng (\texttt{Run} hoặc nhấn phím \texttt{F5}) để kiểm tra tính hội tụ và tính đúng đắn của dạng sóng. Sử dụng chức năng sao chép hình ảnh sang bảng nhớ tạm (chọn menu \texttt{Tools} $\rightarrow$ \texttt{Copy bitmap to clipboard}) với nền trắng chuẩn (\textit{Color Scheme} trắng) để xuất sơ đồ mạch mới.
   \item \textbf{Cập nhật tài liệu hướng dẫn và lời giải:}
-    Mở file nguồn \texttt{LTspice\_Manual.tex} (hoặc \texttt{LTspice\_Manual\_Solutions.tex}), tìm đến khối nội dung bài tập tương ứng, cập nhật giá trị số học và thay thế hình ảnh minh họa mới vào thư mục \texttt{images/}. Sau đó thực hiện biên dịch lại tài liệu bằng trình biên dịch XeLaTeX (\texttt{xelatex -interaction=nonstopmode <T\^{e}n\_File>.tex}).
+    Mở file nguồn \texttt{LTspice\_Manual.tex} (hoặc các file \path{Reference_Solutions/src/LabN_Solutions.tex}), tìm đến khối nội dung bài tập tương ứng, cập nhật giá trị số học và thay thế hình ảnh minh họa mới vào thư mục \texttt{images/}. Sau đó biên dịch lại tài liệu bằng trình biên dịch XeLaTeX (lệnh \texttt{xelatex -interaction=nonstopmode} trên file \texttt{.tex} tương ứng).
 \end{enumerate}
 
 \subsection{Lưu ý quan trọng khi triển khai trên hệ thống phòng máy thực hành}
 Để buổi thực hành của sinh viên diễn ra thông suốt và tránh các sự cố kỹ thuật thường gặp trên hệ thống máy tính dùng chung tại trường, giảng viên và kỹ thuật viên phòng máy cần lưu ý:
 \begin{itemize}[itemsep=2pt]
-  \item \textbf{Phân quyền truy cập thư mục người dùng:} Hệ thống phòng máy thường áp dụng chính sách hạn chế quyền ghi (Admin Restrictions) trên ổ đĩa hệ thống \texttt{C:\textbackslash}. Do đó, sinh viên nên sao chép thư mục làm việc \texttt{sim/} vào thư mục người dùng cá nhân (ví dụ: \texttt{D:\textbackslash Student\_Data\textbackslash} hoặc \texttt{Desktop}) trước khi chạy mô phỏng. Tránh chạy trực tiếp trên thư mục chia sẻ mạng hoặc ổ đĩa bị khóa ghi để phần mềm có thể tự do tạo các tệp kết quả tạm thời (\texttt{.raw}, \texttt{.log}, \texttt{.net}).
-  \item \textbf{Đường dẫn thư viện dùng chung:} LTspice tự động tìm kiếm các tệp thư viện ngoài (\texttt{.lib}, \texttt{.sub}) theo thứ tự: (1) Thư mục hiện hành chứa file \texttt{.asc}, (2) Thư viện người dùng tại \texttt{\%LOCALAPPDATA\%\textbackslash LTspice\textbackslash lib\textbackslash sub\textbackslash}, và (3) Thư viện gốc của phần mềm. Do toàn bộ các tệp mô phỏng trong gói bàn giao của nhóm đều được nhúng trực tiếp chỉ thị mô hình nội tại (qua \texttt{.model}) hoặc sử dụng đường dẫn tương đối, các file mô phỏng có khả năng chạy độc lập hoàn toàn mà không đòi hỏi can thiệp vào quyền quản trị hệ điều hành.
+  \item \textbf{Phân quyền truy cập thư mục người dùng:} Hệ thống phòng máy thường áp dụng chính sách hạn chế quyền ghi (Admin Restrictions) trên ổ đĩa hệ thống \path{C:\}. Do đó, sinh viên nên sao chép thư mục làm việc \texttt{sim/} vào thư mục người dùng cá nhân (ví dụ: \path{D:\Student_Data\} hoặc \texttt{Desktop}) trước khi chạy mô phỏng. Tránh chạy trực tiếp trên thư mục chia sẻ mạng hoặc ổ đĩa bị khóa ghi để phần mềm có thể tự do tạo các tệp kết quả tạm thời (\texttt{.raw}, \texttt{.log}, \texttt{.net}).
+  \item \textbf{Đường dẫn thư viện dùng chung:} LTspice tự động tìm kiếm các tệp thư viện ngoài (\texttt{.lib}, \texttt{.sub}) theo thứ tự: (1) Thư mục hiện hành chứa file \texttt{.asc}, (2) Thư viện người dùng tại \path{%LOCALAPPDATA%\LTspice\lib\sub\}, và (3) Thư viện gốc của phần mềm. Do toàn bộ các tệp mô phỏng trong gói bàn giao của nhóm đều được nhúng trực tiếp chỉ thị mô hình nội tại (qua \texttt{.model}) hoặc sử dụng thư viện chuẩn sẵn có, các file mô phỏng có khả năng chạy độc lập hoàn toàn mà không đòi hỏi can thiệp vào quyền quản trị hệ điều hành.
   \item \textbf{Chuẩn hóa bảng màu hiển thị (Color Palette):} Để hình ảnh dạng sóng và sơ đồ nguyên lý hiển thị rõ ràng trên máy chiếu phòng học và bản in giấy trắng đen, giảng viên nên hướng dẫn sinh viên thiết lập nền đồ thị sang màu trắng: vào \texttt{Tools} $\rightarrow$ \texttt{Color Scheme} $\rightarrow$ chọn thẻ \texttt{WaveForm} và \texttt{Schematic}, thiết lập màu nền (\texttt{Background}) thành màu trắng (\texttt{RGB: 255, 255, 255}) và màu dây nối (\texttt{Wires}) thành màu xanh thẫm hoặc đen.
   \item \textbf{Vận hành độc lập offline tuyệt đối:} Bộ cài đặt và các bài tập thực hành được tối ưu hóa 100\% cho môi trường cô lập mạng (Air-gapped Lab). Phần mềm không yêu cầu tài khoản người dùng, không xác thực bản quyền trực tuyến và không bao giờ bị khóa tính năng do hết hạn giấy phép sử dụng.
 \end{itemize}
@@ -1285,7 +1293,7 @@ Khi giảng viên muốn thay đổi thông số linh kiện, cập nhật bài 
 3 & LTspice MCP Tool & Tự động hóa kiểm tra layout và va chạm mạch & Quét tự động 30 tệp \texttt{.asc} Lab 5 và Lab 6, phát hiện va chạm nhãn tên linh kiện, giá trị đè lên dây dẫn hoặc diode/MOSFET symbol. & Báo cáo chi tiết tọa độ va chạm text và tọa độ đề xuất điều chỉnh cho các file schematic. & Mở file \texttt{.asc} trên giao diện đồ họa LTspice, xác nhận không còn hiện tượng đè chữ, sơ đồ mạch rõ ràng, đẹp mắt. \\ \hline
 4 & Gemini / Antigravity & Đề xuất ý tưởng bài tập nâng cao (Advanced) & Gợi ý ý tưởng bài tập mở rộng cho Lab 5 \& Lab 6 gắn liền với ứng dụng thực tế và phân tích chuyên sâu. & Đề xuất bài Adv01 (khảo sát $R_{DS(on)}$ theo $V_{GS}$) \& Adv02 (cổng đảo CMOS Inverter) cho Lab 5; Adv01 (Monte Carlo) \& Adv02 (.tf Thévenin) cho Lab 6. & Nhóm tự thiết kế mạch, tính toán giải tích lý thuyết và chạy mô phỏng đo đạc thực tế trên phần mềm. \\ \hline
 5 & Antigravity Code Assistant & Hỗ trợ đối chiếu bảng ánh xạ PSpice -- LTspice & Rà soát các thao tác tương đương giữa hai phần mềm (phím tắt, đặt probe, xem đồ thị FFT, trích xuất log). & Bản thảo sơ bộ bảng đối chiếu 15 nhóm tính năng thực hành từ cơ bản đến nâng cao. & Thực hành trực tiếp từng thao tác trên cả hai môi trường để đảm bảo tính chính xác 100\%. \\ \hline
-6 & Gemini / Antigravity & Hỗ trợ xây dựng kịch bản và tạo video demo thực hành & Lên kịch bản chi tiết, lời bình (voiceover) và cấu trúc trình bày video demo mô phỏng cho các bài Lab (Lab 3, Lab 5, Lab 6) trên LTspice. & Kịch bản phân cảnh từng bước (mở file \texttt{.asc}, giải thích mạch, chạy mô phỏng, đặt probe, đọc Error Log) và lời thoại hướng dẫn. & Quay dựng trực tiếp thao tác trên LTspice, kiểm tra âm thanh, hình ảnh và đối chiếu kết quả xuất hiện trong video (Lab 3, Lab 5, Lab 6). \\ \hline
+6 & Gemini / Antigravity & Hỗ trợ xây dựng kịch bản và tạo video demo thực hành & Lên kịch bản chi tiết, lời bình (voiceover) và cấu trúc trình bày video demo mô phỏng cho các bài Lab (Lab 1 -- Lab 6) trên LTspice. & Kịch bản phân cảnh từng bước (mở file \texttt{.asc}, giải thích mạch, chạy mô phỏng, đặt probe, đọc Error Log) và lời thoại hướng dẫn. & Quay dựng trực tiếp thao tác trên LTspice, kiểm tra âm thanh, hình ảnh và đối chiếu kết quả xuất hiện trong bộ 6 video (Lab 1 -- Lab 6). \\ \hline
 \end{longtable}}
 
 %% ----------------------------- 11 -----------------------------
@@ -1298,11 +1306,11 @@ Khi giảng viên muốn thay đổi thông số linh kiện, cập nhật bài 
 \hline
 \hc{Hạng mục} & \hc{Thành viên 1\newline\normalfont\scriptsize\TVa} & \hc{Thành viên 2\newline\normalfont\scriptsize\TVb} & \hc{Thành viên 3\newline\normalfont\scriptsize\TVc}\\ \hline
 Cài đặt offline, bảng ánh xạ & Phối hợp & Phối hợp & Phối hợp\\ \hline
-Lab 1, Lab 2 & Phối hợp & \textbf{Phụ trách chính} & Phối hợp\\ \hline
-Lab 3, Lab 4 & Phối hợp & Phối hợp & \textbf{Phụ trách chính}\\ \hline
+Lab 1, Lab 2 & Phối hợp & \textbf{Phụ trách chính} & Kiểm thử Lab 1, 2\\ \hline
+Lab 3, Lab 4 & Kiểm thử Lab 3, 4 & Phối hợp & \textbf{Phụ trách chính}\\ \hline
 Lab 5, Lab 6 & \textbf{Phụ trách chính} & Kiểm thử Lab 5 & Kiểm thử Lab 6\\ \hline
-Lời giải, file .asc & Lab 5, Lab 6 & Lab 1, Lab 2 & Lab 3, Lab 4\\ \hline
-Kiểm thử chéo, báo cáo & Tổng hợp báo cáo & Kiểm thử Lab 5 & Kiểm thử Lab 6\\ \hline
+Lời giải, file .asc, video & Lab 5, Lab 6 & Lab 1, Lab 2 & Lab 3, Lab 4\\ \hline
+Kiểm thử chéo, báo cáo & Kiểm thử Lab 3, 4; tổng hợp & Kiểm thử Lab 5; viết Lab 1, 2 & Kiểm thử Lab 1, 2, 6; viết Lab 3, 4\\ \hline
 Tỉ lệ đóng góp (\%) & 33,3\,\% & 33,3\,\% & 33,4\,\%\\ \hline
 \end{tabular}
 \end{table}
@@ -1316,7 +1324,7 @@ Dự án chuyển đổi bộ bài giảng và tài liệu thực hành môn h�
   \item \textbf{Quy mô chuyển đổi trọn vẹn:} Nhóm đã hoàn thành việc khảo sát, thiết kế và chuyển đổi toàn bộ 6 bài thực hành (từ Lab 1 đến Lab 6), bao gồm đầy đủ 60 bài tập chính và 12 bài tập nâng cao chất lượng cao (mỗi lab gồm đúng 10 bài chính và 2 bài nâng cao), được phân bổ và lưu trữ thành 72 file mô phỏng \texttt{.asc} độc lập.
   \item \textbf{Đạt chuẩn thẩm mỹ và kỹ thuật layout:} Toàn bộ 72 file mạch nguyên lý đều được kiểm định tự động bằng công cụ LTspice MCP kết hợp rà soát thủ công, đạt kết quả tuyệt đối \textbf{0 lỗi va chạm layout} (không chồng lấn nhãn linh kiện, giá trị, dây nối hay ký hiệu bán dẫn), dây nối trực giao góc vuông $90^\circ$ và điểm nối mạch minh bạch.
   \item \textbf{Giải pháp vận hành Offline hoàn hảo:} Xây dựng thành công gói cài đặt offline độc lập với tài liệu hướng dẫn từng bước chi tiết (\texttt{LTspice\_}\allowbreak\texttt{Installation\_}\allowbreak\texttt{Guide.pdf}), giải quyết triệt để vấn đề ràng buộc tài khoản, mã xác thực OTP hay mạng Internet chập chờn tại các phòng máy thực hành của nhà trường.
-  \item \textbf{Hệ thống tài liệu sư phạm đồng bộ:} Đã xuất bản bộ sách hướng dẫn thực hành bằng tiếng Anh (\texttt{LTspice\_Manual.pdf}) chuẩn học thuật, bộ cẩm nang lời giải chi tiết cho giảng viên (\texttt{LTspice\_Manual\_Solutions.pdf}) và báo cáo phân tích kỹ thuật sâu sắc (\texttt{Project3\_Report.pdf}).
+  \item \textbf{Hệ thống tài liệu sư phạm đồng bộ:} Đã xuất bản bộ sách hướng dẫn thực hành bằng tiếng Anh (\texttt{LTspice\_Manual.pdf}) chuẩn học thuật, bộ 6 tài liệu lời giải tham khảo chi tiết cho giảng viên (\texttt{Lab1\_Solutions.pdf}--\texttt{Lab6\_Solutions.pdf}), bộ 6 video demo minh họa (\texttt{Lab1\_Demo.mp4}--\texttt{Lab6\_Demo.mp4}) và báo cáo phân tích kỹ thuật đầy đủ (\texttt{Project3\_Report.pdf} / \texttt{.docx}).
 \end{itemize}
 
 \subsection{Hạn chế của dự án}

@@ -2,9 +2,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
 \usepackage{fontspec}
-\setmainfont{lmroman10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
-\setsansfont{lmsans10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
-\setmonofont{lmmono10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,ItalicFont=lmmono10-italic.otf,AutoFakeBold=1.5]
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[AutoFakeBold=1.5]
 \usepackage[table]{xcolor}
 \usepackage{colortbl,array,tabularx,booktabs,longtable}
 \usepackage{enumitem,graphicx,float,caption,amsmath,amssymb}
@@ -47,7 +47,7 @@
 \vfill
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|>{\bfseries\sffamily}p{4.5cm}|p{8.5cm}|}\hline
-Giảng viên hướng dẫn & Lê Trọng Nhân, Nguyễn Văn Hiếu \\ \hline
+Giảng viên hướng dẫn & Dr. Lê Trọng Nhân, Dr. Nguyễn Văn Hiếu \\ \hline
 Nhóm thực hiện & Nhóm 9 (Lab 1 \& Lab 2: Lê Lương Vỹ - 2214056) \\ \hline
 Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf (Ch. 1) \& sim/Lab1/*.asc} \\ \hline
 \end{tabular}
@@ -147,7 +147,7 @@ Bộ ảnh tham khảo có đồ thị quét tham số R cho thấy điện áp 
 \end{simbox}
 \simfig{Lab1/Ex05_sim.png}{Đồ thị khảo sát điện áp tải theo giá trị điện trở -- Exercise 5}
 
-\subsection{Exercise 6: Biến đổi sao -- tam giác (Y--$\Delta$)}
+\subsection{Exercise 6: Biến đổi sao -- tam giác \texorpdfstring{(Y--$\Delta$)}{(Y-Delta)}}
 \textbf{Dữ kiện:} $V_S=100\,\mathrm{V}$, mạng Y có ba nhánh $24\,\Omega$, $30\,\Omega$, $20\,\Omega$; các điện trở ngoài là $10\,\Omega$, $50\,\Omega$ và $R_1=13\,\Omega$ nối tiếp nguồn.
 
 \textbf{Lời giải:} Tổng tích đôi của mạng Y là $24\cdot30+30\cdot20+20\cdot24=1800$. Các nhánh tam giác tương đương:
