@@ -1,0 +1,279 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}[Path=/usr/share/texmf/fonts/opentype/public/lm/,ItalicFont=lmmono10-italic.otf,AutoFakeBold=1.5]
+\usepackage[table]{xcolor}
+\usepackage{colortbl,array,tabularx,booktabs,longtable}
+\usepackage{enumitem,graphicx,float,caption,amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\definecolor{navy}{HTML}{1F2F5E}
+\definecolor{accent}{HTML}{D98200}
+\definecolor{lightnavy}{HTML}{EAEFF8}
+\definecolor{lightorange}{HTML}{FFF8E8}
+\definecolor{guidegray}{HTML}{6E6E6E}
+\graphicspath{{images/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textbf{CO2103 -- Mạch điện -- Điện tử}}
+\fancyhead[R]{\small\itshape\color{guidegray} Bài giải chi tiết Lab 1: DC Circuit Analysis}
+\fancyfoot[L]{\small\itshape\color{guidegray} HCMUT -- Khoa KH\&KT Máy tính (Nhóm 9)}
+\fancyfoot[R]{\small\itshape\color{guidegray} Trang \thepage}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.5pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{navy}}{\thesection.}{0.5em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\sffamily\bfseries\large\color{navy}}{\thesubsection.}{0.5em}{}
+\newtcolorbox{simbox}[1][Kết quả mô phỏng LTspice]{colback=lightnavy!50,colframe=navy,arc=3pt,boxrule=0.8pt,fonttitle=\sffamily\bfseries\small\color{white},title={#1},left=7pt,right=7pt,top=4pt,bottom=4pt}
+\newtcolorbox{notebox}[1][Giải thích sai lệch \& Nhận xét]{colback=lightorange,colframe=accent,arc=3pt,boxrule=0.8pt,fonttitle=\sffamily\bfseries\small\color{white},title={#1},left=7pt,right=7pt,top=4pt,bottom=4pt}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\simfig}[2]{\begin{figure}[H]\centering\includegraphics[width=0.84\linewidth]{#1}\caption{#2}\end{figure}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setcounter{tocdepth}{2}
+\begin{document}
+\begin{titlepage}\centering
+\vspace*{1.5cm}
+{\sffamily\bfseries\large ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC BÁCH KHOA\\KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
+\vspace{1.8cm}
+{\sffamily\bfseries\Large\color{navy} MẠCH ĐIỆN -- ĐIỆN TỬ (CO2103)\par}
+{\itshape\color{navy} Electric and Electronic Circuits\par}
+\vspace{1.6cm}
+{\sffamily\bfseries\Huge\color{navy} BÀI GIẢI CHI TIẾT LAB 1\par}
+\vspace{0.4cm}
+{\sffamily\bfseries\Large\color{accent} DC CIRCUIT ANALYSIS -- PHÂN TÍCH MẠCH ĐIỆN MỘT CHIỀU\par}
+\vspace{1.2cm}
+{\normalsize Tài liệu lời giải tham khảo gồm: lời giải giải tích lý thuyết,\\kết quả mô phỏng LTspice và bảng đối chiếu lý thuyết -- mô phỏng,\\giải thích quy ước dấu và cân bằng công suất.\par}
+\vfill
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\bfseries\sffamily}p{4.5cm}|p{8.5cm}|}\hline
+Giảng viên hướng dẫn & Lê Trọng Nhân, Nguyễn Văn Hiếu \\ \hline
+Nhóm thực hiện & Nhóm 9 (Lab 1 \& Lab 2: Lê Lương Vỹ - 2214056) \\ \hline
+Tài liệu tham chiếu & \cmd{LTspice\_Manual.pdf (Ch. 1) \& sim/Lab1/*.asc} \\ \hline
+\end{tabular}
+\vspace{1cm}
+\end{titlepage}
+\pagenumbering{roman}\tableofcontents\newpage\pagenumbering{arabic}
+
+\section{Quy ước và phương pháp giải}
+Các bài Lab 1 chủ yếu dùng phân tích điểm làm việc một chiều (DC operating point). Khi so sánh với LTspice cần thống nhất chiều tham chiếu của điện áp và dòng điện. LTspice báo dòng qua điện trở theo chiều từ chân thứ nhất đến chân thứ hai trong netlist; dòng qua nguồn áp dương khi đi vào cực dương của nguồn. Vì vậy, nguồn đang cấp công suất thường có dòng hiển thị âm.
+
+Với phần tử thụ động, quy ước dấu thụ động cho công suất $p=vi$: $p>0$ là hấp thụ công suất và $p<0$ là phát công suất. Các dòng trong bảng dưới đây ghi theo chiều vật lý được mô tả; khi dùng ảnh operating-point, có thể cần đổi dấu nếu chiều chân linh kiện ngược với chiều quy ước của đề.
+
+\section{Bài tập chính (Ex01 -- Ex10)}
+\subsection{Exercise 1: Định luật điện áp Kirchhoff với nguồn phụ thuộc}
+\textbf{Dữ kiện:} $V_1=12\,\mathrm{V}$, $V_2=4\,\mathrm{V}$, $R_1=4\,\Omega$, $R_2=6\,\Omega$ và nguồn áp phụ thuộc có hệ số $2v_0$. Điện áp $v_0$ được lấy từ trái sang phải trên $R_2$.
+
+\textbf{Lời giải lý thuyết:} Từ quan hệ của nguồn phụ thuộc $V_{E1}=2v_0$ và KVL cho vòng kín, kết hợp định luật Ohm trên $R_1$, $R_2$, thu được độ lớn dòng vòng $|i|=8\,\mathrm{A}$. Do đó:
+\[
+v_0=R_2|i|=6\times 8=48\,\mathrm{V},\qquad |i|=8\,\mathrm{A}.
+\]
+Chiều dòng thực tế được xác định theo cực tính nguồn và chiều điện áp trên hình bài tập. Với cách đặt chân linh kiện trong file LTspice tham khảo, $I(R2)$ có thể hiển thị $-8\,\mathrm{A}$ do chiều tham chiếu của linh kiện ngược với chiều dòng đã chọn.
+
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex01]
+Ảnh operating point trong bộ lời giải tham khảo cho thấy các nút chính lần lượt có điện áp $12\,\mathrm{V}$, $44\,\mathrm{V}$, $-52\,\mathrm{V}$ và $-48\,\mathrm{V}$. Dòng có độ lớn $8\,\mathrm{A}$; dấu của $I(E1)$ và $I(R2)$ phụ thuộc chiều chân trong netlist. Điện áp trên $R_2$ theo cực tính đề bài là $48\,\mathrm{V}$.
+\end{simbox}
+\simfig{Lab1/Ex01_sim.png}{Kết quả operating point LTspice -- Exercise 1}
+\begin{center}\small\begin{tabular}{|l|c|c|c|}\hline
+\textbf{Đại lượng}&\textbf{Lý thuyết}&\textbf{LTspice}&\textbf{Sai lệch}\\\hline
+$v_0$ (V)&48&48&0\%\\\hline
+$|i|$ (A)&8&8&0\%\\\hline
+\end{tabular}\end{center}
+\begin{notebox}Dấu âm trong bảng operating point không nhất thiết là sai kết quả. Cần đối chiếu thứ tự chân linh kiện với chiều dòng tham chiếu. Với phần tử nguồn áp, dòng âm thường có nghĩa nguồn đang phát công suất.\end{notebox}
+
+\subsection{Exercise 2: Điện trở tương đương bằng phép ghép nối tiếp -- song song}
+\textbf{Dữ kiện:} Nguồn $12\,\mathrm{V}$; $R_1=2$, $R_2=3$, $R_3=4$, $R_4=5$, $R_5=3$, $R_6=4$, $R_7=6$, $R_8=1\,\Omega$.
+
+\textbf{Lời giải lý thuyết:} Nhánh phải có $R_3+R_4+R_5=4+5+3=12\,\Omega$. Ghép song song với $R_6=4\,\Omega$:
+\[
+R_{CD}=12\parallel4=3\,\Omega.
+\]
+Từ B đến E: $R_2+R_{CD}=3+3=6\,\Omega$, song song với $R_7=6\,\Omega$ nên $R_{BE}=3\,\Omega$. Toàn mạch:
+\[
+R_{AF}=R_1+R_{BE}+R_8=2+3+1=6\,\Omega,\quad I=\frac{12}{6}=2\,\mathrm{A}.
+\]
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex02]
+Các điện áp nút đọc được: $V_A=12\,\mathrm{V}$, $V_B=8\,\mathrm{V}$, $V_C=5\,\mathrm{V}$, $V_D=2\,\mathrm{V}$, $V_E=2.75\,\mathrm{V}$, $V_F=0\,\mathrm{V}$. Dòng nguồn có độ lớn $2\,\mathrm{A}$; do đó $R_{AF}=12/2=6\,\Omega$.
+\end{simbox}
+\simfig{Lab1/Ex02_sim.png}{Kết quả operating point LTspice -- Exercise 2}
+\begin{notebox}Mạch tương đương được rút gọn theo hai cụm song song. Kết quả mô phỏng xác nhận dòng nguồn $2\,\mathrm{A}$ và điện trở tương đương $6\,\Omega$.\end{notebox}
+
+\subsection{Exercise 3: Điện trở tương đương và điện áp nút}
+\textbf{Dữ kiện:} Mạch dùng nguồn dòng $I_S=18\,\mathrm{mA}$ và mạng điện trở như hình đề bài; yêu cầu tìm $R_{AF}$ và các điện áp nút A--E.
+
+\textbf{Lời giải:} Từ điện áp tại cực A và dòng nguồn:
+\[
+R_{AF}=\frac{V_A}{I_S}=\frac{90}{18\times10^{-3}}=5\,\mathrm{k}\Omega.
+\]
+Các điện áp nút theo kết quả phân tích mạng điện trở: $V_A=90\,\mathrm{V}$, $V_B=54\,\mathrm{V}$, $V_C=49.5\,\mathrm{V}$, $V_D=42\,\mathrm{V}$ và $V_E=40.5\,\mathrm{V}$, lấy F làm mốc 0 V.
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex03]
+Operating point cho $V(A)=90\,\mathrm{V}$, $V(B)=54\,\mathrm{V}$, $V(C)=49.5\,\mathrm{V}$, $V(D)=42\,\mathrm{V}$, $V(E)=40.5\,\mathrm{V}$ và dòng nguồn $18\,\mathrm{mA}$. Suy ra $R_{AF}=5\,\mathrm{k}\Omega$.
+\end{simbox}
+\simfig{Lab1/Ex03_sim.png}{Kết quả operating point LTspice -- Exercise 3}
+\begin{center}\small\begin{tabular}{|l|c|c|}\hline\textbf{Đại lượng}&\textbf{Lý thuyết}&\textbf{LTspice}\\\hline
+$R_{AF}$ (k$\Omega$)&5.00&5.00\\\hline $V_A$ (V)&90&90\\\hline $V_B$ (V)&54&54\\\hline $V_C$ (V)&49.5&49.5\\\hline $V_D$ (V)&42&42\\\hline $V_E$ (V)&40.5&40.5\\\hline\end{tabular}\end{center}
+
+\subsection{Exercise 4: Dòng điện và điện áp trong mạng điện trở}
+\textbf{Dữ kiện:} $V_S=12\,\mathrm{V}$, $R_1=9\,\mathrm{k}\Omega$, $R_2=3\,\mathrm{k}\Omega$, $R_3=3\,\mathrm{k}\Omega$, $R_4=6\,\mathrm{k}\Omega$.
+
+\textbf{Lời giải:} Nhìn từ nút a xuống mass, hai nhánh là $R_4=6\,\mathrm{k}\Omega$ và $R_2+R_3=6\,\mathrm{k}\Omega$, nên $R_{a0}=3\,\mathrm{k}\Omega$. Chia áp với $R_1$:
+\[
+V_a=12\frac{3}{9+3}=3\,\mathrm{V}.
+\]
+Nút b là điểm giữa hai điện trở 3 k$\Omega$ nối tiếp:
+\[
+V_b=V_a\frac{R_3}{R_2+R_3}=3\times\frac{3}{6}=1.5\,\mathrm{V}.
+\]
+Vì vậy $I_1=(12-3)/9\mathrm{k}=1\,\mathrm{mA}$, $I_2=(3-1.5)/3\mathrm{k}=0.5\,\mathrm{mA}$ và $I_3=1.5/3\mathrm{k}=0.5\,\mathrm{mA}$.
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex04]
+Operating point xác nhận $V(a)=3\,\mathrm{V}$, $V(b)=1.5\,\mathrm{V}$, $|I(R1)|=1\,\mathrm{mA}$, $|I(R2)|=0.5\,\mathrm{mA}$ và $I(R3)=0.5\,\mathrm{mA}$.
+\end{simbox}
+\simfig{Lab1/Ex04_sim.png}{Kết quả operating point LTspice -- Exercise 4}
+
+\subsection{Exercise 5: Chọn điện trở theo dãy giá trị tiêu chuẩn}
+\textbf{Dữ kiện:} Nguồn 24 V, điện trở tải 3.9 k$\Omega$; yêu cầu điện áp trên tải là 5 V.
+
+\textbf{Lời giải:} Dòng cần có trong mạch là $I=5/3.9\mathrm{k}=1.28205\,\mathrm{mA}$. Do đó:
+\[
+R_{\mathrm{yc}}=\frac{24-5}{I}=14.82\,\mathrm{k}\Omega.
+\]
+Chọn giá trị E12 gần nhất là $15\,\mathrm{k}\Omega$. Khi dùng điện trở này:
+\[
+I=\frac{24}{15\mathrm{k}+3.9\mathrm{k}}=1.26984\,\mathrm{mA},\quad V_1=IR_L=4.95238\,\mathrm{V}.
+\]
+Sai số tương đối so với 5 V là $\epsilon=(4.95238-5)/5\times100=-0.9524\%$. Công suất trên điện trở 15 k$\Omega$ là $I^2R=24.19\,\mathrm{mW}$; điện trở 1/8 W (125 mW) là đủ.
+\begin{simbox}[Kiểm tra LTspice -- Ex05]
+Bộ ảnh tham khảo có đồ thị quét tham số R cho thấy điện áp tải biến thiên theo giá trị điện trở nối tiếp. Các điểm số chính xác dùng trong lời giải này được tính trực tiếp từ định luật Ohm cho $R=14.82\,\mathrm{k}\Omega$ và giá trị E12 $15\,\mathrm{k}\Omega$; ảnh mô phỏng được dùng để xác nhận xu hướng quét, không dùng để suy diễn thêm số đo ngoài ảnh.
+\end{simbox}
+\simfig{Lab1/Ex05_sim.png}{Đồ thị khảo sát điện áp tải theo giá trị điện trở -- Exercise 5}
+
+\subsection{Exercise 6: Biến đổi sao -- tam giác (Y--$\Delta$)}
+\textbf{Dữ kiện:} $V_S=100\,\mathrm{V}$, mạng Y có ba nhánh $24\,\Omega$, $30\,\Omega$, $20\,\Omega$; các điện trở ngoài là $10\,\Omega$, $50\,\Omega$ và $R_1=13\,\Omega$ nối tiếp nguồn.
+
+\textbf{Lời giải:} Tổng tích đôi của mạng Y là $24\cdot30+30\cdot20+20\cdot24=1800$. Các nhánh tam giác tương đương:
+\[
+R_{AB}=\frac{1800}{30}=60\,\Omega,\quad R_{B0}=\frac{1800}{24}=75\,\Omega,\quad R_{0A}=\frac{1800}{20}=90\,\Omega.
+\]
+Nhánh $60\,\Omega$ song song điện trở ngoài $10\,\Omega$ cho $8.5714\,\Omega$; nhánh $75\,\Omega$ song song $50\,\Omega$ cho $30\,\Omega$. Nhìn từ nút A xuống mass:
+\[
+R_{A0}=90\parallel(8.5714+30)=27\,\Omega.
+\]
+Cộng $R_1=13\,\Omega$: $R_{ab}=40\,\Omega$ và $i=100/40=2.5\,\mathrm{A}$.
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex06]
+Các điện áp nút mô phỏng: $V(n1)=67.5\,\mathrm{V}$, $V(m1)=43.5\,\mathrm{V}$, $V(m2)=52.5\,\mathrm{V}$. Dòng nguồn có độ lớn $2.5\,\mathrm{A}$, phù hợp với $R_{ab}=40\,\Omega$.
+\end{simbox}
+\simfig{Lab1/Ex06_sim.png}{Kết quả operating point LTspice -- Exercise 6}
+
+\subsection{Exercise 7: Biến đổi mạch và tìm dòng tổng}
+\textbf{Dữ kiện:} Nguồn 12 V; hai nhánh trên $R_1=12\,\mathrm{k}\Omega$, $R_2=18\,\mathrm{k}\Omega$; cầu nối $R_3=6\,\mathrm{k}\Omega$; nhánh dưới $R_4=4\,\mathrm{k}\Omega$, $R_5=9\,\mathrm{k}\Omega$.
+
+\textbf{Lời giải:} Viết KCL tại hai nút giữa $m_1,m_2$:
+\[
+\frac{V_{m1}-12}{12k}+\frac{V_{m1}}{4k}+\frac{V_{m1}-V_{m2}}{6k}=0,
+\]
+\[
+\frac{V_{m2}-12}{18k}+\frac{V_{m2}}{9k}+\frac{V_{m2}-V_{m1}}{6k}=0.
+\]
+Giải được $V_{m1}=3.2\,\mathrm{V}$, $V_{m2}=3.6\,\mathrm{V}$. Dòng nguồn:
+\[
+I_S=\frac{12-3.2}{12k}+\frac{12-3.6}{18k}=1.2\,\mathrm{mA},\quad R_{eq}=\frac{12}{1.2m}=10\,\mathrm{k}\Omega.
+\]
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex07]
+Operating point cho $V(m1)=3.2\,\mathrm{V}$, $V(m2)=3.6\,\mathrm{V}$ và dòng nguồn $1.2\,\mathrm{mA}$ theo độ lớn. Kết quả xác nhận $R_{eq}=10\,\mathrm{k}\Omega$.
+\end{simbox}
+\simfig{Lab1/Ex07_sim.png}{Kết quả operating point LTspice -- Exercise 7}
+
+\subsection{Exercise 8: Phần tử tích cực và thụ động (1)}
+\textbf{Dữ kiện:} Nguồn $V_1=30\,\mathrm{V}$; nguồn dòng phụ thuộc $p_5=0.4I$; xác định các phần tử tương đương $p_2,p_3,p_4$ và công suất theo quy ước dấu thụ động.
+
+\textbf{Lời giải:} Từ nghiệm mạch tương đương, điện áp các nút là 30 V, 20 V và 12 V. Dòng qua $R_1=1\,\Omega$ là 10 A, do đó $p_2$ được thay bởi điện trở 1 $\Omega$ và hấp thụ $P_{p2}=10^2\cdot1=100\,\mathrm{W}$. Dòng qua $R_3=1.428571\,\Omega$ là 14 A, nên $P_{p3}=20\cdot14=280\,\mathrm{W}$. Phần tử $p_4$ được thay bằng nguồn áp 8 V; dòng thực tế cấp ra 4 A nên nguồn này phát 32 W. Nguồn điều khiển có dòng 4 A hướng lên qua hiệu điện thế 12 V, phát 48 W. Nguồn 30 V phát 300 W.
+\[
+\sum P=100+280-32-48-300=0\,\mathrm{W}.
+\]
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex08]
+Các giá trị operating point: $V(n001)=30\,\mathrm{V}$, $V(n002)=20\,\mathrm{V}$, $V(n003)=12\,\mathrm{V}$; $I(R1)=-10\,\mathrm{A}$ (theo chiều chân netlist), $I(R3)=14\,\mathrm{A}$, $I(F1)=4\,\mathrm{A}$, $I(V2)=-4\,\mathrm{A}$. Cân bằng công suất bằng 0 trong sai số làm tròn.
+\end{simbox}
+\simfig{Lab1/Ex08_sim.png}{Kết quả operating point LTspice -- Exercise 8}
+\begin{center}\small\begin{tabular}{|l|r|l|}\hline\textbf{Phần tử}&\textbf{Công suất theo PSC}&\textbf{Kết luận}\\\hline
+$p_1$ (30 V)&-300 W&Phát\\\hline$p_2$ (1 $\Omega$)&+100 W&Hấp thụ\\\hline$p_3$ (1.428571 $\Omega$)&+280 W&Hấp thụ\\\hline$p_4$ (8 V)&-32 W&Phát\\\hline$p_5$ (nguồn phụ thuộc)&-48 W&Phát\\\hline\end{tabular}\end{center}
+
+\subsection{Exercise 9: Phần tử tích cực và thụ động (2)}
+\textbf{Dữ kiện:} Nguồn 10 V, điện trở 12 $\Omega$, nguồn dòng điều khiển áp $H_1=3i_x$, các phần tử chưa biết $p_1,p_2$.
+
+\textbf{Lời giải:} Từ mạch tương đương đã xác định, $V_B=4\,\mathrm{V}$ và $V_C=-12\,\mathrm{V}$. Do đó $i_x=4\,\mathrm{A}$ theo chiều nhánh điều khiển trong đề, và $v=-12\,\mathrm{V}$. Điện trở R1 có hiệu điện thế 6 V và dòng 0.5 A, nên hấp thụ 3 W. Phần tử $p_1$ là nguồn áp 4 V cấp 4 A, phát 16 W. Phần tử $p_2$ là điện trở $R_2=(4-(-12))/4.5=3.55556\,\Omega$ và hấp thụ $4.5^2R_2=72\,\mathrm{W}$. Nguồn 10 V phát 5 W; nguồn phụ thuộc phát 54 W. Tổng công suất phát và hấp thụ đều bằng 75 W.
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex09]
+Ảnh operating point thể hiện $V(A)=10\,\mathrm{V}$, $V(B)=4\,\mathrm{V}$, $V(C)=-12\,\mathrm{V}$; $I(R1)$ có độ lớn 0.5 A, $I(R2)$ có độ lớn 4.5 A và $I(V2)=-4\,\mathrm{A}$. Các dấu âm tuân theo quy ước chiều chân của nguồn.
+\end{simbox}
+\simfig{Lab1/Ex09_sim.png}{Kết quả operating point LTspice -- Exercise 9}
+
+\subsection{Exercise 10: Mạng điện trở -- tìm điện áp}
+\textbf{Dữ kiện:} Nguồn 100 V; $R_1=16\,\Omega$, $R_2=35\,\Omega$, $R_3=12\,\Omega$, $R_4=20\,\Omega$, $R_5=10\,\Omega$, $R_6=15\,\Omega$, $R_7=30\,\Omega$. Cần tìm điện áp trên $R_2$.
+
+\textbf{Lời giải:} Chọn nút E làm mass, $V_A=100\,\mathrm{V}$. Viết KCL tại B, C, D:
+\[
+\frac{V_B-100}{16}+\frac{V_B}{35}+\frac{V_B-V_C}{15}+\frac{V_B-V_D}{30}=0,
+\]
+\[
+\frac{V_C-V_B}{15}+\frac{V_C}{12}+\frac{V_C-V_D}{10}=0,
+\]
+\[
+\frac{V_D-V_B}{30}+\frac{V_D-V_C}{10}+\frac{V_D}{20}=0.
+\]
+Giải hệ được $V_B\approx42.1792\,\mathrm{V}$, $V_C\approx18.3103\,\mathrm{V}$, $V_D\approx17.6564\,\mathrm{V}$. Vì $R_2$ nối từ B xuống E (mass), điện áp trên $R_2$ là:
+\[
+\boxed{V_{R2}=V_B\approx42.1792\,\mathrm{V}.}
+\]
+\begin{simbox}[Kết quả mô phỏng LTspice -- Ex10]
+Ảnh operating point cho $V(B)=42.17902\,\mathrm{V}$, $V(C)=18.3103\,\mathrm{V}$ và $V(D)=17.6564\,\mathrm{V}$. Sai khác ở chữ số cuối do độ chính xác hiển thị.
+\end{simbox}
+\simfig{Lab1/Ex10_sim.png}{Kết quả operating point LTspice -- Exercise 10}
+
+\newpage
+\section{Bài tập nâng cao}
+\subsection{Advanced Exercise 1: Định lý truyền công suất cực đại}
+\textbf{Dữ kiện:} Nguồn 12 V, điện trở nối tiếp 100 $\Omega$, điện trở tải cố định 220 $\Omega$ song song với tải biến thiên $R_L$.
+
+\textbf{Lời giải:} Điện áp Thevenin tại đầu tải khi hở mạch:
+\[
+V_{th}=12\frac{220}{100+220}=8.25\,\mathrm{V}.
+\]
+Khi triệt tiêu nguồn áp, $R_{th}=100\parallel220=68.75\,\Omega$. Công suất tải:
+\[
+P_L=\frac{V_{th}^2R_L}{(R_{th}+R_L)^2}.
+\]
+Theo định lý truyền công suất cực đại, $R_L=R_{th}=68.75\,\Omega$ và:
+\[
+P_{L,max}=\frac{V_{th}^2}{4R_{th}}=\frac{8.25^2}{4\times68.75}=0.2475\,\mathrm{W}.
+\]
+\begin{simbox}[Kết quả mô phỏng LTspice -- Adv01]
+Quét tải cho thấy công suất tăng đến vùng đỉnh xấp xỉ $R_L=70\,\Omega$, sau đó giảm khi tải tăng tiếp. Các giá trị đo/tính theo từng bước RL được tổng hợp trong bảng dưới đây.
+\end{simbox}
+\begin{center}\small\begin{tabular}{|r|r|r|r|}\hline\textbf{$R_L$ ($\Omega$)}&\textbf{$V_L$ (V)}&\textbf{$I_L$ (mA)}&\textbf{$P_L$ (mW)}\\\hline
+20&1.8592&92.9577&172.82\\\hline40&3.0345&75.8621&230.20\\\hline60&3.8447&64.0777&246.36\\\hline80&4.4370&55.4622&246.08\\\hline100&4.8889&48.8889&239.01\\\hline150&5.6571&37.7143&213.36\\\hline200&6.1395&30.6977&188.47\\\hline\end{tabular}\end{center}
+\simfig{Lab1/Adv01_sim.png}{Đồ thị công suất tải theo $R_L$ -- Advanced Exercise 1}
+\begin{notebox}Đỉnh mô phỏng xuất hiện giữa các bước lấy mẫu 60 $\Omega$ và 80 $\Omega$, gần giá trị lý tưởng $R_{th}=68.75\,\Omega$. Bảng có bước RL rời rạc nên giá trị lớn nhất trong các hàng không nhất thiết đạt đúng 247.5 mW.\end{notebox}
+
+\subsection{Advanced Exercise 2: Nguyên lý chồng chất với .step}
+\textbf{Dữ kiện:} $V_1=12\,\mathrm{V}$ qua $R_1=1\,\mathrm{k}\Omega$, $V_2=6\,\mathrm{V}$ qua $R_2=2.2\,\mathrm{k}\Omega$, $R_3=3.3\,\mathrm{k}\Omega$ nối từ nút x xuống mass.
+
+\textbf{Lời giải:} Khi chỉ có $V_1$ hoạt động, thay nguồn $V_2$ bằng ngắn mạch:
+\[
+R_2\parallel R_3=1.32\,\mathrm{k}\Omega,\quad V_{x1}=12\frac{1.32}{1+1.32}=6.827586\,\mathrm{V}.
+\]
+Khi chỉ có $V_2$ hoạt động, thay $V_1$ bằng ngắn mạch:
+\[
+R_1\parallel R_3=0.767442\,\mathrm{k}\Omega,\quad V_{x2}=6\frac{0.767442}{2.2+0.767442}=1.551724\,\mathrm{V}.
+\]
+Khi cả hai nguồn hoạt động:
+\[
+V_x=V_{x1}+V_{x2}=8.379310\,\mathrm{V}.
+\]
+\begin{simbox}[Kiểm tra mô phỏng LTspice -- Adv02]
+Đồ thị trong bộ lời giải tham khảo thể hiện hai thành phần điện áp riêng và tổng của chúng. Bộ ảnh hiện có không kèm bảng đo .meas số; vì vậy các giá trị số bên trên là kết quả giải tích, không gán nhãn là số đo LTspice.
+\end{simbox}
+\simfig{Lab1/Adv02_sim.png}{Đồ thị kiểm chứng nguyên lý chồng chất -- Advanced Exercise 2}
+\begin{center}\small\begin{tabular}{|l|r|r|}\hline\textbf{Trường hợp}&\textbf{Lý thuyết (V)}&\textbf{Sai lệch cộng chồng}\\\hline Chỉ $V_1$&6.827586&--\\\hline Chỉ $V_2$&1.551724&--\\\hline Cả hai nguồn&8.379310&0\%\\\hline Tổng hai trường hợp riêng&8.379310&0\%\\\hline\end{tabular}\end{center}
+
+\section{Tổng kết}
+Mười bài chính kiểm tra các phương pháp phân tích DC gồm KVL, nối tiếp--song song, phân tích nút, biến đổi Y--$\Delta$, chọn linh kiện tiêu chuẩn và cân bằng công suất. Hai bài nâng cao áp dụng định lý truyền công suất cực đại và nguyên lý chồng chất, đồng thời sử dụng quét tham số để kiểm tra kết quả. Với mọi ảnh operating point, luôn cần kiểm tra chiều tham chiếu dòng điện trước khi kết luận phần tử đang hấp thụ hay phát công suất.
+\end{document}
