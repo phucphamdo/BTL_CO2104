@@ -1,6 +1,6 @@
 % !TEX program = xelatex
 %% =====================================================================
-%%  BÁO CÁO BÀI TẬP LỚN - DỰ ÁN 3 (CO2013)
+%%  BÁO CÁO BÀI TẬP LỚN - DỰ ÁN 3 (CO2103)
 %%  Xây dựng tài liệu thực hành mới với LTspice
 %%  Mẫu báo cáo theo "Phần B" của đề (TS. Lê Trọng Nhân), dựng bằng LaTeX
 %%  theo bố cục của các file logbook.
@@ -65,7 +65,7 @@
 %% ---------- Trang, chân trang (giống logbook: đường kẻ + chữ nghiêng) ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\small\itshape\color{guidegray} CO2013 -- Dự án 3: Tài liệu thực hành LTspice}
+\fancyhead[R]{\small\itshape\color{guidegray} CO2103 -- Dự án 3: Tài liệu thực hành LTspice}
 \fancyfoot[L]{\small\itshape\color{guidegray} HCMUT -- Khoa Khoa học và Kỹ thuật Máy tính}
 \fancyfoot[R]{\small\itshape\color{guidegray} Trang \thepage}
 \renewcommand{\headrulewidth}{0pt}
@@ -177,7 +177,7 @@
 TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
 KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
 \vspace{1.6cm}
-{\sffamily\bfseries\Large\color{navy} MẠCH ĐIỆN -- ĐIỆN TỬ (CO2013)\par}
+{\sffamily\bfseries\Large\color{navy} MẠCH ĐIỆN -- ĐIỆN TỬ (CO2103)\par}
 {\itshape\color{navy} Electric and Electronic Circuits\par}
 \vspace{1.8cm}
 {\sffamily\bfseries\LARGE\color{accent} BÁO CÁO BÀI TẬP LỚN -- DỰ ÁN 3\par}
@@ -335,7 +335,7 @@ Công cụ AI đã sử dụng & \CongCuAI\\ \hline
 \section{Giới thiệu}
 
 \subsection{Bối cảnh và mục tiêu dự án}
-Học phần \textit{Mạch điện -- Điện tử} (CO2013) là môn học kỹ thuật cơ sở cốt lõi trong chương trình đào tạo kỹ sư ngành Khoa học Máy tính và Kỹ thuật Máy tính tại Trường Đại học Bách Khoa -- ĐHQG-HCM. Học phần trang bị cho sinh viên kiến thức chuyên sâu về mô hình toán học, nguyên lý vật lý bán dẫn và kỹ năng phân tích thiết kế các mạch điện tử tương tự cơ bản (Diode, BJT, FET/MOSFET, Op-Amp, nguồn ổn áp và chuyển mạch công suất).
+Học phần \textit{Mạch điện -- Điện tử} (CO2103) là môn học kỹ thuật cơ sở cốt lõi trong chương trình đào tạo kỹ sư ngành Khoa học Máy tính và Kỹ thuật Máy tính tại Trường Đại học Bách Khoa -- ĐHQG-HCM. Học phần trang bị cho sinh viên kiến thức chuyên sâu về mô hình toán học, nguyên lý vật lý bán dẫn và kỹ năng phân tích thiết kế các mạch điện tử tương tự cơ bản (Diode, BJT, FET/MOSFET, Op-Amp, nguồn ổn áp và chuyển mạch công suất).
 
 Trong nhiều năm qua, các bài thực hành mô phỏng được thực hiện trên phần mềm thương mại \textit{PSpice for TI} (Texas Instruments / Cadence). Mặc dù có ưu thế về hệ thống mô hình IC chính hãng của TI, phần mềm này bộc lộ nhiều rào cản kỹ thuật nghiêm trọng đối với sinh viên:
 \begin{itemize}[itemsep=2pt]
@@ -558,8 +558,8 @@ Dbreak, mô hình TI & D với \texttt{.model} mặc định hoặc mô hình tr
 \begin{tabular}{|c|c|c|c|c|p{4.2cm}|}
 \hline
 \hc{Lab} & \hc{Giữ nguyên} & \hc{Điều chỉnh} & \hc{Thay thế} & \hc{Nâng cao} & \hc{Phụ trách}\\ \hline
-Lab 1 & -- & -- & -- & -- & \TVb\\ \hline
-Lab 2 & -- & -- & -- & -- & \TVb\\ \hline
+Lab 1 & 7 & 3 & 0 & 2 & \TVb\\ \hline
+Lab 2 & 9 & 0 & 1 & 2 & \TVb\\ \hline
 Lab 3 & -- & -- & -- & -- & \TVc\\ \hline
 Lab 4 & -- & -- & -- & -- & \TVc\\ \hline
 Lab 5 & 2 & 6 & 2 & 2 & \TVa\\ \hline
@@ -582,19 +582,76 @@ Lab 6 & 3 & 5 & 2 & 2 & \TVa\\ \hline
 Mỗi lab có \textbf{đúng 10 bài chính}: chương gốc nhiều hơn thì chọn lọc hoặc gộp, ít hơn thì bổ sung.}
 
 %% ---- Lab 1 ----
-\subsection{Lab 1}
+\subsection[Lab 1: DC Circuit Analysis -- First Project on LTspice]{Lab 1}
 \cachlam[Gợi ý từ đề cho Lab 1]{\textbf{Chương gốc:} Ch.~1 -- First Project on PSpice. \textbf{Nội dung:} cài đặt, tạo project, Bias Point; 10 bài: định luật Kirchhoff, nguồn phụ thuộc (VCVS), điện trở tương đương, biến đổi sao -- tam giác, chọn điện trở chuẩn. \textbf{Lưu ý khi chuyển:} phân tích \texttt{.op}, nguồn E, hiển thị điểm làm việc trên schematic, \texttt{.meas}. \textbf{Gợi ý nâng cao:} dùng \texttt{.step} khảo sát công suất tải theo điện trở tải và kiểm chứng định lý truyền công suất cực đại; dùng \texttt{.meas} tự động tính sai số so với lý thuyết.}
-\labbang{1}
-\hd{Bài tập nâng cao: tên, mục tiêu, mô tả ngắn.}
-\advbang{1}
+\begin{table}[H]\centering\scriptsize
+\caption{Danh sách 10 bài tập chính Lab 1}\label{tab:lab1-filled}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{2.35cm}|p{3.05cm}|p{1.45cm}|p{3.05cm}|p{2.35cm}|}
+\hline
+\hc{\#} & \hc{Bài gốc} & \hc{Bài mới (LTspice)} & \hc{Trạng thái} & \hc{Lệnh mô phỏng} & \hc{Sai lệch LT -- MP}\\ \hline
+1 & Ch.~1: KVL, nguồn phụ thuộc & KVL với VCVS (Ex01.asc) & Giữ nguyên & \texttt{.op}; nguồn \texttt{E} & $\approx0\%$ (mạch lý tưởng) \\ \hline
+2 & Ch.~1: Điện trở nối tiếp/song song & Điện trở tương đương A--F (Ex02.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+3 & Ch.~1: Điện trở tương đương, điện áp nút & $R_{AF}$ và $V_A$--$V_E$ (Ex03.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+4 & Ch.~1: Mạng điện trở & Dòng $I_1,I_2,I_3$ và áp $V_a,V_b$ (Ex04.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+5 & Ch.~1: Chọn điện trở chuẩn & Chọn $R$ chuẩn 10\% (Ex05.asc) & Điều chỉnh & \texttt{.op}; \texttt{.param}; \texttt{.step param R list} & $V_1\approx4.952$ V; sai lệch $\approx-0.95\%$ \\ \hline
+6 & Ch.~1: Biến đổi sao--tam giác & Tìm $R_{ab}$ và dòng $i$ (Ex06.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+7 & Ch.~1: Biến đổi mạng điện trở & $R_{eq}$ và dòng tổng $I_S$ (Ex07.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+8 & Ch.~1: Phần tử tích cực/thụ động (1) & Xác định $p_2,p_3,p_4$ (Ex08.asc) & Điều chỉnh & \texttt{.op}; nguồn dòng phụ thuộc \texttt{F} & $\approx0\%$ (đối chiếu điểm làm việc) \\ \hline
+9 & Ch.~1: Phần tử tích cực/thụ động (2) & Xác định $p_1,p_2$ (Ex09.asc) & Điều chỉnh & \texttt{.op}; nguồn áp phụ thuộc \texttt{H} & $\approx0\%$ (đối chiếu điểm làm việc) \\ \hline
+10 & Ch.~1: Mạng điện trở, tìm điện áp & Tìm áp $V$ trên $R_2$ (Ex10.asc) & Giữ nguyên & \texttt{.op} & $\approx0\%$ \\ \hline
+\end{tabular}
+\end{table}
+{\footnotesize\noindent\textit{Ghi chú:} Ex01--Ex04 và Ex06--Ex10 là các mạch lý tưởng; ảnh Operating Point phù hợp với nghiệm mạch. Với Ex05, $V_1=5\,\text{V}$ trên $R_2=3.9\,\text{k}\Omega$ và nguồn $24\,\text{V}$ nên $R_{ly\ tuong}=24(3.9/5)-3.9=14.82\,\text{k}\Omega$. Chọn $R=15\,\text{k}\Omega$ cho $V_1=24\times3.9/(15+3.9)\approx4.952\,\text{V}$ (sai lệch $-0.95\%$). Tài liệu Lab 1 còn để trống phép tính tay (lệnh \texttt{\textbackslash theory\{0\}}); cần bổ sung trước khi bàn giao.\par}
+
+\begin{table}[H]\centering\scriptsize
+\caption{Bài tập nâng cao Lab 1}\label{tab:adv1-filled}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{1.5cm}|p{3.4cm}|p{4.1cm}|p{5.6cm}|}
+\hline
+\hc{Mã file} & \hc{Tên bài} & \hc{Mục tiêu} & \hc{Mô tả ngắn}\\ \hline
+Adv01 & Maximum power transfer & Kiểm chứng định lý truyền công suất cực đại; tìm $R_L=R_{th}$ làm $P_L$ cực đại. & Quét $R_L$ từ $10$ đến $200\,\Omega$ bằng \texttt{.step param RL}; dùng \texttt{.dc} và \texttt{.meas} để lấy công suất tải ở từng bước.\\ \hline
+Adv02 & Superposition with \texttt{.step} & Kiểm chứng điện áp khi từng nguồn hoạt động riêng bằng tổng các thành phần do từng nguồn tạo ra. & Dùng \texttt{.step param k1 list 0 1} để bật/tắt $V_1$, quét $V_2$ bằng \texttt{.dc V2 0 6 6}, sau đó đo $V_x$ bằng \texttt{.meas}.\\ \hline
+\end{tabular}
+\end{table}
+
 \hinhanh{lab1-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 1 (LTspice)}{fig:lab1}
 
 %% ---- Lab 2 ----
-\subsection{Lab 2}
+\subsection[Lab 2: Diode Circuits Analysis]{Lab 2}
 \cachlam[Gợi ý từ đề cho Lab 2]{\textbf{Chương gốc:} Ch.~2 -- Diode Circuits Analysis. \textbf{Nội dung:} đặc tuyến V-I (DC Sweep), mô hình diode, diode nối tiếp, mạch kẹp, mạch chuyển nguồn, chỉnh lưu bán kỳ/toàn kỳ, ổn áp Zener, nguồn AC/DC, nguồn AC/DC với LM2596. \textbf{Lưu ý:} mô hình \texttt{Dbreak} và \texttt{LM2596\_5P0\_TRANS} (mô hình của TI) có thể không dùng được -- cần mô hình thay thế hoặc bài tương đương (liên quan câu [4], [5]). \textbf{Gợi ý nâng cao:} ảnh hưởng nhiệt độ (\texttt{.temp}, \texttt{.step temp}) lên điện áp thuận của diode; độ gợn của chỉnh lưu theo giá trị tụ lọc; nguồn buck dùng IC của ADI.}
-\labbang{2}
-\hd{Bài tập nâng cao: tên, mục tiêu, mô tả ngắn.}
-\advbang{2}
+\begin{table}[H]\centering\scriptsize
+\caption{Danh sách 10 bài tập chính Lab 2}\label{tab:lab2-filled}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{2.25cm}|p{3.0cm}|p{1.45cm}|p{3.15cm}|p{2.55cm}|}
+\hline
+\hc{\#} & \hc{Bài gốc} & \hc{\shortstack{Bài mới\\(LTspice)}} & \hc{Trạng thái} & \hc{Lệnh mô phỏng} & \hc{Sai lệch LT -- MP}\\ \hline
+1 & Ch.~2, Sec.~3.1: Diode model & Mô hình diode đầy đủ (Ex01.asc) & Giữ nguyên & \texttt{.op}; \texttt{.dc}; \texttt{.step R} & Tối đa $\approx51.2\%$ ($V_D$, $R=220\,\Omega$) \\ \hline
+2 & Ch.~2, Sec.~3.2: Diode nối tiếp & Ba diode nối tiếp (Ex02.asc) & Giữ nguyên & \texttt{.op} & $\approx2.48\%$ (mỗi diode) \\ \hline
+3 & Ch.~2, Sec.~3.3: Phân tích mạch diode & Mạng điện trở có diode (Ex03.asc) & Giữ nguyên & \texttt{.op}; \texttt{.step Vs list 8 10 12} & Tối đa $\approx19.6\%$ ($I_D$, đọc gần đúng) \\ \hline
+4 & Ch.~2, Sec.~3.4: Clamper & Mạch clamper hai mức nguồn (Ex04.asc) & Giữ nguyên & \texttt{.op}; \texttt{.step Vs list 12 20} & Tối đa $\approx12.8\%$ ($V_{R2}$) \\ \hline
+5 & Ch.~2, Sec.~3.5: Power switching & Mạch chuyển nguồn dự phòng 5/9 V (Ex05.asc) & Giữ nguyên & \texttt{.op}; \texttt{.step k2,k3} & $\approx1.1\%$ (điện áp tải, gần đúng) \\ \hline
+6 & Ch.~2, Sec.~3.6: Half-wave rectifier & Chỉnh lưu bán kỳ (Ex06.asc) & Giữ nguyên & \texttt{.tran 0 100m 0 0.1m} & Đỉnh tải $\approx0.24\%$; chu kỳ $0\%$ \\ \hline
+7 & Ch.~2, Sec.~3.7: Full-wave bridge & Chỉnh lưu cầu toàn kỳ, biến áp 10:1 (Ex07.asc) & Giữ nguyên & \texttt{.tran 0 200m 0 0.1m} & Đỉnh tải $\approx0.32\%$; chu kỳ $0\%$ \\ \hline
+8 & Ch.~2, Sec.~3.8: Zener regulator & Ổn áp Zener 5 V (Ex08.asc) & Giữ nguyên & \texttt{.op}; \texttt{.step Vcc list 8 12} & Tối đa $\approx1.88\%$ \\ \hline
+9 & Ch.~2, Sec.~3.9: AC/DC supply & Nguồn AC/DC 5 bước (Ex09.asc) & Giữ nguyên & \texttt{.tran 0 100m 0 0.1m} & Định tính; ảnh hiện có ghi cấu hình bước 5, chưa có log đủ 5 bước \\ \hline
+10 & Ch.~2, Sec.~3.10: LM2596 & Buck rời rạc thay LM2596 (Ex10.asc) & Thay thế & \texttt{.tran 0 15m 0 0.2u} & $V_{out}$ và $I_{load}$ lệch khoảng $3.3\%$; ripple đọc gần đúng \\ \hline
+\end{tabular}
+\end{table}
+{\footnotesize\noindent\textit{Ghi chú:} Sai lệch của Ex01--Ex08 được tổng hợp từ bảng đối chiếu trong \texttt{Lab2\_Solutions.tex}; một số giá trị được đọc gần đúng từ ảnh đồ thị, không phải toàn bộ đều lấy từ cursor hoặc SPICE Error Log. Ex09 chưa có ảnh/log cho đủ cả năm cấu hình trung gian; Ex10 có giá trị ripple gần đúng. Không xem các giá trị gần đúng này là số đo chính xác cuối cùng.\par}
+
+\begin{table}[H]\centering\scriptsize
+\caption{Bài tập nâng cao Lab 2}\label{tab:adv2-filled}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{1.5cm}|p{3.4cm}|p{4.1cm}|p{5.6cm}|}
+\hline
+\hc{Mã file} & \hc{Tên bài} & \hc{Mục tiêu} & \hc{Mô tả ngắn}\\ \hline
+Adv01 & Forward voltage versus temperature & Khảo sát ảnh hưởng nhiệt độ đến điện áp thuận $V_D$ của diode silicon. & Dùng \texttt{.step temp list -25 25 75 125}, sweep nguồn đến $5$ V và đo $V_D$ bằng \texttt{.meas DC Vd FIND V(a) AT=5}. Đồ thị hiện có cho thấy $V_D$ giảm khi nhiệt độ tăng.\\ \hline
+Adv02 & Ripple versus filter capacitor & Khảo sát quan hệ giữa điện dung lọc và độ gợn điện áp sau cầu chỉnh lưu. & Dùng \texttt{.step param C list 100u 470u 1000u 2200u}, chạy \texttt{.tran 0 200m 0 0.1m} và đo gợn bằng \texttt{.meas TRAN Vpp PP V(c,d) FROM=100m TO=200m}.\\ \hline
+\end{tabular}
+\end{table}
+\noindent\footnotesize\textit{Ghi chú:} Các mức điện áp/gợn đọc từ ảnh mô phỏng của hai bài nâng cao là giá trị gần đúng; cần dùng \texttt{.meas} và SPICE Error Log để chốt số liệu chính xác.
+
 \hinhanh{lab2-demo.png}{0.85\linewidth}{Minh hoạ một bài tập tiêu biểu của Lab 2 (LTspice)}{fig:lab2}
 
 %% ---- Lab 3 ----
@@ -692,7 +749,7 @@ Adv02 & Trích xuất tương đương Thévenin với lệnh \texttt{.tf} & T�
 %% ----------------------------- 6 -----------------------------
 \section{Bài tập không chuyển đổi được và đề xuất tương đương}
 
-Trong quá trình chuyển đổi các bài thực hành từ \textit{PSpice for TI} sang \textit{LTspice}, phần lớn các bài tập được giữ nguyên nguyên lý hoặc điều chỉnh linh kiện tiêu chuẩn tương đương có sẵn trong thư viện. Đối với các bài tập gặp rào cản kỹ thuật đặc thù (mô hình linh kiện độc quyền bị mã hóa, thiếu ký hiệu linh kiện chuyên dụng hoặc các bài vượt ngoài phạm vi mô phỏng cơ bản), nhóm đã tiến hành khảo sát, thử nghiệm thực tế và đề xuất các bài tập thay thế tương đương tại Bảng~\ref{tab:tuongduong}.
+Trong quá trình chuyển đổi các bài thực hành từ \textit{PSpice for TI} sang \textit{LTspice}, phần lớn các bài tập được giữ nguyên nguyên lý hoặc điều chỉnh linh kiện tiêu chuẩn tương đương có sẵn trong thư viện. Đối với các bài tập gặp rào cản kỹ thuật đặc thù (mô hình linh kiện độc quyền bị mã hóa, thiếu ký hiệu linh kiện chuyên dụng hoặc các bài vượt ngoài phạm vi mô phỏng cơ bản), nhóm đã tiến hành khảo sát và đề xuất các bài tập thay thế tương đương tại Bảng~\ref{tab:tuongduong}. Lab 1 không có bài nào bị thay thế hoàn toàn: Ex05, Ex08 và Ex09 chỉ được điều chỉnh cách biểu diễn/khảo sát trong LTspice, nhưng vẫn giữ mục tiêu học tập của bài gốc.
 {\small
 \renewcommand{\arraystretch}{1.2}
 \setlength{\tabcolsep}{4pt}
@@ -702,6 +759,7 @@ Trong quá trình chuyển đổi các bài thực hành từ \textit{PSpice for
 \hc{Lab / bài} & \hc{Bài gốc (mục tiêu)} & \hc{Lý do không thực hiện được} & \hc{Bài tương đương} & \hc{Lập luận mục tiêu học tập}\\ \hline\endfirsthead
 \hline
 \hc{Lab / bài} & \hc{Bài gốc (mục tiêu)} & \hc{Lý do không thực hiện được} & \hc{Bài tương đương} & \hc{Lập luận mục tiêu học tập}\\ \hline\endhead
+Lab 2 / Ex10 & Ch.~2, Sec.~3.10: nguồn AC/DC dùng IC LM2596 & Mô hình \texttt{LM2596\_5P0\_TRANS} của TI không có mô hình LTspice mặc định tương ứng và không có file mô hình tương thích được bàn giao trong gói hiện tại. & Mạch Buck rời rạc gồm nguồn 12 V, công tắc điều khiển PWM, diode Schottky, cuộn cảm 33 $\mu$H và tụ 220 $\mu$F. & Giữ mục tiêu học tập về chuyển đổi Buck, chu kỳ nhiệm vụ, dòng cuộn cảm, lọc LC và độ gợn đầu ra; sinh viên quan sát trực tiếp quá trình chuyển mạch. \\ \hline
 Lab 5 / Ex06 & Ch.~6: Depletion MOSFET (tự phân cực) & Thư viện LTspice không có sẵn ký hiệu Depletion MOSFET riêng biệt; linh kiện mã hoá của TI không nạp được. & Dùng ký hiệu \texttt{nmos} với \texttt{.model DMOS NMOS(Kp=1.78m Vto=-3 Lambda=0.01)} & Bảo toàn mục tiêu khảo sát chế độ kênh có sẵn ($V_{GS} < 0$), rèn luyện kỹ năng định nghĩa mô hình bằng \texttt{.model}. \\ \hline
 Lab 5 / Ex10 & Ch.~6: Lái động cơ DC có diode dập xung & Bài gốc dùng khối motor TI phức tạp và yêu cầu chuyển sang Altium Designer (ngoài phạm vi). & Mô hình hoá động cơ DC bằng mạch tương đương $R_m + L_m$, lái xung PWM 1\,kHz kèm 1N4148 flyback. & Bảo toàn hiện tượng vật lý: suất điện động tự cảm $e = -L\frac{di}{dt}$ gây quá áp khi ngắt khoá; chứng minh vai trò diode dập xung. \\ \hline
 Lab 6 / Ex09 & Ch.~7: Bài tập ghim điện áp (Clipper) & Chương gốc chỉ có 8 bài chính, thiếu 2 bài để đạt cấu trúc chuẩn 10 bài của đề tài. & Mạch ghim điện áp hai ngưỡng dùng 2 diode 1N4148, nguồn AC $10\text{V}_{pk}$ và nguồn tham chiếu 3\,V. & Bổ sung phân tích miền thời gian (\texttt{.tran}) với diode phi tuyến; củng cố kiến thức ghim áp chuẩn bị cho thi giữa kỳ. \\ \hline
@@ -734,7 +792,7 @@ Nhóm thực hiện đối chiếu chi tiết giữa hai phần mềm mô phỏn
 7. Nhập mô hình ngoài & Quy trình phức tạp qua Model Editor chuyển thành \texttt{.olb}, tạo symbol trong Capture. Bị giới hạn kích thước mạch nếu dùng nhiều linh kiện ngoài TI. & Cực kỳ đơn giản: mở file \texttt{.subckt} rồi chuột phải chọn \texttt{Create Symbol}. Dùng lệnh \texttt{.include}/\texttt{.lib}. Hoàn toàn không hạn chế kích thước mạch. \\ \hline
 \end{longtable}}
 
-\textbf{Đánh giá tác động đối với môn học Mạch điện -- Điện tử (CO2013):}
+\textbf{Đánh giá tác động đối với môn học Mạch điện -- Điện tử (CO2103):}
 \begin{itemize}
   \item \textbf{Ưu điểm khi chuyển đổi sang LTspice:}
   \begin{itemize}
@@ -892,35 +950,49 @@ Syntax error: Unrecognized command .EXTERNAL / Encrypted PSpice block
 \cauhoi{5}{Với bài tập dùng LM2596 (Lab 2), trình bày giải pháp của nhóm: tìm mô hình tương thích, hay thay bằng IC buck có sẵn trong thư viện LTspice, hay mô hình hành vi. So sánh mục tiêu học tập giữa bài gốc và bài thay thế.}
 
 \begin{enumerate}[label=(\alph*)]
-  \item \textbf{Đánh giá 3 hướng tiếp cận và lựa chọn của nhóm:}
+  \item \textbf{Giải pháp nhóm đã hiện thực trong bộ file Lab 2:}
   \begin{itemize}
-    \item \textit{Hướng 1 (Tìm mô hình LM2596 tương thích):} Bị loại bỏ. Như đã chứng minh ở câu [4], mô hình chính hãng TI bị mã hoá 100\%. Các mô hình trôi nổi trên diễn đàn mạng thường bị sai lệch lớn về tham số điện áp gợn và giới hạn dòng, không đảm bảo tính chuẩn mực sư phạm.
-    \item \textit{Hướng 2 (Thay bằng IC Buck có sẵn trong thư viện LTspice):} Rất khả thi. LTspice tích hợp sẵn IC nguồn xung hạ áp kinh điển \textbf{LT1375-5} hoặc \textbf{LT1074} của Linear Technology/Analog Devices, có cấu trúc hạ áp $12\,\text{V} \rightarrow 5\,\text{V}$ hoàn toàn tương đương LM2596.
-    \item \textit{Hướng 3 (Xây dựng mô hình mạch Buck kinh điển bằng phần tử rời rạc):} Cực kỳ xuất sắc về mặt sư phạm. Mạch gồm khoá MOSFET chuyển mạch, cuộn cảm lọc $L$, diode Schottky dập xung (catch diode) và tụ lọc $C$, điều khiển bởi nguồn xung PWM.
+    \item \textit{Mô hình LM2596 của TI:} không chọn làm phương án bàn giao vì mô hình \texttt{LM2596\_5P0\_TRANS} không có sẵn trong thư viện LTspice mặc định và tài liệu dự án đã cảnh báo mô hình PSpice của TI có thể không tương thích. Trong gói mô phỏng hiện tại không có file \texttt{.lib}/\texttt{.subckt} tương thích được sử dụng cho bài này.
+    \item \textit{IC Buck tích hợp sẵn của ADI:} tài liệu đề cho phép cân nhắc IC tương đương, tuy nhiên trong thư mục \texttt{sim/Lab2/} và \texttt{Reference\_Solutions/Lab2/sim/} hiện không có schematic hoặc netlist LT1375-5/LT1074. Vì vậy báo cáo không ghi nhận đây là phương án đã được hiện thực và kiểm thử.
+    \item \textit{Mạch Buck rời rạc:} đây là phương án thực tế được dùng trong \texttt{Lab2/Ex10.asc}. Mạch gồm nguồn $V_{in}=12\,\text{V}$, công tắc S1 điều khiển bằng xung $100\,\text{kHz}$ với duty cycle $D=50\%$, diode Schottky D1, cuộn cảm $L=33\,\mu\text{H}$, tụ $C=220\,\mu\text{F}$ và tải $R_L=10\,\Omega$.
   \end{itemize}
-  $\implies$ \textbf{Quyết định của nhóm:} Kết hợp cả Hướng 2 và Hướng 3. Để sinh viên hiểu rõ từng quá trình nạp/xả năng lượng của cuộn cảm, bài tập chính chuyển sang mô hình Buck rời rạc kinh điển ($V_{in}=12\,\text{V}, V_{out}=5\,\text{V}, f_{sw}=150\,\text{kHz}, L=100\,\mu\text{H}, C=220\,\mu\text{F}$); bài tập mở rộng minh hoạ bằng IC tích hợp \textbf{LT1375-5}.
+  \item \textbf{Tính toán lý thuyết và kết quả mô phỏng:}
+  Với bộ Buck lý tưởng ở chế độ dòng liên tục:
+  \[
+    V_{out}=D V_{in}=0.5\times12=6\,\text{V},\qquad
+    I_{load}=\frac{V_{out}}{R_L}=0.6\,\text{A}.
+  \]
+  Độ gợn dòng cuộn cảm lý tưởng:
+  \[
+    \Delta I_L=\frac{(V_{in}-V_{out})D}{Lf_{sw}}
+    =\frac{(12-6)\times0.5}{33\,\mu\text{H}\times100\,\text{kHz}}
+    \approx0.909\,\text{A}_{pp}.
+  \]
+  Bỏ qua ESR của tụ, độ gợn điện áp ước lượng:
+  \[
+    \Delta V_{out}\approx\frac{\Delta I_L}{8f_{sw}C}\approx5.17\,\text{mV}_{pp}.
+  \]
+  Ảnh mô phỏng của Ex10 cho thấy điện áp đầu ra ổn định gần $5.8\,\text{V}$ và dòng tải gần $0.58\,\text{A}$; dòng cuộn cảm có ripple xấp xỉ $0.9$--$0.94\,\text{A}_{pp}$, còn ripple điện áp đầu ra ở mức vài mV. Các số đọc từ ảnh là gần đúng; cần dùng \texttt{.meas TRAN} và SPICE Error Log để chốt giá trị chính xác.
 
   \item \textbf{So sánh mục tiêu học tập:}
   \begin{table}[H]\centering\small
-  \caption{Đối chiếu mục tiêu học tập giữa bài gốc LM2596 và bài thay thế}
-  \renewcommand{\arraystretch}{1.25}
-  \resizebox{\linewidth}{!}{%
-  \begin{tabular}{|p{5.5cm}|c|c|p{4.5cm}|}
+  \caption{Đối chiếu mục tiêu học tập giữa LM2596 gốc và mạch Buck thay thế}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|p{4.0cm}|p{4.3cm}|p{5.3cm}|}
   \hline
-  \hc{Mục tiêu học tập} & \hc{Bài gốc LM2596} & \hc{Bài thay thế} & \hc{Đánh giá của nhóm}\\ \hline
-  Hiểu nguyên lý chuyển đổi DC-DC Buck & Đạt & Đạt & Bản chất vật lý hạ áp không đổi. \\ \hline
-  Tính toán chu kỳ nhiệm vụ $D = V_{out}/V_{in}$ & Đạt & Đạt & Sinh viên tự tính $D \approx 5/12 \approx 41{,}7\,\%$. \\ \hline
-  Quan sát dạng sóng dòng điện cuộn cảm $I_L$ & Bị che khuất trong IC & \textbf{Đạt vượt trội} & Bài thay thế đo trực tiếp dòng nạp xả qua cuộn cảm $L$. \\ \hline
-  Đo điện áp gợn $\Delta V_{out}$ theo tụ lọc & Đạt & Đạt & Dùng \texttt{.meas} đo gợn đỉnh-đỉnh chính xác. \\ \hline
-  Khả năng chạy offline 100\% & Không đạt (lỗi bản quyền) & \textbf{Đạt tuyệt đối} & Chạy ngay trên bộ cài offline, không phụ thuộc mạng. \\ \hline
-  \end{tabular}%
-  }
+  \hc{Mục tiêu} & \hc{Bài gốc dùng LM2596} & \hc{Bài thay thế trong Ex10} \\ \hline
+  Hiểu nguyên lý hạ áp Buck & Có, thông qua IC tích hợp & Có, thông qua khóa PWM, diode và bộ lọc LC rời rạc. \\ \hline
+  Tính chu kỳ nhiệm vụ & Tham số nội bộ của IC che bớt quá trình điều khiển & Tính trực tiếp $D=50\%$ và đối chiếu $V_{out}\approx D V_{in}$. \\ \hline
+  Quan sát dòng cuộn cảm & Khó quan sát trực tiếp bên trong IC & Đo trực tiếp $I_L$, giá trị trung bình và ripple. \\ \hline
+  Khảo sát lọc và ripple & Quan sát đầu ra của bộ nguồn tích hợp & Theo dõi ảnh hưởng của $L$, $C$, tần số đóng cắt đến ripple. \\ \hline
+  Khả năng chạy độc lập & Phụ thuộc model IC tương thích & Dùng phần tử cơ bản và model diode khai báo trong schematic. \\ \hline
+  \end{tabular}
   \end{table}
 \end{enumerate}
 
 \cauhoi{6}{Liệt kê \textbf{tất cả} bài tập ở trạng thái ``Điều chỉnh'' hoặc ``Thay thế'' trong 6 lab, kèm lý do và cách nhóm bảo đảm mục tiêu học tập tương đương.}
 
-Dưới đây là bảng tổng hợp toàn bộ các bài tập ở trạng thái Điều chỉnh và Thay thế của nhóm (tập trung chi tiết toàn diện vào Lab 5 và Lab 6 theo đúng phạm vi phân công):
+Dưới đây là bảng tổng hợp các bài tập ở trạng thái Điều chỉnh và Thay thế. Các bài Lab 1 và Lab 2 do \TVb phụ trách được bổ sung cùng danh sách các lab còn lại; trạng thái được đối chiếu trực tiếp với khai báo trong từng file nguồn Lab 1--6.
 
 {\small
 \renewcommand{\arraystretch}{1.2}
@@ -932,6 +1004,10 @@ Dưới đây là bảng tổng hợp toàn bộ các bài tập ở trạng th�
 \hline
 \hc{Bài} & \hc{Bài gốc} & \hc{Thay đổi trong LTspice} & \hc{Lý do thay đổi} & \hc{Bảo đảm mục tiêu học tập}\\ \hline
 \endhead
+Lab 1 Ex05 & Ch.~1: Selecting a standard resistor & Thêm \texttt{.param R} và \texttt{.step param R list ...} để quét các giá trị điện trở chuẩn & Bổ sung khảo sát nhiều giá trị E12/E24 có sẵn thay vì chỉ xét một giá trị đơn lẻ. & Giữ mục tiêu chọn điện trở tiêu chuẩn đáp ứng điện áp yêu cầu; kiểm tra sai số điện áp và công suất tiêu tán. \\ \hline
+Lab 1 Ex08 & Ch.~1: Active and passive elements (1) & Biểu diễn các phần tử chưa biết bằng nhãn/khung ở sơ đồ đề bài; dựng lại mạch tương đương bằng R hoặc nguồn áp DC và nguồn dòng phụ thuộc \texttt{F}. & LTspice cần phần tử điện có mô hình xác định để chạy; phần tử chưa biết chỉ là ký hiệu của đề bài. & Giữ nguyên quy ước dấu thụ động, nhận diện phần tử hấp thụ/cấp công suất và kiểm tra cân bằng công suất. \\ \hline
+Lab 1 Ex09 & Ch.~1: Active and passive elements (2) & Dựng mạch tương đương cho $p_1,p_2$ bằng điện trở/nguồn áp; dùng nguồn áp 0 V để cảm biến dòng điều khiển cho nguồn \texttt{H}. & Cần khai báo dòng điều khiển của nguồn CCVS trong LTspice thay vì giữ ký hiệu hộp đen chưa có model. & Giữ mục tiêu xác định $v$, $i_x$, công suất hấp thụ/cấp và xác định phần tử tích cực/thụ động. \\ \hline
+Lab 2 Ex10 & Ch.~2, Sec.~3.10: LM2596 buck & Thay IC LM2596 bằng mạch Buck rời rạc S1--D1--L1--C1, PWM 100 kHz, duty 50\%. & Model TI không có sẵn trong thư viện LTspice và không có model tương thích được bàn giao trong bộ mô phỏng. & Bảo toàn mục tiêu phân tích hạ áp Buck, chu kỳ nhiệm vụ, dòng cuộn cảm, vai trò lọc LC và ripple đầu ra. \\ \hline
 Lab 5 Ex03 & Ch.~6: Transfer char. & Chuẩn hoá quét \texttt{.dc VGS} tại $V_{DS}=8\,\text{V}$ & Bài gốc thiếu câu lệnh đạo hàm tìm $g_m$ rõ ràng. & Dùng \texttt{d(Id(J1))} để sinh viên thấy trực tiếp độ dốc $g_m$ tăng tuyến tính với $V_{GS}$. \\ \hline
 Lab 5 Ex04 & Ch.~6: JFET Self-bias & Chọn $R_D=1{,}2\,\text{k}\Omega, R_S=470\,\Omega$ chuẩn & Giá trị bài gốc lẻ, gây khó khăn khi giải phương trình bậc hai bằng tay. & Giữ nguyên cấu trúc tự phân cực; nghiệm bậc hai chẵn đẹp, dễ đối chiếu với \texttt{.op}. \\ \hline
 Lab 5 Ex05 & Ch.~6: Voltage divider & Chọn $R_1=1\,\text{M}, R_2=270\,\text{k}$ & Chuẩn hoá giá trị điện trở thương mại E24. & Rèn luyện kỹ năng phân tích mạch phân cực phân áp ổn định điểm làm việc. \\ \hline
@@ -984,6 +1060,13 @@ Lab 6 Ex10 & Ch.~7: Series Reg. & Bổ sung mạch ổn áp nối tiếp Zener +
     \item Khi không đặt \texttt{dTmax}, thuật toán nội suy làm mịn đường cong đã làm biến dạng độ gợn dòng điện cuộn cảm (từ $52{,}2\,\text{mA}$ giảm giả tạo xuống $25{,}4\,\text{mA}$) và làm mất đi một nửa độ lớn của xung điện áp cảm ứng nguy hiểm trên chân Drain của MOSFET.
     \item \textbf{Khuyến nghị cho sinh viên:} Đối với các bài tập có xung PWM, chỉnh lưu tần số cao hoặc đóng cắt cảm kháng, bắt buộc phải thiết lập $\texttt{dTmax} \le \frac{1}{100} T_{PWM}$ hoặc $\le \frac{1}{20} t_{rise}$ để đảm bảo độ chính xác vật lý của kết quả mô phỏng.
   \end{itemize}
+  \item \textbf{Liên hệ với các mạch chỉnh lưu và Buck của Lab 2:}
+  \begin{itemize}
+    \item \textit{Chỉnh lưu bán kỳ -- Ex06:} schematic dùng \texttt{.tran 0 100m 0 0.1m}. Với nguồn $50\,\text{Hz}$, chu kỳ là $20\,\text{ms}$; bước tối đa $0.1\,\text{ms}$ tạo khoảng 200 khoảng tính trong một chu kỳ, đủ mịn để thể hiện vùng dẫn diode và đỉnh điện áp tải.
+    \item \textit{Chỉnh lưu cầu toàn kỳ -- Ex07:} schematic dùng \texttt{.tran 0 200m 0 0.1m}. Mười chu kỳ nguồn được mô phỏng trong $200\,\text{ms}$; ripple chỉnh lưu có chu kỳ $10\,\text{ms}$ nên bước $0.1\,\text{ms}$ tương ứng khoảng 100 khoảng tính trong mỗi chu kỳ ripple.
+    \item \textit{Bộ Buck -- Ex10:} schematic dùng \texttt{.tran 0 15m 0 0.2u}. Tần số đóng cắt $100\,\text{kHz}$ tương ứng chu kỳ $10\,\mu\text{s}$; bước $0.2\,\mu\text{s}$ cho khoảng 50 khoảng tính trong một chu kỳ đóng cắt, hỗ trợ quan sát ripple dòng cuộn cảm.
+  \end{itemize}
+  \textbf{Giới hạn dữ liệu hiện có:} ZIP hiện lưu ảnh kết quả của một cấu hình bước thời gian cho từng mạch Lab 2, nhưng không có cặp SPICE Error Log/raw data của lần chạy thứ hai với $dT_{max}$ khác. Vì vậy báo cáo chỉ nêu cấu hình và độ phân giải thời gian ở trên, không tự tạo số liệu so sánh định lượng cho Lab 2. Để đáp ứng trọn vẹn yêu cầu thực nghiệm của câu [7], cần chạy lại ít nhất hai giá trị $dT_{max}$ trên Ex06/Ex07 và Ex10 rồi lưu kết quả đo ripple/đỉnh dòng.
 \end{enumerate}
 
 \cauhoi{8}{Trình bày cách dùng .step và .meas để tự động hoá việc so sánh lý thuyết -- mô phỏng trong ít nhất một bài tập; đánh giá lợi ích so với đọc giá trị thủ công.}
@@ -1030,7 +1113,7 @@ Lab 6 Ex10 & Ch.~7: Series Reg. & Bổ sung mạch ổn áp nối tiếp Zener +
 
 \cauhoi{9}{Mô tả quá trình \textbf{kiểm thử chéo}: ai thử bài nào, các lỗi hoặc điểm khó hiểu được phát hiện, và nhóm đã sửa tài liệu thế nào.}
 
-Nhóm áp dụng nghiêm ngặt quy trình kiểm thử chéo độc lập (\textit{Blind Cross-Testing}) để đảm bảo tài liệu thực hành hoàn thiện đến mức một sinh viên chưa từng dùng LTspice vẫn có thể tự học và thực hiện thành công 100\%:
+Nhóm áp dụng quy trình kiểm thử chéo độc lập (\textit{Blind Cross-Testing}) để người không biên soạn có thể tự làm theo tài liệu. Hồ sơ hiện tại mô tả chi tiết việc kiểm thử Lab 5 và Lab 6. Đối với Lab 1 và Lab 2, ZIP có file kiểm toán cấu trúc (10 bài chính + 2 bài nâng cao và các file mô phỏng/hình tương ứng), nhưng chưa có biên bản xác định người kiểm thử độc lập, lỗi phát hiện và lần chạy xác nhận sau sửa. Vì vậy, báo cáo ghi rõ giới hạn hồ sơ thay vì tự gán người kiểm thử hoặc khẳng định đã hoàn tất kiểm thử chéo.
 
 \begin{enumerate}
   \item \textbf{Quy trình kiểm thử:}
@@ -1053,15 +1136,15 @@ Nhóm áp dụng nghiêm ngặt quy trình kiểm thử chéo độc lập (\tex
 
 %% ----------------------------- 8 -----------------------------
 \section{Kiểm thử chéo}
-Nhằm đảm bảo tính chính xác, tính độc lập và khả năng chạy thông suốt trên bộ cài đặt offline, nhóm đã thực hiện quy trình kiểm thử chéo nghiêm ngặt giữa các thành viên: mỗi bài lab do một thành viên biên soạn và một thành viên khác trực tiếp thực hiện kiểm thử độc lập từ đầu trên máy tính đã cấu hình offline, không có sự can thiệp của người viết. Toàn bộ các phát hiện sai sót và phương án khắc phục được ghi nhận tại Bảng~\ref{tab:kiemthu}.
+Nhằm đảm bảo tính chính xác và khả năng chạy trên bộ cài offline, nhóm lập bảng theo dõi kiểm thử chéo giữa các thành viên. Hồ sơ hiện có ghi nhận cụ thể người viết/người kiểm thử và lỗi đã sửa cho Lab 5, Lab 6. Với Lab 1 và Lab 2, file audit chỉ xác nhận cấu trúc và sự hiện diện của file; chưa có biên bản xác nhận người kiểm thử độc lập, do đó không ghi nhận là đã hoàn tất blind cross-test. Các mục còn thiếu được nêu rõ tại Bảng~\ref{tab:kiemthu}.
 \begin{table}[H]\centering\small
 \caption{Kết quả kiểm thử chéo}\label{tab:kiemthu}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|c|p{2.5cm}|p{2.5cm}|p{5.4cm}|p{2.2cm}|}
+\begin{tabular}{|c|p{2.5cm}|p{2.5cm}|p{5.0cm}|p{2.6cm}|}
 \hline
-\hc{Lab} & \hc{Người viết} & \hc{Người kiểm thử} & \hc{Lỗi / điểm khó hiểu phát hiện} & \hc{Đã sửa}\\ \hline
-Lab 1 & -- & -- & -- & --\\ \hline
-Lab 2 & -- & -- & -- & --\\ \hline
+\hc{Lab} & \hc{Người viết} & \hc{Người kiểm thử} & \hc{Lỗi / điểm khó hiểu phát hiện} & \hc{Đã sửa / việc còn lại}\\ \hline
+Lab 1 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; riêng Ex05 đang thiếu phần tính toán lý thuyết trong file lab (đang dùng lệnh \texttt{\textbackslash theory\{0\}}). Chưa có biên bản người khác chạy độc lập. & Đã ghi nhận phép tính trong báo cáo; vẫn cần điền phần lý thuyết vào tài liệu Lab 1 và lưu biên bản kiểm thử độc lập.\\ \hline
+Lab 2 & \TVb & Chưa ghi nhận & Audit xác nhận 10 bài chính + 2 bài nâng cao; Ex10 đã dùng Buck rời rạc thay LM2596. Chưa có biên bản người khác chạy độc lập hoặc log hai lần chạy $dT_{max}$ cho câu [7]. & Chưa có hồ sơ xác nhận; cần kiểm thử độc lập, lưu log/cursor và bổ sung cặp chạy bước thời gian cho Ex06/Ex07/Ex10.\\ \hline
 Lab 3 & -- & -- & -- & --\\ \hline
 Lab 4 & -- & -- & -- & --\\ \hline
 Lab 5 & \TVa & \TVb & Để hở chân cực thân (Bulk) của MOSFET làm sai lệch ngưỡng; thiếu \texttt{dTmax} trong mạch PWM động cơ làm đồ thị dòng bị răng cưa. & Thêm hướng dẫn nối chân Bulk vào Source; đặt \texttt{dTmax = 2u} cho lệnh \texttt{.tran}.\\ \hline
@@ -1163,7 +1246,7 @@ Tỉ lệ đóng góp (\%) & 33,3\,\% & 33,3\,\% & 33,4\,\%\\ \hline
 \section{Kết luận}
 
 \subsection{Kết quả đạt được}
-Dự án chuyển đổi bộ bài giảng và tài liệu thực hành môn học \textit{Mạch điện -- Điện tử} (CO2013) từ môi trường thương mại \textit{PSpice for TI} sang phần mềm miễn phí tiêu chuẩn công nghiệp \textit{LTspice} đã hoàn thành toàn diện các mục tiêu đề ra:
+Dự án chuyển đổi bộ bài giảng và tài liệu thực hành môn học \textit{Mạch điện -- Điện tử} (CO2103) từ môi trường thương mại \textit{PSpice for TI} sang phần mềm miễn phí tiêu chuẩn công nghiệp \textit{LTspice} đã hoàn thành toàn diện các mục tiêu đề ra:
 \begin{itemize}[itemsep=2pt]
   \item \textbf{Quy mô chuyển đổi trọn vẹn:} Nhóm đã hoàn thành việc khảo sát, thiết kế và chuyển đổi toàn bộ 6 bài thực hành (từ Lab 1 đến Lab 6), bao gồm đầy đủ 60 bài tập chính và 12 bài tập nâng cao chất lượng cao (mỗi lab gồm đúng 10 bài chính và 2 bài nâng cao), được phân bổ và lưu trữ thành 72 file mô phỏng \texttt{.asc} độc lập.
   \item \textbf{Đạt chuẩn thẩm mỹ và kỹ thuật layout:} Toàn bộ 72 file mạch nguyên lý đều được kiểm định tự động bằng công cụ LTspice MCP kết hợp rà soát thủ công, đạt kết quả tuyệt đối \textbf{0 lỗi va chạm layout} (không chồng lấn nhãn linh kiện, giá trị, dây nối hay ký hiệu bán dẫn), dây nối trực giao góc vuông $90^\circ$ và điểm nối mạch minh bạch.
